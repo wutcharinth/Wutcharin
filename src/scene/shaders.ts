@@ -1,7 +1,8 @@
 /**
  * Particle shaders as template strings — keeps the build free of GLSL
  * plugins. One draw call: positions come from two formation textures mixed
- * by a staggered morph, plus curl noise scaled by chaos.
+ * by a swirling vortex arc morph, simplex curl drift, scroll-velocity shear,
+ * and interactive concentric shockwave ripples.
  */
 
 const SIMPLEX = /* glsl */ `
@@ -68,17 +69,6 @@ float snoise(vec3 v) {
     m = m * m;
     return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
 }
-
-vec3 curl(vec3 p) {
-    const float e = 0.1;
-    float nx1 = snoise(p + vec3(0.0, e, 0.0));
-    float nx2 = snoise(p - vec3(0.0, e, 0.0));
-    float ny1 = snoise(p + vec3(0.0, 0.0, e));
-    float ny2 = snoise(p - vec3(0.0, 0.0, e));
-    float nz1 = snoise(p + vec3(e, 0.0, 0.0));
-    float nz2 = snoise(p - vec3(e, 0.0, 0.0));
-    return normalize(vec3(nx1 - nx2, ny1 - ny2, nz1 - nz2) + 0.0001);
-}
 `;
 
 export const particleVertex = /* glsl */ `
@@ -91,11 +81,16 @@ uniform float uSize;
 uniform float uDensity;
 uniform vec3 uPointerWorld;
 uniform float uRepel;
+uniform vec3 uWaveOrigin;
+uniform float uWaveAge;
+uniform float uScrollVel;
 
 attribute vec2 aSeed;
 
 varying float vRand;
 varying float vFade;
+varying float vEnergy;
+varying float vTwinkle;
 
 ${SIMPLEX}
 
@@ -107,19 +102,31 @@ void main() {
     // Ambient mode thins the field: culled particles collapse to size 0.
     float keep = step(vRand, uDensity);
 
-    // Staggered morph — each particle departs on its own offset so formation
-    // changes cascade instead of snapping.
+    // Staggered vortex morph — particles spiral along a gentle tangential arc
+    // and lift slightly in Z at mid-flight instead of snapping linearly.
     float stag = fract(aSeed.x * 7.13 + aSeed.y * 3.71 + vRand);
     float m = clamp(uMorph * 1.65 - stag * 0.65, 0.0, 1.0);
     m = m * m * (3.0 - 2.0 * m);
     vec3 pos = mix(a.xyz, b.xyz, m);
 
-    // Culled particles skip every expensive per-vertex op (noise + repulsion).
+    float arc = sin(m * 3.14159265);
+    float energy = arc * 0.75;
+
+    // Culled particles skip every expensive per-vertex op (noise + repulsion + wave).
     if (keep > 0.5) {
-        // Chaos drift — three simplex samples (cheaper than a full curl).
+        if (arc > 0.002) {
+            float angle = (vRand - 0.5) * 1.35 * arc;
+            float cs = cos(angle);
+            float sn = sin(angle);
+            vec2 rotated = mat2(cs, -sn, sn, cs) * pos.xy;
+            pos.xy = mix(pos.xy, rotated, 0.55);
+            pos.z += arc * (0.45 + 0.85 * vRand) * sin(aSeed.x * 6.28318);
+        }
+
+        // Chaos drift — three simplex samples for organic fluid motion.
         float amp = uChaos * 2.2;
         if (amp > 0.001) {
-            float t = uTime * 0.05;
+            float t = uTime * 0.052;
             vec3 q = pos * 0.16;
             vec3 drift = vec3(
                 snoise(q + vec3(0.0, 0.0, t)),
@@ -129,21 +136,42 @@ void main() {
             pos += drift * amp * (0.5 + 0.8 * vRand);
         }
 
-        // Pointer repulsion — the field notices attention.
+        // Scroll-velocity parallax shear — scrolling subtly wakes the depth planes.
+        if (abs(uScrollVel) > 0.001) {
+            pos.y += uScrollVel * (0.3 + 0.7 * vRand) * (1.0 + pos.z * 0.08);
+            energy += min(0.55, abs(uScrollVel) * 0.45);
+        }
+
+        // Concentric interactive shockwave ripple on click or chapter transition.
+        if (uWaveAge < 2.2) {
+            vec3 fromWave = pos - uWaveOrigin;
+            float dist = length(fromWave);
+            float front = uWaveAge * 9.5;
+            float ring = exp(-pow(dist - front, 2.0) * 0.65) * (1.0 - smoothstep(1.1, 2.2, uWaveAge));
+            pos += normalize(fromWave + vec3(0.0, 0.0, 0.001)) * ring * 0.65;
+            pos.z += ring * 0.45;
+            energy += ring * 1.15;
+        }
+
+        // Pointer repulsion — magnetic swirl + push around cursor.
         vec3 away = pos - uPointerWorld;
         float force = exp(-dot(away, away) * 0.14) * uRepel;
-        pos += normalize(away + 0.0001) * force;
+        vec3 awayDir = normalize(away + vec3(0.0001));
+        vec3 tangent = vec3(-awayDir.y, awayDir.x, 0.15);
+        pos += (awayDir * 0.85 + tangent * 0.25) * force;
+        energy += force * 0.35;
     }
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
     float depth = -mvPosition.z;
-    vFade = smoothstep(34.0, 10.0, depth);
+    vFade = smoothstep(34.0, 9.5, depth);
+    vEnergy = clamp(energy, 0.0, 1.5);
+    vTwinkle = 0.86 + 0.14 * sin(uTime * 1.7 + vRand * 37.0 + aSeed.x * 11.0);
 
     gl_Position = projectionMatrix * mvPosition;
-    // Small, crisp sprites — additive overdraw was the lag. Hard-capped so a
-    // near particle can never blow up into a screen-filling blob.
-    float size = keep * uSize * (0.7 + 0.7 * vRand) * (42.0 / max(depth, 0.001));
-    gl_PointSize = clamp(size, 0.0, 6.0);
+    // Crisp optical sprites with subtle swell on morph/shockwave energy.
+    float size = keep * uSize * (0.7 + 0.72 * vRand + vEnergy * 0.28) * (42.0 / max(depth, 0.001));
+    gl_PointSize = clamp(size, 0.0, 6.5);
 }
 `;
 
@@ -158,30 +186,29 @@ uniform float uLight;
 
 varying float vRand;
 varying float vFade;
+varying float vEnergy;
+varying float vTwinkle;
 
 void main() {
     float d = length(gl_PointCoord - 0.5);
-    float disc = smoothstep(0.5, 0.06, d);
+    float disc = smoothstep(0.5, 0.05, d);
     if (disc < 0.01) discard;
 
+    // Dual-layer optical core + soft atmospheric bokeh halo
+    float core = smoothstep(0.20, 0.0, d);
+    float halo = smoothstep(0.50, 0.14, d) * 0.55;
+
     if (uLight > 0.5) {
-        // Light mode: grey / black specks on the light surface, drawn with
-        // normal blending (set on the material). Prominence scales with the
-        // ?glow= knob — uGlow * 0.4 == 1.0 at the default (2.5).
-        vec3 lc = mix(vec3(0.22, 0.22, 0.22), vec3(0.0, 0.0, 0.0), smoothstep(0.55, 0.95, vRand));
-        float a = disc * uOpacity * (0.28 + 0.44 * vRand) * (0.45 + 0.55 * vFade) * (uGlow * 0.4);
+        vec3 lc = mix(vec3(0.24, 0.24, 0.24), vec3(0.0, 0.0, 0.0), smoothstep(0.45, 0.92, vRand + vEnergy * 0.25));
+        float a = (core * 0.65 + halo * 0.55) * uOpacity * (0.28 + 0.46 * vRand + vEnergy * 0.22) * (0.45 + 0.55 * vFade) * (uGlow * 0.4) * vTwinkle;
         gl_FragColor = vec4(lc, clamp(a, 0.0, 0.95));
         return;
     }
 
-    // Brightest particles take the accent; the rest stay near-base. Additive
-    // blending over the void floor gives the glow without post-processing.
-    // Core add kept small so dense clusters don't accumulate to a white-out.
-    vec3 col = mix(uColorBase, uAccent, smoothstep(0.55, 0.95, vRand));
-    float core = smoothstep(0.18, 0.0, d) * 0.42;
-    col += core;
+    vec3 col = mix(uColorBase, uAccent, smoothstep(0.52, 0.92, vRand + vEnergy * 0.35));
+    col += core * (0.42 + vEnergy * 0.32);
 
-    // uGlow scales emitted brightness (additive) — the live brightness knob.
-    gl_FragColor = vec4(col * uGlow, disc * uOpacity * (0.3 + 0.6 * vFade) * (0.4 + 0.5 * vRand));
+    float alpha = (core * 0.55 + halo) * uOpacity * (0.3 + 0.6 * vFade) * (0.4 + 0.5 * vRand + vEnergy * 0.25) * vTwinkle;
+    gl_FragColor = vec4(col * uGlow, clamp(alpha, 0.0, 1.0));
 }
 `;

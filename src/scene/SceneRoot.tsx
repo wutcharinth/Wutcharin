@@ -32,25 +32,39 @@ export default function SceneRoot() {
     useEffect(() => {
         if (!tier) return;
 
+        let lastScrollY = window.scrollY;
+
         const onPointer = (e: PointerEvent) => {
             sceneBus.pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
             sceneBus.pointer.y = -((e.clientY / window.innerHeight) * 2 - 1);
         };
 
+        const onPointerDown = (e: PointerEvent) => {
+            const nx = (e.clientX / window.innerWidth) * 2 - 1;
+            const ny = -((e.clientY / window.innerHeight) * 2 - 1);
+            sceneBus.triggerPulse(nx, ny);
+        };
+
         const onScroll = () => {
+            const y = window.scrollY;
+            const dy = y - lastScrollY;
+            lastScrollY = y;
+            sceneBus.scrollVel = Math.max(-1.4, Math.min(1.4, sceneBus.scrollVel + dy * 0.0055));
+
             const max = document.documentElement.scrollHeight - window.innerHeight;
-            sceneBus.setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+            sceneBus.setProgress(max > 0 ? Math.min(1, y / max) : 0);
         };
 
         window.addEventListener('pointermove', onPointer, { passive: true });
+        window.addEventListener('pointerdown', onPointerDown, { passive: true });
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
 
-        // Fade the world in only after the first frames have settled.
         const reveal = window.setTimeout(() => setVisible(true), 250);
 
         return () => {
             window.removeEventListener('pointermove', onPointer);
+            window.removeEventListener('pointerdown', onPointerDown);
             window.removeEventListener('scroll', onScroll);
             window.clearTimeout(reveal);
         };
@@ -85,9 +99,6 @@ export default function SceneRoot() {
                 </PerformanceMonitor>
             </Canvas>
 
-            {/* Readability scrim — a graduated floor between the live field and
-                the DOM text layer. Lighter at the top so the hero stays vivid,
-                heavier lower down where reading copy sits. */}
             <div className="absolute inset-0" style={{ background: light ? SCRIM.light : SCRIM.dark }} />
         </div>
     );

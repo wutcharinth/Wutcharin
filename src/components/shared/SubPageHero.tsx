@@ -223,6 +223,7 @@ function HeroSpecimenStage({
     return (
         <div
             ref={ref}
+            data-cursor={can3D ? 'explore' : undefined}
             className="frame-ticks relative aspect-[5/4] w-full overflow-hidden rounded-lg border border-hairline bg-panel/60 lg:aspect-square"
         >
             {/* Subtle top telemetry bar */}
@@ -245,7 +246,7 @@ function HeroSpecimenStage({
             {/* Bottom registration caption */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between border-t border-hairline/70 bg-bg/75 px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.22em] text-text-mute backdrop-blur-sm">
                 <span className="truncate text-text-strong">{title}</span>
-                <span className="shrink-0 opacity-75">Interactive below ↓</span>
+                <span className="shrink-0 opacity-75">{can3D ? 'Drag to orbit · 3D' : 'Interactive below ↓'}</span>
             </div>
         </div>
     );

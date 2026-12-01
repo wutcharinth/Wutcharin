@@ -1,14 +1,15 @@
-import { useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { easing } from 'maath';
 import { useTheme } from '../../../../lib/theme';
-import { DARK, LIGHT, PaletteContext, type SimProps } from './kit';
+import { DARK, LIGHT, PaletteContext, usePalette, type SimProps } from './kit';
 
 /**
- * The cinema-grade studio frame every product simulation sits in: ACESFilmic
- * tone mapping, soft PCF shadows, seamless background depth fog, 3-point
- * studio lighting, camera rig, and DOM controls on top.
+ * The cinema-grade studio frame every flagship 3D simulation sits in:
+ * ACESFilmic tone mapping, soft PCF shadows, seamless background depth fog,
+ * 3-point monochrome studio lighting, atmospheric studio light-motes, and an
+ * interactive drag-to-orbit cinema camera rig with smooth spring return.
  */
 
 type CameraPose = { position: [number, number, number]; target: [number, number, number]; fov?: number };
@@ -24,14 +25,99 @@ function Exposure({ light }: { light: boolean }) {
     return null;
 }
 
-/** The camera leans gently toward the pointer, and never further. */
-function Rig({ pose, sway }: { pose: CameraPose; sway: number }) {
+/** 40 subtle monochrome studio motes floating in the 3-point lighting volume. */
+function StudioMotes({ light }: { light: boolean }) {
+    const p = usePalette();
+    const ref = useRef<THREE.Points>(null);
+
+    const geo = useMemo(() => {
+        const count = 40;
+        const pos = new Float32Array(count * 3);
+        let seed = 42019;
+        const rand = () => {
+            seed = (seed * 1664525 + 1013904223) >>> 0;
+            return seed / 4294967296;
+        };
+        for (let i = 0; i < count; i++) {
+            pos[i * 3] = (rand() - 0.5) * 14;
+            pos[i * 3 + 1] = 0.4 + rand() * 5.8;
+            pos[i * 3 + 2] = (rand() - 0.5) * 12;
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        return g;
+    }, []);
+
+    useEffect(() => () => geo.dispose(), [geo]);
+
+    useFrame(({ clock }) => {
+        if (!ref.current) return;
+        ref.current.rotation.y = clock.elapsedTime * 0.022;
+        ref.current.position.y = Math.sin(clock.elapsedTime * 0.35) * 0.08;
+    });
+
+    return (
+        <points ref={ref} geometry={geo}>
+            <pointsMaterial
+                color={p.ink}
+                size={0.045}
+                sizeAttenuation
+                transparent
+                opacity={light ? 0.16 : 0.24}
+                depthWrite={false}
+            />
+        </points>
+    );
+}
+
+/**
+ * Cinema camera rig: combines gentle pointer parallax, organic micro-breathing,
+ * and interactive click-drag orbital inspection around `pose.target` with
+ * silky maath damping and spring return on release.
+ */
+function Rig({
+    pose,
+    sway,
+    stepOrbit,
+}: {
+    pose: CameraPose;
+    sway: number;
+    stepOrbit: (dt: number) => { az: number; el: number; dragging: boolean };
+}) {
     const { camera } = useThree();
     const look = useMemo(() => new THREE.Vector3(...pose.target), [pose.target]);
-    const goal = useMemo(() => new THREE.Vector3(), []);
-    useFrame((state, dt) => {
-        goal.set(pose.position[0] + state.pointer.x * sway, pose.position[1] + state.pointer.y * sway * 0.5, pose.position[2]);
-        easing.damp3(camera.position, goal, 0.6, dt);
+    const baseOffset = useMemo(
+        () =>
+            new THREE.Vector3(
+                pose.position[0] - pose.target[0],
+                pose.position[1] - pose.target[1],
+                pose.position[2] - pose.target[2],
+            ),
+        [pose.position, pose.target],
+    );
+    const sph = useMemo(() => new THREE.Spherical().setFromVector3(baseOffset), [baseOffset]);
+    const curSph = useRef(new THREE.Spherical());
+    const goal = useRef(new THREE.Vector3());
+
+    useFrame((state, rawDt) => {
+        const dt = Math.min(rawDt, 1 / 20);
+        const o = stepOrbit(dt);
+
+        const t = state.clock.elapsedTime;
+        const breathAz = Math.sin(t * 0.24) * 0.022;
+        const breathEl = Math.cos(t * 0.19) * 0.012;
+
+        const c = curSph.current;
+        c.radius = sph.radius;
+        c.theta = sph.theta + o.az + state.pointer.x * sway * 0.085 + breathAz;
+        c.phi = THREE.MathUtils.clamp(
+            sph.phi + o.el - state.pointer.y * sway * 0.045 + breathEl,
+            0.22,
+            Math.PI * 0.48,
+        );
+
+        goal.current.setFromSpherical(c).add(look);
+        easing.damp3(camera.position, goal.current, o.dragging ? 0.16 : 0.52, dt);
         camera.lookAt(look);
     });
     return null;
@@ -56,11 +142,53 @@ export function SimFrame({
 }) {
     const light = useTheme() === 'light';
     const palette = light ? LIGHT : DARK;
+    const [dragging, setDragging] = useState(false);
+    const orbit = useRef({ az: 0, el: 0, dragging: false });
+    const last = useRef({ x: 0, y: 0 });
+
+    const stepOrbit = (dt: number) => {
+        const o = orbit.current;
+        if (!o.dragging) {
+            o.az = THREE.MathUtils.damp(o.az, 0, 3.2, dt);
+            o.el = THREE.MathUtils.damp(o.el, 0, 3.2, dt);
+        }
+        return o;
+    };
+
+    const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+        if ((e.target as HTMLElement).closest('button, a, input, select')) return;
+        orbit.current.dragging = true;
+        last.current = { x: e.clientX, y: e.clientY };
+        setDragging(true);
+    };
+
+    const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+        if (!orbit.current.dragging) return;
+        const dx = e.clientX - last.current.x;
+        const dy = e.clientY - last.current.y;
+        last.current = { x: e.clientX, y: e.clientY };
+        orbit.current.az = THREE.MathUtils.clamp(orbit.current.az - dx * 0.0055, -0.55, 0.55);
+        orbit.current.el = THREE.MathUtils.clamp(orbit.current.el - dy * 0.0038, -0.24, 0.24);
+    };
+
+    const onPointerUp = () => {
+        if (!orbit.current.dragging) return;
+        orbit.current.dragging = false;
+        setDragging(false);
+    };
+
     return (
         <PaletteContext.Provider value={palette}>
             <div
                 data-cursor="play"
-                className="frame-ticks relative h-full w-full overflow-hidden rounded-lg border border-hairline bg-bg transition-colors duration-300 hover:border-hairline-strong"
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={onPointerUp}
+                onPointerCancel={onPointerUp}
+                onPointerLeave={onPointerUp}
+                className={`frame-ticks relative h-full w-full select-none overflow-hidden rounded-lg border border-hairline bg-bg transition-colors duration-300 hover:border-hairline-strong ${
+                    dragging ? 'cursor-grabbing' : 'cursor-grab'
+                }`}
             >
                 <Canvas
                     shadows
@@ -77,11 +205,11 @@ export function SimFrame({
                     style={{ touchAction: 'pan-y' }}
                     aria-hidden="true"
                 >
-                    {/* The context crosses into the canvas reconciler explicitly. */}
                     <PaletteContext.Provider value={palette}>
                         <Exposure light={light} />
                         {fog && <fog attach="fog" args={[palette.bg, fog[0], fog[1]]} />}
-                        <Rig pose={pose} sway={sway ?? (compact ? 0.3 : 0.72)} />
+                        <Rig pose={pose} sway={sway ?? (compact ? 0.3 : 0.72)} stepOrbit={stepOrbit} />
+                        <StudioMotes light={light} />
 
                         {/* 3-point monochrome studio lighting with soft grounded key shadows */}
                         <hemisphereLight args={[light ? '#ffffff' : '#d8d8e0', light ? '#c8c8cc' : '#08080c', light ? 1.0 : 0.65]} />

@@ -34,10 +34,18 @@ function Block({
 }) {
     const p = usePalette();
     const color = tone === 'paper' ? p.paper : tone === 'mid' ? p.mid : tone === 'ink' ? p.ink : p.fill;
+    const roughness = tone === 'paper' ? 0.42 : tone === 'mid' ? 0.28 : tone === 'ink' ? 0.2 : 0.36;
+    const metalness = tone === 'paper' ? 0.1 : tone === 'mid' ? 0.48 : tone === 'ink' ? 0.35 : 0.28;
     return (
-        <mesh ref={ref} position={position} rotation={rotation}>
+        <mesh ref={ref} position={position} rotation={rotation} castShadow receiveShadow>
             <boxGeometry args={size} />
-            <meshStandardMaterial color={color} emissive={p.ink} emissiveIntensity={glow ? 0.6 : 0} />
+            <meshStandardMaterial
+                color={color}
+                roughness={roughness}
+                metalness={metalness}
+                emissive={p.ink}
+                emissiveIntensity={glow ? 0.6 : 0}
+            />
             {edge > 0 && <Edges color={p.ink} transparent opacity={edge} />}
             {children}
         </mesh>
@@ -58,30 +66,48 @@ function Spark({ ref, r = 0.06, position }: { ref?: Ref<THREE.Mesh>; r?: number;
 const loop = (t: number, period: number) => (t % period) / period;
 const glowOf = (m: THREE.Mesh | null) => (m?.material as THREE.MeshStandardMaterial | undefined) ?? null;
 
-/** RiskGuard: transactions ride through a check ring; the risky ones lift out. */
+/** RiskGuard: transactions ride through an optical check ring; risky ones lift out. */
 export function RiskGuard() {
     const p = usePalette();
     const refs = useRef<Array<THREE.Mesh | null>>([]);
+    const ringOuter = useRef<THREE.Mesh>(null);
+    const aperture = useRef<THREE.Mesh>(null);
     const N = 8;
     useFrame(({ clock }) => {
+        const t = clock.elapsedTime;
+        if (ringOuter.current) ringOuter.current.rotation.x = t * 0.65;
+        if (aperture.current) {
+            const mat = aperture.current.material as THREE.MeshBasicMaterial;
+            mat.opacity = 0.08 + 0.07 * Math.sin(t * 4.5);
+        }
         refs.current.forEach((m, i) => {
             if (!m) return;
-            const u = loop(clock.elapsedTime * 0.28 + i / N, 1);
+            const u = loop(t * 0.28 + i / N, 1);
             const x = -1.7 + u * 3.4;
             const risky = i % 3 === 1;
             const lift = risky ? ease((x + 0.05) / 0.7) : 0;
             m.position.set(x, 0.16 + lift * 0.95, -lift * 0.25);
-            m.rotation.y = lift * 0.8;
+            m.rotation.y = lift * 0.85;
+            m.rotation.z = lift * 0.22;
             const mat = glowOf(m);
-            if (mat) mat.emissiveIntensity = risky && x > 0 ? 0.8 : 0;
+            if (mat) mat.emissiveIntensity = risky && x > 0 ? 0.78 : 0;
         });
     });
     return (
         <group>
-            <Block size={[3.6, 0.06, 0.6]} position={[0, 0.03, 0]} edge={0.4} />
+            <Block size={[3.6, 0.06, 0.64]} position={[0, 0.03, 0]} edge={0.45} />
+            {/* Optical check ring + rotating calibration halo + scan plane */}
             <mesh position={[0, 0.45, 0]} rotation={[0, Math.PI / 2, 0]}>
-                <torusGeometry args={[0.52, 0.025, 12, 48]} />
+                <torusGeometry args={[0.52, 0.025, 16, 64]} />
                 <meshBasicMaterial color={p.ink} toneMapped={false} />
+            </mesh>
+            <mesh ref={ringOuter} position={[0, 0.45, 0]} rotation={[0, Math.PI / 2, 0]}>
+                <torusGeometry args={[0.62, 0.008, 10, 64]} />
+                <meshBasicMaterial color={p.ink} transparent opacity={0.35} />
+            </mesh>
+            <mesh ref={aperture} position={[0, 0.45, 0]} rotation={[0, Math.PI / 2, 0]}>
+                <circleGeometry args={[0.5, 48]} />
+                <meshBasicMaterial color={p.ink} transparent opacity={0.1} side={THREE.DoubleSide} depthWrite={false} />
             </mesh>
             {Array.from({ length: N }, (_, i) => (
                 <Block key={i} ref={(m) => { refs.current[i] = m; }} size={[0.22, 0.2, 0.22]} tone={i % 3 === 1 ? 'paper' : 'fill'} />
@@ -175,6 +201,8 @@ export function ReviewFlow() {
 export function QueryFlow() {
     const p = usePalette();
     const q = useRef<THREE.Mesh>(null);
+    const pipeA = useRef<THREE.Mesh>(null);
+    const pipeB = useRef<THREE.Mesh>(null);
     const cells = useRef<Array<THREE.Mesh | null>>([]);
     useFrame(({ clock }) => {
         const u = loop(clock.elapsedTime, 4.6);
@@ -182,6 +210,14 @@ export function QueryFlow() {
             const k = ease(u / 0.3);
             q.current.position.set(THREE.MathUtils.lerp(-1.9, -1.1, k), THREE.MathUtils.lerp(1.55, 0.95, k), 0);
             q.current.visible = u < 0.32;
+        }
+        const flow = loop(clock.elapsedTime * 0.7, 1);
+        if (pipeA.current) {
+            pipeA.current.position.set(THREE.MathUtils.lerp(-0.6, 0.25, flow), THREE.MathUtils.lerp(0.6, 0.9, flow), 0);
+        }
+        const flow2 = loop(clock.elapsedTime * 0.7 + 0.5, 1);
+        if (pipeB.current) {
+            pipeB.current.position.set(THREE.MathUtils.lerp(-0.6, 0.25, flow2), THREE.MathUtils.lerp(0.3, 0.4, flow2), 0);
         }
         cells.current.forEach((m, i) => {
             if (!m) return;
@@ -192,13 +228,15 @@ export function QueryFlow() {
     return (
         <group>
             {[0.15, 0.48, 0.81].map((y) => (
-                <mesh key={y} position={[-1.1, y, 0]}>
+                <mesh key={y} position={[-1.1, y, 0]} castShadow receiveShadow>
                     <cylinderGeometry args={[0.45, 0.45, 0.24, 40]} />
-                    <meshStandardMaterial color={p.fill} />
+                    <meshStandardMaterial color={p.fill} roughness={0.34} metalness={0.38} />
                     <Edges color={p.ink} threshold={30} transparent opacity={0.8} />
                 </mesh>
             ))}
             <Spark ref={q} r={0.08} />
+            <Spark ref={pipeA} r={0.042} />
+            <Spark ref={pipeB} r={0.042} />
             <Line points={[[-0.6, 0.6, 0], [0.25, 0.9, 0]]} color={p.ink} lineWidth={1} dashed dashSize={0.06} gapSize={0.05} />
             <Line points={[[-0.6, 0.3, 0], [0.25, 0.4, 0]]} color={p.ink} lineWidth={1} dashed dashSize={0.06} gapSize={0.05} />
             {Array.from({ length: 12 }, (_, i) => (
@@ -254,14 +292,20 @@ export function Collections() {
     );
 }
 
-/** SlipVerify: slips pass the reader; a reused one is struck out and set aside. */
+/** SlipVerify: slips pass the optical reader; a reused one is struck out and set aside. */
 export function SlipVerify() {
+    const p = usePalette();
     const slips = useRef<Array<THREE.Group | null>>([]);
+    const curtain = useRef<THREE.Mesh>(null);
     const N = 5;
     useFrame(({ clock }) => {
+        const t = clock.elapsedTime;
+        if (curtain.current) {
+            (curtain.current.material as THREE.MeshBasicMaterial).opacity = 0.14 + 0.08 * Math.sin(t * 7);
+        }
         slips.current.forEach((g, i) => {
             if (!g) return;
-            const u = loop(clock.elapsedTime * 0.25 + i / N, 1);
+            const u = loop(t * 0.25 + i / N, 1);
             const x = -1.8 + u * 3.6;
             const bad = i === 2;
             const off = bad ? ease((x - 0.1) / 0.6) : 0;
@@ -273,9 +317,14 @@ export function SlipVerify() {
     });
     return (
         <group>
-            <Block size={[0.06, 0.06, 1.0]} position={[0, 0.55, 0]} tone="ink" edge={0} />
-            <Block size={[0.04, 0.5, 0.04]} position={[0, 0.3, -0.5]} edge={0.6} />
-            <Block size={[0.04, 0.5, 0.04]} position={[0, 0.3, 0.5]} edge={0.6} />
+            <Block size={[0.06, 0.06, 1.04]} position={[0, 0.56, 0]} tone="ink" edge={0} />
+            <Block size={[0.04, 0.52, 0.04]} position={[0, 0.3, -0.5]} edge={0.6} />
+            <Block size={[0.04, 0.52, 0.04]} position={[0, 0.3, 0.5]} edge={0.6} />
+            {/* Optical scan curtain */}
+            <mesh ref={curtain} position={[0, 0.3, 0]} rotation={[0, Math.PI / 2, 0]}>
+                <planeGeometry args={[0.92, 0.46]} />
+                <meshBasicMaterial color={p.ink} transparent opacity={0.16} side={THREE.DoubleSide} depthWrite={false} />
+            </mesh>
             {Array.from({ length: N }, (_, i) => (
                 <group key={i} ref={(g) => { slips.current[i] = g; }}>
                     <Block size={[0.42, 0.02, 0.62]} tone="paper" edge={0.7}>
@@ -311,12 +360,12 @@ export function Karpathy() {
             {[0.5, 0.8, 1.1, 1.4].map((y) => (
                 <mesh key={y} position={[0, y, 0]}>
                     <boxGeometry args={[2.9, 0.02, 0.8]} />
-                    <meshStandardMaterial color={p.fill} transparent opacity={0.35} />
-                    <Edges color={p.ink} transparent opacity={0.45} />
+                    <meshStandardMaterial color={p.fill} roughness={0.25} metalness={0.35} transparent opacity={0.35} />
+                    <Edges color={p.ink} transparent opacity={0.48} />
                 </mesh>
             ))}
-            <Spark ref={spark} r={0.07} />
-            <Block ref={next} size={[0.3, 0.3, 0.3]} position={[1.1, 1.72, 0]} tone="ink" edge={0} />
+            <Spark ref={spark} r={0.075} />
+            <Block ref={next} size={[0.3, 0.3, 0.3]} position={[1.1, 1.72, 0]} tone="ink" edge={0} glow />
         </group>
     );
 }
@@ -338,7 +387,7 @@ export function HumanEdge() {
             const d = Math.hypot(x, z);
             const push = 1 + 0.12 * Math.max(0, Math.sin(t * 1.6 - d * 2.2));
             m.position.set(x * push, 0.1, z * push);
-            m.rotation.y = t * 0.8; // every machine turns in lockstep
+            m.rotation.y = t * 0.8;
         });
     });
     return (
@@ -346,27 +395,37 @@ export function HumanEdge() {
             {cells.map((_, i) => (
                 <Block key={i} ref={(m) => { refs.current[i] = m; }} size={[0.18, 0.18, 0.18]} edge={0.5} />
             ))}
-            <mesh position={[0, 0.42, 0]}>
-                <capsuleGeometry args={[0.13, 0.42, 6, 16]} />
-                <meshStandardMaterial color={p.paper} emissive={p.ink} emissiveIntensity={0.35} />
+            <mesh position={[0, 0.42, 0]} castShadow>
+                <capsuleGeometry args={[0.13, 0.42, 8, 20]} />
+                <meshStandardMaterial color={p.paper} roughness={0.32} metalness={0.18} emissive={p.ink} emissiveIntensity={0.35} />
             </mesh>
-            <mesh position={[0, 0.88, 0]}>
-                <sphereGeometry args={[0.12, 20, 20]} />
-                <meshStandardMaterial color={p.paper} emissive={p.ink} emissiveIntensity={0.35} />
+            <mesh position={[0, 0.88, 0]} castShadow>
+                <sphereGeometry args={[0.12, 24, 24]} />
+                <meshStandardMaterial color={p.paper} roughness={0.32} metalness={0.18} emissive={p.ink} emissiveIntensity={0.35} />
             </mesh>
         </group>
     );
 }
 
-/** Agentic AI (CS230): reason, act, observe, around and around. */
+/** Agentic AI (CS230): reason, act, observe, around a dual-gyroscope core. */
 export function AgenticLoop() {
     const p = usePalette();
     const token = useRef<THREE.Mesh>(null);
+    const innerRing = useRef<THREE.Mesh>(null);
+    const core = useRef<THREE.Mesh>(null);
     const nodes = useRef<Array<THREE.Mesh | null>>([]);
     const R = 0.95;
     useFrame(({ clock }) => {
-        const a = clock.elapsedTime * 1.3;
-        token.current?.position.set(Math.cos(a) * R, 0.75, Math.sin(a) * R * 0.55);
+        const t = clock.elapsedTime;
+        const a = t * 1.3;
+        token.current?.position.set(Math.cos(a) * R, 0.78, Math.sin(a) * R * 0.55);
+        if (innerRing.current) {
+            innerRing.current.rotation.z = -t * 0.8;
+            innerRing.current.rotation.x = Math.PI / 3 + Math.sin(t * 0.5) * 0.25;
+        }
+        if (core.current) {
+            core.current.rotation.y = t * 0.6;
+        }
         nodes.current.forEach((m, k) => {
             if (!m) return;
             const na = (k / 3) * Math.PI * 2;
@@ -376,22 +435,26 @@ export function AgenticLoop() {
     });
     return (
         <group>
-            <mesh position={[0, 0.75, 0]} scale={[1, 1, 0.55]} rotation={[Math.PI / 2, 0, 0]}>
-                <torusGeometry args={[R, 0.015, 8, 80]} />
+            <mesh position={[0, 0.78, 0]} scale={[1, 1, 0.55]} rotation={[Math.PI / 2, 0, 0]}>
+                <torusGeometry args={[R, 0.015, 10, 80]} />
                 <meshBasicMaterial color={p.ink} toneMapped={false} />
+            </mesh>
+            <mesh ref={innerRing} position={[0, 0.78, 0]}>
+                <torusGeometry args={[0.42, 0.009, 8, 64]} />
+                <meshBasicMaterial color={p.ink} transparent opacity={0.45} />
             </mesh>
             {[0, 1, 2].map((k) => {
                 const na = (k / 3) * Math.PI * 2;
                 return (
-                    <mesh key={k} ref={(m) => { nodes.current[k] = m; }} position={[Math.cos(na) * R, 0.75, Math.sin(na) * R * 0.55]}>
+                    <mesh key={k} ref={(m) => { nodes.current[k] = m; }} position={[Math.cos(na) * R, 0.78, Math.sin(na) * R * 0.55]} castShadow>
                         <sphereGeometry args={[0.16, 24, 24]} />
-                        <meshStandardMaterial color={p.fill} />
+                        <meshStandardMaterial color={p.fill} roughness={0.3} metalness={0.4} />
                         <Edges color={p.ink} threshold={20} />
                     </mesh>
                 );
             })}
-            <Spark ref={token} r={0.08} />
-            <Block size={[0.4, 0.4, 0.4]} position={[0, 0.2, 0]} edge={0.6} />
+            <Spark ref={token} r={0.085} />
+            <Block ref={core} size={[0.38, 0.38, 0.38]} position={[0, 0.2, 0]} edge={0.7} />
         </group>
     );
 }
@@ -436,7 +499,6 @@ export function FutureOfWork() {
             const pm = people.current[i];
             const cm = changed.current[i];
             if (g.kind === 0) return;
-            // kind 1: a role that changes shape; kind 2: a new role rising from the floor.
             if (pm) pm.scale.setScalar(Math.max(0.001, g.kind === 1 ? 1 - passed : 0.001));
             if (cm) cm.scale.setScalar(Math.max(0.001, passed));
         });
@@ -446,14 +508,14 @@ export function FutureOfWork() {
         <group>
             {grid.map((g, i) => (
                 <group key={i} position={[g.x, 0, g.z]}>
-                    <mesh ref={(m) => { people.current[i] = m; }} position={[0, 0.2, 0]} scale={g.kind === 2 ? 0.001 : 1}>
-                        <capsuleGeometry args={[0.07, 0.18, 4, 10]} />
-                        <meshStandardMaterial color={p.mid} />
+                    <mesh ref={(m) => { people.current[i] = m; }} position={[0, 0.2, 0]} scale={g.kind === 2 ? 0.001 : 1} castShadow>
+                        <capsuleGeometry args={[0.07, 0.18, 4, 12]} />
+                        <meshStandardMaterial color={p.mid} roughness={0.35} metalness={0.35} />
                     </mesh>
                     {g.kind !== 0 && (
-                        <mesh ref={(m) => { changed.current[i] = m; }} position={[0, 0.16, 0]} scale={0.001}>
+                        <mesh ref={(m) => { changed.current[i] = m; }} position={[0, 0.16, 0]} scale={0.001} castShadow>
                             <boxGeometry args={[0.2, 0.32, 0.2]} />
-                            <meshStandardMaterial color={g.kind === 2 ? p.paper : p.fill} emissive={p.ink} emissiveIntensity={g.kind === 2 ? 0.4 : 0} />
+                            <meshStandardMaterial color={g.kind === 2 ? p.paper : p.fill} roughness={0.35} metalness={0.28} emissive={p.ink} emissiveIntensity={g.kind === 2 ? 0.4 : 0} />
                             <Edges color={p.ink} />
                         </mesh>
                     )}
@@ -488,18 +550,18 @@ export function FlowAIOS() {
             {tiles.map((a, k) => (
                 <Block key={k} size={[0.26, 0.18, 0.06]} position={[Math.cos(a) * 1.5, 0.3, Math.sin(a) * 0.9]} rotation={[0, -a + Math.PI / 2, 0]} tone="paper" edge={0.7} />
             ))}
-            <mesh position={[0, 0.2, 0]}>
+            <mesh position={[0, 0.2, 0]} castShadow receiveShadow>
                 <cylinderGeometry args={[0.36, 0.36, 0.4, 40]} />
-                <meshStandardMaterial color={p.fill} />
+                <meshStandardMaterial color={p.fill} roughness={0.34} metalness={0.4} />
                 <Edges color={p.ink} threshold={30} />
             </mesh>
             {tiles.map((_, k) => (
                 <Spark key={k} ref={(m) => { dots.current[k] = m; }} r={0.045} />
             ))}
             {[0, 1, 2].map((k) => (
-                <mesh key={k} ref={(m) => { agents.current[k] = m; }}>
+                <mesh key={k} ref={(m) => { agents.current[k] = m; }} castShadow>
                     <sphereGeometry args={[0.13, 20, 20]} />
-                    <meshStandardMaterial color={p.paper} emissive={p.ink} emissiveIntensity={0.4} />
+                    <meshStandardMaterial color={p.paper} roughness={0.28} metalness={0.3} emissive={p.ink} emissiveIntensity={0.4} />
                 </mesh>
             ))}
         </group>
@@ -540,23 +602,30 @@ export function ResumeBuilder() {
                 <Block key={i} ref={(m) => { lines.current[i] = m; }} size={[w, 0.05, 0.01]} position={[-0.5, 1.42 - i * 0.17, 0.02]} tone="mid" edge={0} />
             ))}
             <Block ref={caret} size={[0.03, 0.09, 0.01]} tone="ink" edge={0} />
-            <mesh ref={ai}>
+            <mesh ref={ai} castShadow>
                 <octahedronGeometry args={[0.16]} />
-                <meshStandardMaterial color={p.paper} emissive={p.ink} emissiveIntensity={0.5} />
+                <meshStandardMaterial color={p.paper} roughness={0.22} metalness={0.5} emissive={p.ink} emissiveIntensity={0.5} />
                 <Edges color={p.ink} />
             </mesh>
         </group>
     );
 }
 
-/** Gemini OCR: a beam reads the document; its fields land in a clean table. */
+/** Gemini OCR: a luminous beam reads the document; its fields land in a clean table. */
 export function GeminiOCR() {
+    const p = usePalette();
     const beam = useRef<THREE.Mesh>(null);
+    const apron = useRef<THREE.Mesh>(null);
     const fields = useRef<Array<THREE.Mesh | null>>([]);
     const v = useMemo(() => ({ a: new THREE.Vector3(), b: new THREE.Vector3(), o: new THREE.Vector3() }), []);
     useFrame(({ clock }) => {
         const u = loop(clock.elapsedTime, 5);
-        if (beam.current) beam.current.position.set(-0.9, 1.55 - Math.min(1, u / 0.6) * 1.3, 0.05);
+        const yBeam = 1.55 - Math.min(1, u / 0.6) * 1.3;
+        if (beam.current) beam.current.position.set(-0.9, yBeam, 0.08);
+        if (apron.current) {
+            apron.current.position.set(-0.9, yBeam + 0.08, 0.06);
+            (apron.current.material as THREE.MeshBasicMaterial).opacity = u < 0.65 ? 0.18 : 0.04;
+        }
         fields.current.forEach((m, i) => {
             if (!m) return;
             const row = i;
@@ -572,7 +641,11 @@ export function GeminiOCR() {
     return (
         <group>
             <Block size={[1.1, 1.5, 0.03]} position={[-0.9, 0.85, 0]} rotation={[0, 0.3, 0]} tone="paper" edge={0.8} />
-            <Block ref={beam} size={[1.3, 0.025, 0.02]} tone="ink" edge={0} />
+            <Block ref={beam} size={[1.32, 0.026, 0.02]} tone="ink" edge={0} glow />
+            <mesh ref={apron} rotation={[0, 0.3, 0]}>
+                <planeGeometry args={[1.12, 0.18]} />
+                <meshBasicMaterial color={p.ink} transparent opacity={0.16} side={THREE.DoubleSide} depthWrite={false} />
+            </mesh>
             <Block size={[1.0, 1.2, 0.02]} position={[0.75, 0.88, -0.05]} edge={0.6} />
             {Array.from({ length: 6 }, (_, i) => (
                 <Block key={i} ref={(m) => { fields.current[i] = m; }} size={[0.8, 0.12, 0.03]} tone={i === 0 ? 'paper' : 'mid'} edge={0.5} />

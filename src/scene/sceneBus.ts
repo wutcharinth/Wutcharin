@@ -16,7 +16,7 @@ export interface SceneTargets {
     mode: SceneMode;
     /** 0 = fully resolved pattern, 1 = pure noise. */
     chaos: number;
-    /** Page scroll progress 0..1 — drives the camera dolly. */
+    /** Page scroll progress 0..1 — drives subtle world cadence. */
     progress: number;
     /** Pointer repulsion strength multiplier (1 = default). */
     repel: number;
@@ -37,6 +37,10 @@ class SceneBus {
     revision = 0;
     /** Pointer in NDC (-1..1), written by the canvas host, read per frame. */
     pointer = { x: 0, y: 0 };
+    /** Smoothed instantaneous scroll velocity (-1..1), decays in the frame loop. */
+    scrollVel = 0;
+    /** Shockwave pulse triggered on click or formation shift. */
+    pulse = { x: 0, y: 0, seq: 0 };
     /**
      * World to viewport-% projector through the live camera, published by
      * CameraRig while the canvas is mounted. DOM overlays use it so labels
@@ -75,6 +79,13 @@ class SceneBus {
     /** High-frequency writers skip object churn and notifications. */
     setProgress(p: number) {
         this.targets.progress = p;
+    }
+
+    /** Fire a subtle radial shockwave in NDC space (e.g. on click or chapter jump). */
+    triggerPulse(ndcX: number, ndcY: number) {
+        this.pulse.x = ndcX;
+        this.pulse.y = ndcY;
+        this.pulse.seq++;
     }
 }
 

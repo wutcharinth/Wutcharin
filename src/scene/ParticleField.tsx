@@ -9,12 +9,8 @@ import { particleVertex, particleFragment } from './shaders';
 const MODE_OPACITY = { full: 1.0, ambient: 0.4, hidden: 0 } as const;
 const MODE_DENSITY = { full: 1, ambient: 0.18, hidden: 0.18 } as const;
 const MODE_TIMESCALE = { full: 1, ambient: 0.45, hidden: 0 } as const;
-const MORPH_SECONDS = 1.15;
+const MORPH_SECONDS = 1.25;
 
-// Field brightness multiplier (additive). Baked default plus a live override:
-// append ?glow=1.8 to any URL to tune it in real time, then tell me the value
-// to bake in. Clamped to a sane range.
-/** Low-tier point size on narrow viewports, relative to the tier size. */
 const COMPACT_SIZE = 0.55;
 
 const GLOW_DEFAULT = 2.5;
@@ -36,9 +32,6 @@ export default function ParticleField({ texSize, pointSize, light = false }: { t
     const { camera } = useThree();
     const material = useRef<THREE.ShaderMaterial>(null);
 
-    // Formations bake lazily and stay cached for the canvas lifetime.
-    // Sampled shapes whose source is still loading resolve to noise without
-    // being cached; the bus re-targets once the source registers.
     const cache = useMemo(() => new Map<FormationKey, THREE.DataTexture>(), []);
     const getTexture = (id: FormationKey): THREE.DataTexture => {
         let tex = cache.get(id);
@@ -57,7 +50,6 @@ export default function ParticleField({ texSize, pointSize, light = false }: { t
     const { geometry, uniforms } = useMemo(() => {
         const count = texSize * texSize;
         const geometry = new THREE.BufferGeometry();
-        // Positions live in the formation textures; the attribute only sets draw count.
         geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
         const seeds = new Float32Array(count * 2);
         for (let i = 0; i < texSize; i++) {
@@ -70,8 +62,6 @@ export default function ParticleField({ texSize, pointSize, light = false }: { t
         geometry.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 2));
         geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 30);
 
-        // Every arrival resolves out of noise: start in the noise bake and
-        // morph into whatever the route asked for.
         const noise = getTexture('noise');
         const initial = getTexture(sceneBus.targets.formation);
         const uniforms = {
@@ -80,12 +70,13 @@ export default function ParticleField({ texSize, pointSize, light = false }: { t
             uMorph: { value: initial === noise ? 1 : 0 },
             uChaos: { value: sceneBus.targets.chaos },
             uTime: { value: 0 },
-            // The low tier draws at DPR 1, where its points read large on a
-            // narrow screen; they shrink there. Other tiers set their own size.
             uSize: { value: pointSize * (texSize < 112 && window.matchMedia('(max-width: 767px)').matches ? COMPACT_SIZE : 1) },
             uDensity: { value: 1 },
             uPointerWorld: { value: new THREE.Vector3(0, 0, -50) },
             uRepel: { value: 0 },
+            uWaveOrigin: { value: new THREE.Vector3(0, 0, 0) },
+            uWaveAge: { value: 10 },
+            uScrollVel: { value: 0 },
             uColorBase: { value: new THREE.Color('#a3a3a3').multiplyScalar(0.55) },
             uAccent: { value: new THREE.Color(sceneBus.targets.accent) },
             uOpacity: { value: 0 },
@@ -98,15 +89,16 @@ export default function ParticleField({ texSize, pointSize, light = false }: { t
 
     const local = useRef({
         revision: sceneBus.revision,
+        pulseSeq: sceneBus.pulse.seq,
         chaosPulse: 0,
         accent: new THREE.Color(sceneBus.targets.accent),
         accentTarget: new THREE.Color(sceneBus.targets.accent),
         accentHex: sceneBus.targets.accent,
         pointer: new THREE.Vector3(0, 0, -50),
         ray: new THREE.Vector3(),
+        waveTarget: new THREE.Vector3(),
     });
 
-    // Theme swap: additive glow on dark, normal-blended dark specks on light.
     useEffect(() => {
         const m = material.current;
         if (!m) return;
@@ -121,8 +113,7 @@ export default function ParticleField({ texSize, pointSize, light = false }: { t
         const l = local.current;
         const delta = Math.min(rawDelta, 1 / 20);
 
-        // Formation retarget. If a morph is mid-flight, snap its target into
-        // the base slot and let the chaos pulse mask the cut.
+        // Formation retarget — fire a subtle centered shockwave pulse as the vortex morph begins.
         if (l.revision !== sceneBus.revision) {
             l.revision = sceneBus.revision;
             if (u.uMorph.value < 1) {
@@ -133,8 +124,28 @@ export default function ParticleField({ texSize, pointSize, light = false }: { t
             }
             u.uTexB.value = getTexture(t.formation);
             u.uMorph.value = 0;
-            l.chaosPulse = Math.max(l.chaosPulse, 0.3);
+            l.chaosPulse = Math.max(l.chaosPulse, 0.32);
+            (u.uWaveOrigin.value as THREE.Vector3).set(0, 0, 0);
+            u.uWaveAge.value = 0;
         }
+
+        // Interactive pointer click shockwave
+        if (l.pulseSeq !== sceneBus.pulse.seq) {
+            l.pulseSeq = sceneBus.pulse.seq;
+            l.ray.set(sceneBus.pulse.x, sceneBus.pulse.y, 0.5).unproject(camera).sub(camera.position).normalize();
+            const reach = -camera.position.z / (l.ray.z || -1);
+            if (reach > 0) {
+                l.waveTarget.copy(camera.position).addScaledVector(l.ray, reach);
+                (u.uWaveOrigin.value as THREE.Vector3).copy(l.waveTarget);
+                u.uWaveAge.value = 0;
+            }
+        }
+
+        u.uWaveAge.value = Math.min(10, u.uWaveAge.value + delta);
+
+        // Smooth decay for scroll-velocity shear
+        sceneBus.scrollVel *= Math.max(0, 1 - delta * 6.5);
+        u.uScrollVel.value += (sceneBus.scrollVel - u.uScrollVel.value) * Math.min(1, delta * 9);
 
         u.uMorph.value = Math.min(1, u.uMorph.value + delta / MORPH_SECONDS);
         l.chaosPulse = Math.max(0, l.chaosPulse - delta * 0.7);
@@ -157,14 +168,14 @@ export default function ParticleField({ texSize, pointSize, light = false }: { t
         l.accent.lerp(l.accentTarget, Math.min(1, delta * 3.5));
         (u.uAccent.value as THREE.Color).copy(l.accent);
 
-        // Project the pointer onto the z=0 plane for the repulsion field.
+        // Project pointer onto z=0 plane for magnetic repulsion + swirl.
         l.ray.set(sceneBus.pointer.x, sceneBus.pointer.y, 0.5).unproject(camera).sub(camera.position).normalize();
         const reach = -camera.position.z / (l.ray.z || -1);
         if (reach > 0) {
             l.pointer.copy(camera.position).addScaledVector(l.ray, reach);
         }
-        (u.uPointerWorld.value as THREE.Vector3).lerp(l.pointer, Math.min(1, delta * 6));
-        const repelTarget = t.mode === 'full' ? 1.6 * t.repel : 0;
+        (u.uPointerWorld.value as THREE.Vector3).lerp(l.pointer, Math.min(1, delta * 6.5));
+        const repelTarget = t.mode === 'full' ? 1.65 * t.repel : 0;
         u.uRepel.value += (repelTarget - u.uRepel.value) * Math.min(1, delta * 3);
     });
 
