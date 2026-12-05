@@ -1,93 +1,93 @@
 {
   "date": "2026-12-05",
-  "generated_at_utc": "2026-12-05T08:55:00Z",
-  "title": "Deep Capitulation Into a 5.02% Ten-Year: Extreme Panic Meets Zero Flow Confirmation",
-  "subtitle": "BTC slides 16.3% to $43,888 (MVRV 0.87x, RSI-14 11.5, Fear & Greed 9) as an NSA quantum-readiness headline collides with 97% Dec 8-9 Fed hike odds and a -5/5 macro headwind. Systematic S2 rule holds WAIT.",
+  "generated_at_utc": "2026-12-05T15:49:13Z",
+  "title": "Flash Crash Into a 5.02% Ten-Year: $42.4k BTC, 114 DVOL & Zero Flow Confirmation",
+  "subtitle": "BTC slides 18.4% to $42,408 (19% below realized price, RSI-14 11.5, Fear & Greed 9) as $7B+ in two-day liquidations collide with surprise -6,000 US payrolls and next week's Dec 8-9 FOMC decision. S2 holds WAIT.",
   "takeaways": [
-    "Macro & Fed pressure is locked at HEADWIND (-5/5): US 10Y yields pushed to 5.02% and DXY rose 3.4% in 30 days to 104.95 as markets price 97% odds of a 25bp Fed hike at the Dec 8-9 FOMC meeting, keeping Nasdaq (-6.0% 30d), S&P 500 (-5.1% 30d), and stablecoin liquidity ($279.5B, -4.5% 30d) under pressure.",
-    "Short-term technicals are severely stretched to the downside: BTC sits 24.5% below its 20D SMA ($59,834), 36.0% below its 50D SMA ($70,583), and 36.4% under its 200D SMA ($71,016) with a Death Cross active and RSI-14 compressed to 11.5 alongside 100 DVOL stress.",
-    "Medium-term on-chain valuation is deep in Capitulation (Day 24, Value Axis 92.7th pctile) with BTC 16% below its $52,059 realized price (MVRV 0.87x) and ETH 29% below its $1,943 realized price (MVRV 0.73x), yet the Flow Axis sits at 19.2 - far below the 50 threshold required to confirm accumulation.",
-    "Systematic S2 remains WAIT (0% target BTC exposure) because neither Gate 1 (daily close above $72,436, +2% over the 200D SMA) nor Gate 2 (Recovery flag ON with Flow >= 50) is active. Historical Capitulation regimes since 2012 returned a median -2.0% over 90 days (48% up) before turning positive at 365 days (+48.7% median, 69% up)."
+    "Macro & Fed pressure stays locked at HEADWIND (-5/5): US 10Y yields hold 5.02% and DXY climbed 3.34% in 30 days to 104.90 as Chair Kevin Warsh's Dec 8-9 FOMC meeting approaches with 3.8% Oct PCE colliding against a surprise -6,000 Nov US payrolls print, dragging Nasdaq (-6.0% 30d), S&P 500 (-5.1% 30d), and stablecoin supply ($279.5B, -4.5% 30d).",
+    "Short-term technicals and volatility hit extreme stress: BTC trades at $42,408 - 24.5% below its 20D SMA ($59,834), 36.0% under its 50D SMA ($70,583), and 36.4% below its 200D SMA ($71,016) with Death Cross active, RSI-14 at 11.5, and BTC DVOL spiking to 113.9 (ETH DVOL 110.0).",
+    "Medium-term valuation is deep inside Capitulation (Day 24, Value Axis 92.7th pctile) with BTC 19% below its $52,059 realized price (MVRV 0.87x) and ETH 31% under its $1,943 realized price (MVRV 0.73x), yet the Flow Axis sits at 19.2 - far below the 50 threshold required to trigger Recovery.",
+    "Systematic S2 remains WAIT (0% target BTC exposure) because neither Gate 1 (daily close above $72,436, +2% over the 200D SMA) nor Gate 2 (Recovery flag ON with Flow >= 50) is active. Across 18 Capitulation episodes since 2012, median 90-day forward returns were -2.0% (48% up) before skewing positive at 365 days (+48.7% median, 69% up)."
   ],
   "sections": [
     {
       "key": "macro",
       "heading": "Macro, Interest Rates, Fed Anticipation & Equities",
       "paragraphs": [
-        "Crypto's latest leg lower did not occur in isolation; it unfolded directly into a synchronized tightening of global financial conditions. Ahead of the December 8-9 FOMC meeting, rate markets on Kalshi price roughly 97% odds of a 25bp Federal Reserve rate hike from the 3.75%-4.00% band, echoed by the OECD's December 4 outlook projecting December tightening and further early-2027 hikes after US PCE inflation accelerated to 3.8% in October. Even as Charles Schwab flagged sputtering US employment momentum, bond markets pushed the US 10-year Treasury yield up roughly 9 bps on the week to 5.02% (+0.13 pts over 30 days) and lifted the US Dollar Index (DXY) 3.38% over 30 days to 104.95.",
-        "Higher real discount rates and a firmer dollar are draining risk appetite across asset classes simultaneously. Over the past 30 days, Nasdaq has retreated 6.02% to 24,187 (+0.24% over the last 7 days), the S&P 500 is down 5.09% to 7,297, and even Gold pulled back 7.11% to $3,783/oz. Inside crypto's liquidity plumbing, total stablecoin supply across all chains shrank 4.46% over 30 days to $279.5B - a classic liquidity contraction that leaves order books thin when headlines hit. Institutional US proxies confirm the de-risking: IBIT fell 18.64% over 7 days to $27.55 on $4.39B in dollar volume, MSTR dropped 21.1% to $64.40, and the 7-day Coinbase premium sits at -0.12%, registering steady US spot selling. Combined across yields, DXY, Nasdaq, stablecoins, and the Coinbase premium, the macro transmission score stands at HEADWIND (-5/5)."
+        "Crypto's latest leg lower unfolded directly into a stagflation-tinged macro squeeze. Ahead of Federal Reserve Chair Kevin Warsh's December 8-9 FOMC meeting - which includes an updated Summary of Economic Projections (SEP) and 2027 dot plot - policymakers face an uncomfortable split: headline PCE inflation climbed to 3.8% in October, locking in near-consensus pricing for a 25bp hike from the 3.75%-4.00% range, yet Friday's November jobs report delivered a surprise contraction of 6,000 nonfarm payrolls. Instead of sparking an immediate bond rally, yields held elevated with the US 10-year Treasury at 5.02% (+0.13 pts over 30 days) and the US Dollar Index (DXY) up 3.34% over 30 days to 104.90.",
+        "Higher discount rates and weakening growth data weighed across risk assets simultaneously. Equities rolled over into Friday's close (with Nvidia dropping roughly 7.8% and Nasdaq sliding 2.4% on the session), leaving Nasdaq down 6.02% over 30 days at 24,187, the S&P 500 down 5.09% at 7,297, and Gold off 7.11% at $3,783/oz. Inside crypto's dollar liquidity plumbing, total stablecoin supply across all chains contracted 4.46% over 30 days to $279.5B. US institutional proxies echoed broad de-risking: IBIT fell 18.64% over 7 days to $27.55 on $4.39B in volume, Strategy (MSTR) slid 21.1% over 7 days to $64.40, and the 7-day Coinbase premium sits at -0.12%, registering steady US spot selling. Across rates, DXY, equities, stablecoins, and US spot flows, our macro pressure score remains HEADWIND (-5/5)."
       ]
     },
     {
       "key": "cycle",
       "heading": "Cycle Regime & The Two-Axis Market Map",
       "paragraphs": [
-        "In cyclical terms, the Market Map has sat in Capitulation since November 11, 2026 - now Day 24 of the regime. The two-axis decomposition makes the core tension obvious at a glance: the Value Axis has climbed to the 92.7th historical percentile (driven by MVRV at 93, 7-day Fear & Greed at 97, and short-term holder MVRV at 96), signaling that price is historically discounted relative to aggregate network cost basis. Yet cheapness alone has rarely marked an immediate V-shaped bottom when capital is still leaving the system.",
-        "That missing ingredient is captured on the Flow Axis, which sits at just 19.2 - well below the 50 threshold required to trip the Recovery flag. Its weakest inputs explain why medium-term patience remains essential: 30-day price momentum ranks at the 1st percentile, the inverted 30-day DXY move at 3, 30-day stablecoin supply change at 4, distance to the 200-day moving average at 5, and inverted 30-day exchange net flow at 30. Historically across 18 Capitulation episodes (1,542 days) since 2012, forward 90-day BTC returns were essentially a coin flip (median -2.0%, positive 48% of the time; +0.2% median and 50% positive since 2020), while 365-day forward returns skewed meaningfully positive (+48.7% median, 69% positive since 2012; +28.0% median, 58% positive since 2020). In other words, deep value creates medium-term asymmetry, while weak flows explain why catching the falling knife carries prolonged drawdown risk."
+        "Through a Benjamin Cowen-style cycle lens, the Market Map has sat in Capitulation since November 11, 2026 - now Day 24 of the regime. The two-axis decomposition highlights the exact tension separating medium-term value from near-term timing: the Value Axis has risen to the 92.7th historical percentile (MVRV at 93, 7-day Fear & Greed at 97, and short-term holder MVRV at 96), signaling that spot prices now sit at steep discounts relative to aggregate on-chain cost basis. Historically, however, deep value alone rarely ends a downtrend while liquidity is still draining.",
+        "That missing confirmation sits on the Flow Axis at just 19.2 - well short of the 50 threshold required to trip the Recovery flag. Every flow input reflects capital exiting: 30-day price change ranks at the 1st percentile, 30-day stablecoin supply change at 4, inverted 30-day DXY at 4, distance to the 200-day moving average at 5, and inverted 30-day exchange net flow at 30. Across 18 Capitulation episodes (1,542 days) since 2012, forward 90-day BTC returns were essentially a coin flip (median -2.0%, positive 48% of the time; +0.2% median and 50% positive since 2020), while 365-day forward returns turned markedly asymmetric (+48.7% median, 69% positive since 2012; +28.0% median, 58% positive since 2020). Cheapness builds medium-term opportunity; weak flows explain why patience prevents catching falling knives."
       ]
     },
     {
       "key": "btc",
       "heading": "Short-Term Technicals, Price Action & BTC On-Chain Valuation",
       "paragraphs": [
-        "A December 2 NSA advisory urging faster institutional migration to post-quantum cryptography - even while stressing there is no immediate widespread threat and no evidence Bitcoin's security has been compromised - acted as an accelerant on an already fragile chart. BTC slid 16.25% in 24 hours to $43,888 (-26.85% over 7 days, -45.44% over 30 days, and -65.19% below its October 2025 $126,080 high), triggering over $2.07B in 24-hour cross-market liquidations. From a short-term technical perspective, momentum is deeply washed out: daily RSI(14) is pinned at 11.5, price is stretched 24.5% beneath its 20-day SMA ($59,834) and 36.0% below its 50-day SMA ($70,583), and a Death Cross (50D below the $71,016 200D SMA, last crossed downward on November 12) governs the intermediate trend.",
-        "On-chain cost-basis anchors now frame the battlefield for both short-term mean-reversion traders and medium-term allocators. BTC trades 16% below its network-wide Realized Price of $52,059 (MVRV 0.87x) and even under the Long-Term Holder realized cost basis of $48,121, while Short-Term Holders sit deeply underwater relative to their $71,874 cost basis (noting cohort data lags by roughly a week). Those bands often create layered overhead resistance on any relief rally: first near the $48.1k-$52.1k LTH/realized cluster, then the $59.8k 20D SMA, and finally the $70.6k-$71.9k 50D/200D/STH ceiling. Meanwhile, miners are absorbing the shock: hashprice has compressed to $24.72/PH/d and the next difficulty adjustment is tracking -6.06%, while +70,046 BTC moved onto exchanges over the past 7 days, confirming active spot distribution."
+        "What began as a post-quantum security scare after the December 2 NSA/CISA advisory - which urged accelerated migration to NIST post-quantum standards while stressing there is no immediate widespread threat - cascaded into a Friday evening flash crash. BTC plunged from near $48,100 toward $42,000 in under an hour as more than $3.6B in crypto positions were liquidated over 24 hours ($2.36B in a single hour) and two-day liquidations topped $7B. As of 12:38 UTC, BTC trades at $42,408 (-18.38% 24h, -26.89% 7d, -46.05% 30d, and -66.36% below its October 2025 $126,080 ATH). Short-term technicals are profoundly stretched: daily RSI(14) is pinned at 11.5, price sits 24.5% beneath its 20-day SMA ($59,834) and 36.0% beneath its 50-day SMA ($70,583), and a Death Cross (50D under the $71,016 200D SMA, crossed downward on November 12) anchors the bearish structure.",
+        "On-chain cost-basis levels now map clear overhead supply zones for short- and medium-term participants. BTC trades roughly 19% below its network Realized Price of $52,059 (MVRV 0.87x) and well beneath the Long-Term Holder realized price of $48,121, while Short-Term Holders sit deeply underwater relative to their $71,874 cost basis (noting cohort metrics lag by about a week). Any reflexive relief bounce must contend with layered resistance: first the $48.1k-$52.1k LTH and realized band, then the $59.8k 20D SMA, and finally the $70.6k-$71.9k 50D/200D/STH cluster. Meanwhile, spot supply keeps hitting venues (+70,046 BTC 7-day exchange netflow) and miner margins remain compressed at $24.72/PH/d hashprice ahead of an estimated -6.0% difficulty reduction."
       ]
     },
     {
       "key": "positioning",
       "heading": "Sentiment, Derivatives Stress & Leverage Positioning",
       "paragraphs": [
-        "Crowd psychology has hit full capitulation readings. The Crypto Fear & Greed Index registers 9 (Extreme Fear) today after touching 6 yesterday, bringing the 30-day average down to 15.7 and marking 168 Extreme Fear days over the past 365 days. Options markets reflect acute tail-risk pricing: Deribit's 30-day implied volatility index (DVOL) surged to 99.9 on BTC (99.7th percentile of the last year) and 101.3 on ETH, signaling that market makers are pricing large two-way swings around both forced liquidations and next week's FOMC decision.",
-        "Derivatives positioning reveals a subtle divergence worth monitoring closely. OKX BTC open interest has contracted 20.8% over 30 days to $2.86B - meaningful deleveraging, though still shy of the -25% flush threshold - yet 7-day annualized perpetual funding remains modestly positive across BTC (+4.83%), ETH (+3.11%), and SOL (+5.15%), and the OKX BTC long/short account ratio sits elevated at 2.64 (86th percentile over 180 days). That combination - extreme spot panic paired with retail accounts still leaning long on perps - explains why sharp liquidation cascades keep finding fuel and why short-term relief bounces can stay choppy until funding turns neutral or negative and spot inflows replace exchange deposits."
+        "Market psychology has reached full capitulation levels. The Crypto Fear & Greed Index reads 9 (Extreme Fear) today after hitting 6 yesterday, pulling its 30-day average down to 15.7 with 168 Extreme Fear days logged over the past 365 days. Options markets reacted sharply to Friday's liquidation cascade: Deribit's 30-day implied volatility index (DVOL) jumped to 113.9 on BTC and 110.0 on ETH, reflecting acute demand for downside protection and wide two-way swing pricing heading into Wednesday's FOMC announcement.",
+        "Derivatives positioning shows both heavy forced flushing and lingering long bias. OKX BTC open interest sits at $2.86B (down 20.8% over 30 days, while Hyperliquid BTC OI stands near $2.05B and options put/call OI ratio is 0.79). Yet 7-day annualized perpetual funding remains modestly positive across BTC (+4.83%), ETH (+3.11%), and SOL (+5.15%), and the OKX BTC long/short account ratio still reads 2.52 (moderating slightly from 2.64 earlier today). When spot panic coincides with retail accounts still leaning long on perps, relief bounces tend to stay erratic until funding cools toward zero or negative and exchange inflows subside."
       ]
     },
     {
       "key": "ecosystem",
       "heading": "Cross-Chain Reality Check: ETH & SOL Flows",
       "paragraphs": [
-        "During macro-driven risk-off regimes, Bitcoin dominance (53.23%) tends to act as the relative shelter while higher-beta Layer-1 ecosystems absorb steeper drawdowns. Ethereum dropped 13.22% in 24 hours to $1,386.44 (-42.97% 30d, -71.97% from its August 2025 $4,946 high), pushing ETH MVRV down to 0.73x (29% below its $1,943 realized price). With lower on-chain congestion, ETH daily burn slowed to roughly 438 ETH/day against 3,005 ETH/day issued, keeping net supply inflationary at +0.85% annualized. Even so, Ethereum's liquidity moat remains substantial: $128.2B in stablecoins (more than 10x Solana's $12.1B), $34.9B in DeFi TVL, $50.9B in 30-day DEX volume, and $354.7M in 30-day application fees.",
-        "Solana absorbed the sharpest percentage drawdown among the majors, falling 18.32% in 24 hours to $56.05 (-41.51% 30d and -80.89% from its January 2025 $293.31 high), sliding under the $60 handle during the liquidation wave. Unlike its peak speculative periods, Solana's activity metrics have cooled in tandem with price: 30-day DEX volume declined 26.5% versus the prior 30 days to $43.1B, 30-day app fees dropped to $241.2M, and DeFi TVL sits at $4.27B. Relative to Ethereum, Solana continues to punch far above its TVL weight in trading turnover, but sustained altcoin recovery historically follows - rather than leads - a stabilization in US yields, stablecoin issuance, and Bitcoin's 200-day trend."
+        "Risk-off deleveraging hit major Layer-1 ecosystems even harder from cycle highs while BTC dominance holds at 52.56%. Ethereum dropped 15.78% in 24 hours to $1,332.12 (-43.08% 30d and -73.07% from its August 2025 $4,946 high), putting ETH 31% below its $1,943 realized price (MVRV 0.73x). Lower gas congestion held ETH burn near 438 ETH/day against 3,005 ETH/day issued (+0.85% annualized net supply growth). Even under severe price drawdown, Ethereum maintains a deep settlement moat: $128.2B in stablecoins (over 10x Solana's $12.1B), $35.0B in DeFi TVL, $50.9B in 30-day DEX volume, and $355.5M in 30-day app fees.",
+        "Solana slid 16.72% in 24 hours to $55.21 (-41.62% 30d and -81.18% below its January 2025 $293.31 high), extending its break under $60 alongside cross-market liquidations. Over the past 30 days, Solana processed $44.2B in DEX volume and $242.5M in application fees on $4.44B of DeFi TVL, showing resilient trading velocity per dollar of TVL even as speculative risk appetite evaporates. Across past cycles, however, durable ETH and SOL outperformance has rarely begun until US Treasury yields cool, stablecoin supply expands, and Bitcoin reclaims its intermediate trend."
       ]
     },
     {
       "key": "s2",
       "heading": "Systematic S2 Rule & Machine-Readable Levels for AI Agents",
       "paragraphs": [
-        "The published S2 rule removes emotion from headlines like post-quantum scares and FOMC speculation by requiring one of two objective gates before allocating BTC exposure: Gate 1 (Trend) requires a daily close at least 2% above the 200-day moving average ($72,436 today), while Gate 2 (Recovery) requires the Market Map Recovery flag to turn ON (Value >= 65 and Flow >= 50). Today Gate 1 is OFF (-36.4% below the 200D SMA) and Gate 2 is OFF (Value passes at 92.7, but Flow fails at 19.2). Consequently, S2 outputs WAIT with 0% target BTC exposure.",
-        "For different horizons and automated consumers, today's telemetry breaks down cleanly. Short-term traders face an extreme oversold tape (RSI-14 11.5, Fear & Greed 9, DVOL 100) where reflexive dead-cat bounces can be violent, yet spot exchange inflows (+70k BTC) and positive funding (+4.8%) argue against assuming an instant trend reversal ahead of Dec 8-9 FOMC. Medium-term investors see deep-value pricing (BTC MVRV 0.87x, ETH MVRV 0.73x) that has historically rewarded 12-month patience, balanced against macro headwinds (-5/5) and a 24-day-old Capitulation regime. Autonomous AI agents can ingest the structured wutcharin.onchain.memo.v2 JSON below directly, tracking $72,436 (Gate 1), Flow >= 50 (Gate 2), US 10Y vs 5.0%, and 7-day exchange netflow as key state transitions. Commentary, not investment advice."
+        "The published S2 rule filters out headline noise - whether post-quantum advisories or surprise payroll prints - by requiring one of two objective gates before taking BTC exposure: Gate 1 (Trend) needs a daily close at least 2% above the 200-day moving average ($72,436 today), while Gate 2 (Recovery) requires the Market Map Recovery flag to turn ON (Value >= 65 and Flow >= 50). Today Gate 1 is OFF (-36.4% below the 200D SMA) and Gate 2 is OFF (Value passes at 92.7, while Flow sits at 19.2). S2 therefore holds WAIT with 0% target BTC exposure.",
+        "Across reader horizons, the telemetry stays unambiguous. Short-term traders confront extreme oversold conditions (RSI-14 11.5, Fear & Greed 9, BTC DVOL 113.9) where violent mean-reversion bounces can appear at any hour, yet +70k BTC in 7-day exchange inflows and positive funding (+4.8%) argue for caution ahead of the Dec 8-9 FOMC dot plot. Medium-term investors see historically compressed valuation multiples (BTC MVRV 0.87x, ETH MVRV 0.73x) offset by a -5/5 macro headwind and unconfirmed capital flows. Autonomous AI agents can consume the structured wutcharin.onchain.memo.v2 JSON below directly, watching $72,436 (Gate 1), Flow >= 50 (Gate 2), US 10Y vs 5.0%, and 7-day exchange netflow for regime transitions. Commentary, not investment advice."
       ]
     }
   ],
   "news": [
     {
-      "text": "Markets price 97% odds of a 25bp Fed hike at the Dec 8-9 FOMC meeting as OECD forecasts December tightening and further early-2027 hikes after 3.8% US PCE.",
-      "url": "https://finance.biggo.com/news/a669fe08-448d-4c94-a08a-f8d953b69b51"
+      "text": "Bitcoin flash-crashed toward $42,000 Friday evening with $3.6B+ liquidated in 24h ($2.36B in one hour) as Nov US payrolls fell 6,000 and Nasdaq dropped 2.4%.",
+      "url": "https://bitcoinmagazine.com/markets/bitcoin-price-flash-crash-42000"
     },
     {
-      "text": "US 10-year Treasury yield climbed ~9 bps on the week to 5.021% even as US labor data showed signs of cooling ahead of the Fed decision.",
-      "url": "https://www.morningstar.com/news/dow-jones/202612046673/10-year-treasury-yield-rises-to-5021-this-week-data-talk"
+      "text": "Two-day crypto liquidations topped $7B after the Dec 2 NSA/CISA post-quantum cryptography advisory rattled markets despite agencies noting no immediate widespread threat.",
+      "url": "https://cryptoslate.com/bitcoin-drops-below-42000-as-two-days-of-crypto-liquidations-top-7-billion/"
     },
     {
-      "text": "Bitcoin tumbled below $48k-$44k with $2.07B+ in 24h liquidations after a Dec 2 NSA post-quantum cryptography warning triggered panic despite no immediate breach.",
-      "url": "https://ceo.com.pl/en/bitcoin-sell-off-nsa-cryptography-warning-december-2026/"
+      "text": "Focus turns to Chair Kevin Warsh's Dec 8-9 FOMC meeting and dot plot after surprise US job losses collided with 3.8% Oct PCE inflation and 5.02% 10-year yields.",
+      "url": "https://www.aa.com.tr/en/economy/eyes-turn-to-fed-rate-decision-after-surprise-us-job-losses/4148756"
     },
     {
-      "text": "Solana fell beneath $60 amid widespread crypto liquidations and cooling 30-day DEX volume.",
+      "text": "Solana extended its drop beneath $60 amid widespread crypto liquidations and shrinking altcoin risk appetite.",
       "url": "https://cryptoticker.io/en/solana-crash-liquidations-solana-price-below-60-dollars/"
     }
   ],
   "telemetry": {
-    "prices_as_of": "2026-12-05 03:06 UTC",
+    "prices_as_of": "2026-12-05 12:38 UTC",
     "onchain_as_of": "2026-12-04",
-    "btc_price": 43888,
-    "btc_chg_24h": -16.25,
-    "btc_chg_30d": -45.44,
-    "btc_from_ath": -65.19,
-    "eth_price": 1386.44,
-    "eth_chg_24h": -13.22,
-    "sol_price": 56.05,
-    "sol_chg_24h": -18.32,
+    "btc_price": 42408,
+    "btc_chg_24h": -18.38,
+    "btc_chg_30d": -46.05,
+    "btc_from_ath": -66.36,
+    "eth_price": 1332.12,
+    "eth_chg_24h": -15.78,
+    "sol_price": 55.21,
+    "sol_chg_24h": -16.72,
     "btc_vs_200d_pct": -36.4,
     "btc_mvrv": 0.8676,
     "btc_realized_price": 52058.92,
@@ -111,8 +111,8 @@
     "macro": {
       "us10y": 5.022,
       "us10y_chg_30d": 0.128,
-      "dxy": 104.945,
-      "dxy_chg_30d": 3.38,
+      "dxy": 104.9,
+      "dxy_chg_30d": 3.34,
       "nasdaq": 24186.779,
       "nasdaq_chg_7d": 0.24,
       "nasdaq_chg_30d": -6.02,
@@ -284,7 +284,7 @@
       }
     ],
     "value_inputs": "MVRV 93; Fear & Greed (7d avg) 97; Short-term holder MVRV 96",
-    "flow_inputs": "Price vs 200-day average 5; 30-day price change 1; Exchange net flow (30d, inverted) 30; Stablecoin supply (30d change) 4; Dollar index (30d change, inverted) 3",
+    "flow_inputs": "Price vs 200-day average 5; 30-day price change 1; Exchange net flow (30d, inverted) 30; Stablecoin supply (30d change) 4; Dollar index (30d change, inverted) 4",
     "value_axis": 92.7,
     "flow_axis": 19.2,
     "regime": "Capitulation",
@@ -561,7 +561,7 @@
         "ma": 71015.6
       }
     ],
-    "btc_spot": 43888,
+    "btc_spot": 42408,
     "btc_realized": 52058.92,
     "btc_sth_realized": 71873.78,
     "btc_lth_realized": 48121.24,
@@ -584,27 +584,27 @@
     "trend_up": false,
     "assets": {
       "BTC": {
-        "chg_30d": -45.44,
-        "from_ath": -65.19
+        "chg_30d": -46.05,
+        "from_ath": -66.36
       },
       "ETH": {
-        "chg_30d": -42.97,
-        "from_ath": -71.97
+        "chg_30d": -43.08,
+        "from_ath": -73.07
       },
       "SOL": {
-        "chg_30d": -41.51,
-        "from_ath": -80.89
+        "chg_30d": -41.62,
+        "from_ath": -81.18
       }
     },
     "ecosystem": {
-      "eth_tvl": 34948131825.0,
-      "sol_tvl": 4270120262.0,
+      "eth_tvl": 34984711496.0,
+      "sol_tvl": 4444754113.0,
       "eth_stables": 128201700359.0,
       "sol_stables": 12089444638.0,
-      "eth_dex_30d": 50851802735.0,
-      "sol_dex_30d": 43068893549.0,
-      "eth_app_fees_30d": 354656819.0,
-      "sol_app_fees_30d": 241180954.0
+      "eth_dex_30d": 50863255072.0,
+      "sol_dex_30d": 44244203636.0,
+      "eth_app_fees_30d": 355493142.0,
+      "sol_app_fees_30d": 242489508.0
     },
     "fng_value": 9,
     "fng_label": "Extreme Fear",
@@ -616,10 +616,10 @@
       "SOL": 5.1543
     },
     "dvol": {
-      "BTC": 99.94,
-      "ETH": 101.31
+      "BTC": 113.9,
+      "ETH": 110.0
     },
-    "btc_ls_ratio": 2.64
+    "btc_ls_ratio": 2.52
   },
   "agent_context": {
     "schema": "wutcharin.onchain.memo.v2",
@@ -641,7 +641,7 @@
         "vs_50d_sma_pct": -36.0,
         "golden_cross": false,
         "btc_funding_7d_ann_pct": 4.83,
-        "btc_dvol": 99.94,
+        "btc_dvol": 113.9,
         "coinbase_premium_7d_pct": -0.1242
       },
       "medium_term": {
@@ -653,7 +653,7 @@
         "vs_200d_sma_pct": -36.4,
         "macro_pressure": "HEADWIND",
         "us10y_pct": 5.022,
-        "dxy": 104.945,
+        "dxy": 104.9,
         "nasdaq_30d_pct": -6.02,
         "stables_30d_pct": -4.46
       }
@@ -663,6 +663,6 @@
   "model": "Gemini Pro (Neon)",
   "used_search": true,
   "written_by": "Antigravity (Gemini Pro), synthesizing live macro, Fed/FOMC & crypto news search, short-term technicals, and on-chain metrics. AI automation showcase - commentary, not investment advice.",
-  "word_count": 1640,
+  "word_count": 1578,
   "reading_minutes": 8
 }
