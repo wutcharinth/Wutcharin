@@ -4,7 +4,7 @@ import { projects } from '../data/projects';
 
 // All internal routed case studies, agent demos, labs, and insights take part
 // in cross-navigation; external links and static .html artifacts stay out.
-const navProjects = projects.filter((p) => p.link.startsWith('/') && !p.link.endsWith('.html'));
+const navProjects = projects.filter((p) => p.link.startsWith('/') && !p.link.endsWith('.html') && !p.staticPage);
 
 interface ProjectNavigationProps {
     currentId: string;

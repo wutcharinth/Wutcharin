@@ -1,0 +1,66 @@
+# Daily refresh at 10:50 Bangkok (03:50 UTC). Commits the new JSON and triggers
+# Cloudflare Pages deploy so wutcharin.com/onchain/ updates automatically.
+name: On-chain dashboard - daily refresh
+
+on:
+  schedule:
+    - cron: "50 3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  deployments: write
+
+concurrency:
+  group: onchain-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh data and brief
+        working-directory: onchain
+        env:
+          SITE_DATA: ../public/onchain/data
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional; leave unset for the rules-based brief
+          BRIEF_MODEL: claude-sonnet-5-5
+        run: bash pipeline/run_daily.sh
+
+      - name: Commit new data
+        id: commit
+        run: |
+          git config user.name "onchain-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public/onchain/data
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "no changes"
+            exit 0
+          fi
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          git commit -m "data: on-chain refresh $(date -u +%Y-%m-%d)"
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.refresh.outputs.sha }}
+    secrets: inherit

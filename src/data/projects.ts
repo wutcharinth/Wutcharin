@@ -1,5 +1,5 @@
 import {
-    ShieldCheck, SquareKanban, StarHalf, Database,
+    Activity, ShieldCheck, SquareKanban, StarHalf, Database,
     FileText, ScanText, Code, Receipt, TrendingUp, Briefcase, Brain,
     Sparkles, Heart, Inbox, Bot, BookCheck, Plane, type LucideIcon,
 } from 'lucide-react';
@@ -26,6 +26,8 @@ export type Project = {
     tags: string[];
     /** Internal route, external URL, or static .html artifact. */
     link: string;
+    /** True when served as a standalone static page under /public (use <a>, not React Router <Link>). */
+    staticPage?: boolean;
     icon: LucideIcon;
     /** Hex accent — ambient glow today, scene accent from Phase 3 on. */
     accent: string;
@@ -40,6 +42,22 @@ export type Project = {
 
 export const projects: Project[] = [
     // --- Interactive lecture insights & data stories ---
+    {
+        id: 'onchain-daily',
+        formation: 'wave',
+        title: 'Crypto On-Chain Daily',
+        navTitle: 'Crypto on-chain daily',
+        role: 'Live Dashboard',
+        badge: 'Daily · On-Chain',
+        desc: "Daily on-chain, sentiment and positioning read for Bitcoin, Ethereum and Solana, with a backtested BUY / SELL / HOLD / WAIT rule. Refreshed automatically every morning.",
+        tagline: "BTC · ETH · SOL daily regime & S2 rule",
+        tags: ['BTC · ETH · SOL', 'D3.js', 'Python', 'Daily Pipeline'],
+        link: '/onchain/',
+        staticPage: true,
+        icon: Activity,
+        accent: '#f0a257',
+        tier: 'insight',
+    },
     {
         id: 'karpathy-deep-dive',
         formation: 'wave',
