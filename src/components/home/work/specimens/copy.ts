@@ -6,7 +6,7 @@ import type { Project } from '../../../../data/projects';
  * description; nothing here adds a claim.
  */
 export const DOES: Record<string, string> = {
-    'onchain-daily': 'Daily BTC, ETH and SOL on-chain read, regime map and backtested S2 trend rule.',
+    'onchain-daily': 'AI pipeline showcase (not financial advice): live on-chain dashboard and archived Gemini daily memos.',
     'risk-guard': 'Tests every transaction as it happens and pulls out the risky ones.',
     'project-flow': 'Runs Scrum on Jira: moves the work, flags scope creep, checks done.',
     'review-flow': 'Reads each review for sentiment and routes it to the team that fixes it.',

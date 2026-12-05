@@ -35,8 +35,8 @@ jobs:
         working-directory: onchain
         env:
           SITE_DATA: ../public/onchain/data
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional; leave unset for the rules-based brief
-          BRIEF_MODEL: claude-sonnet-5-5
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # optional; leave unset for the rules-based brief
+          BRIEF_MODEL: gemini-3.8-flash
         run: bash pipeline/run_daily.sh
 
       - name: Commit new data
@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "onchain-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A public/onchain/data
+          git add -A public/onchain/data public/onchain/memo
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "no changes"

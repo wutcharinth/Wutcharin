@@ -165,9 +165,10 @@ a { color: inherit; }
 /* Site bar & footer connecting back to wutcharin.com */
 .oc-sitebar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 14px;
   padding-bottom: 16px;
   margin-bottom: 24px;
   border-bottom: 1px solid var(--color-border-line);
@@ -178,6 +179,42 @@ a { color: inherit; }
   align-items: center;
   gap: 14px;
   min-width: 0;
+}
+
+.oc-sitebar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oc-sitebar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--color-border-line);
+  border-radius: 9999px;
+  background: var(--color-panel);
+}
+
+.oc-sitebar-tab {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-fg-muted);
+  padding: 5px 12px;
+  border-radius: 9999px;
+  transition: color 180ms ease, background-color 180ms ease;
+  white-space: nowrap;
+}
+
+.oc-sitebar-tab:hover { color: var(--color-fg); }
+
+.oc-sitebar-tab[aria-current="page"] {
+  background: var(--color-seg-active);
+  color: var(--color-fg);
 }
 
 .oc-brand {
@@ -222,10 +259,85 @@ a { color: inherit; }
 
 .oc-theme-btn:focus-visible,
 .oc-back:focus-visible,
-.oc-brand:focus-visible {
+.oc-brand:focus-visible,
+.oc-sitebar-tab:focus-visible,
+.oc-showcase-cta:focus-visible {
   outline: 2px solid var(--color-fg);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* AI Automation Showcase & Not-Financial-Advice callout */
+.oc-showcase-bar {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border: 1px solid var(--color-border-line);
+  border-radius: var(--cds-radius);
+  background: var(--color-panel);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.oc-showcase-copy {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.oc-showcase-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-fg);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+
+.oc-showcase-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-ok);
+  display: inline-block;
+  flex: none;
+}
+
+.oc-showcase-copy p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-fg-muted);
+}
+
+.oc-showcase-cta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-fg);
+  border: 1px solid var(--color-border-line);
+  border-radius: 9999px;
+  padding: 8px 15px;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.oc-showcase-cta:hover {
+  background: var(--color-fg);
+  color: var(--color-bg);
+  border-color: var(--color-fg);
+}
+
+@media (max-width: 560px) {
+  .oc-sitebar-tabs { order: 3; width: 100%; justify-content: space-between; }
+  .oc-sitebar-tab { flex: 1; text-align: center; }
+  .oc-back { display: none; }
 }
 
 .oc-footer {

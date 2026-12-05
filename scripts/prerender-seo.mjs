@@ -67,10 +67,27 @@ for (const pg of pages) {
   writeFileSync(out, h);
 }
 
-// Sitemap from the same route list.
+// Sitemap from the same route list + archived daily memos.
 const today = new Date().toISOString().slice(0, 10);
+const sitemapEntries = pages.map((p) => ({
+  loc: `${SITE}${p.path === '/' ? '/' : p.path}`,
+  lastmod: today,
+  priority: p.path === '/' ? '1.0' : '0.7',
+}));
+const memoIndexPath = join(root, 'public', 'onchain', 'data', 'memos', 'index.json');
+if (existsSync(memoIndexPath)) {
+  try {
+    const memoIndex = JSON.parse(readFileSync(memoIndexPath, 'utf8'));
+    sitemapEntries.push({ loc: `${SITE}/onchain/memo/`, lastmod: today, priority: '0.8' });
+    for (const m of memoIndex.memos || []) {
+      if (m && m.url) {
+        sitemapEntries.push({ loc: `${SITE}${m.url}`, lastmod: m.date || today, priority: '0.6' });
+      }
+    }
+  } catch { /* ignore malformed index */ }
+}
 writeFileSync(join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  pages.map((p) => `  <url><loc>${SITE}${p.path === '/' ? '/' : p.path}</loc><lastmod>${today}</lastmod><priority>${p.path === '/' ? '1.0' : '0.7'}</priority></url>`).join('\n') +
+  sitemapEntries.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority}</priority></url>`).join('\n') +
   `\n</urlset>\n`);
-console.log(`prerender-seo: ${pages.length} pages`);
+console.log(`prerender-seo: ${pages.length} pages, ${sitemapEntries.length} sitemap urls`);

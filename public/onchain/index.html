@@ -39,13 +39,49 @@
       <a href="/" class="oc-brand" aria-label="Wutcharin Thatan home">WT.</a>
       <a href="/" class="oc-back">&larr; wutcharin.com</a>
     </div>
-    <button type="button" class="oc-theme-btn" id="oc-theme-btn" aria-label="Toggle light or dark theme">Light</button>
+    <div class="oc-sitebar-tabs" role="navigation" aria-label="On-chain views">
+      <a href="/onchain/" class="oc-sitebar-tab" aria-current="page">Dashboard</a>
+      <a href="/onchain/memo/" class="oc-sitebar-tab">Daily Memos</a>
+    </div>
+    <div class="oc-sitebar-right">
+      <button type="button" class="oc-theme-btn" id="oc-theme-btn" aria-label="Toggle light or dark theme">Light</button>
+    </div>
   </nav>
   <header id="top">
     <p class="oc-kicker">On-chain daily · Bitcoin · Ethereum · Solana</p>
     <h1 class="oc-title">BTC · ETH · SOL On-Chain Daily</h1>
     <p class="oc-lede dash-skeleton" data-draw="kv" data-source="daily_brief" data-field="text" data-where="kind=headline" data-fetchpriority="high">—</p>
     <p class="oc-asof">Prices as of <span class="dash-skeleton" data-draw="kv" data-source="snapshot" data-field="as_of" data-where="asset=BTC">—</span> · On-chain data through <span class="dash-skeleton" data-draw="kv" data-source="kpis" data-field="as_of" data-where="id=btc_mvrv" data-fmt="date">—</span> · Refreshed every morning (Bangkok)</p>
+    <aside class="oc-showcase-bar" aria-label="Showcase disclaimer">
+      <div class="oc-showcase-copy">
+        <p class="oc-showcase-tag"><span class="oc-showcase-dot" aria-hidden="true"></span>AI Automation Showcase · Not Financial Advice</p>
+        <p>Built to demonstrate how automated data pipelines and Gemini AI synthesize macro, rates, technicals, sentiment, and on-chain data into daily memos and preserve full history. Commentary, not investment advice.</p>
+      </div>
+      <a href="/onchain/memo/" class="oc-showcase-cta">Read Daily Memos &rarr;</a>
+      <svg viewBox="0 0 740 58" style="width:100%;height:auto;margin-top:4px;display:block" role="img" aria-label="Automated daily pipeline: 12 public APIs to Python engine to Gemini AI to archived daily memos and live dashboard">
+        <defs><marker id="oc-p-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="var(--color-fg-muted)"/></marker></defs>
+        <rect x="2" y="6" width="130" height="46" rx="8" fill="var(--color-bg)" stroke="var(--color-border-line)"/>
+        <text x="12" y="23" fill="var(--color-fg-muted)" font-size="9" font-family="var(--font-mono)" letter-spacing="0.12em">01 · INGEST</text>
+        <text x="12" y="40" fill="var(--color-fg)" font-size="11.5" font-weight="600">12 Public APIs</text>
+        <line x1="134" y1="29" x2="150" y2="29" stroke="var(--color-fg-muted)" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#oc-p-arr)"/>
+        <rect x="154" y="6" width="130" height="46" rx="8" fill="var(--color-bg)" stroke="var(--color-border-line)"/>
+        <text x="164" y="23" fill="var(--color-fg-muted)" font-size="9" font-family="var(--font-mono)" letter-spacing="0.12em">02 · COMPUTE</text>
+        <text x="164" y="40" fill="var(--color-fg)" font-size="11.5" font-weight="600">19 JSON + S2 Rule</text>
+        <line x1="286" y1="29" x2="302" y2="29" stroke="var(--color-fg-muted)" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#oc-p-arr)"/>
+        <rect x="306" y="6" width="130" height="46" rx="8" fill="var(--color-bg)" stroke="var(--color-fg)" stroke-width="1.3"/>
+        <text x="316" y="23" fill="var(--color-fg-muted)" font-size="9" font-family="var(--font-mono)" letter-spacing="0.12em">03 · SYNTHESIZE</text>
+        <text x="316" y="40" fill="var(--color-fg)" font-size="11.5" font-weight="600">Gemini + Search</text>
+        <line x1="438" y1="29" x2="454" y2="29" stroke="var(--color-fg-muted)" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#oc-p-arr)"/>
+        <rect x="458" y="6" width="130" height="46" rx="8" fill="var(--color-bg)" stroke="var(--color-border-line)"/>
+        <text x="468" y="23" fill="var(--color-fg-muted)" font-size="9" font-family="var(--font-mono)" letter-spacing="0.12em">04 · ARCHIVE</text>
+        <text x="468" y="40" fill="var(--color-fg)" font-size="11.5" font-weight="600">Daily Memos</text>
+        <line x1="590" y1="29" x2="606" y2="29" stroke="var(--color-fg-muted)" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#oc-p-arr)"/>
+        <rect x="610" y="6" width="128" height="46" rx="8" fill="var(--color-bg)" stroke="var(--color-border-line)"/>
+        <circle cx="724" cy="18" r="3" fill="var(--color-ok)"/>
+        <text x="620" y="23" fill="var(--color-fg-muted)" font-size="9" font-family="var(--font-mono)" letter-spacing="0.12em">05 · DEPLOY</text>
+        <text x="620" y="40" fill="var(--color-fg)" font-size="11.5" font-weight="600">Live · 10:50 BKK</text>
+      </svg>
+    </aside>
   </header>
 
   <!-- 1. PULSE -->
@@ -266,7 +302,7 @@
         <div id="read-watch"><h3 class="oc-h3">What to watch</h3><ul class="oc-list dash-skeleton" data-draw="brief_list" data-kind="watch" data-source="daily_brief"></ul></div>
         <div id="read-news"><h3 class="oc-h3">In the news</h3><ul class="oc-list dash-skeleton" data-draw="brief_list" data-kind="news" data-source="daily_brief"></ul></div>
       </div>
-      <p class="oc-note" style="margin-top: var(--cds-gap-sm)">Written by Claude each morning from the refreshed numbers and a news search. Commentary, not investment advice.</p>
+      <p class="oc-note" style="margin-top: var(--cds-gap-sm)">Written by Gemini each morning from the refreshed numbers and a news search. Commentary, not investment advice.</p>
     </div>
   </section>
 
@@ -521,7 +557,7 @@
     </dl>
   </details>
   <footer class="oc-footer">
-    <span>Commentary, not investment advice.</span>
+    <span>AI automation showcase &middot; Commentary, not investment advice.</span>
     <a href="/">Wutcharin Thatan &middot; wutcharin.com</a>
   </footer>
 </div>

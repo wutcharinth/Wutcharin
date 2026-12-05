@@ -12,7 +12,8 @@
 - [The Human Edge](https://wutcharin.com/human-edge): Skills that matter in the AI era.
 - [AI Evolution Stats](https://wutcharin.com/ai-evolution): Model size and context length over time.
 - [Future of Work](https://wutcharin.com/future-of-work): Which jobs AI will change and create.
-- [Crypto On-Chain Daily](https://wutcharin.com/onchain/): Daily on-chain, sentiment and positioning dashboard for BTC, ETH and SOL, with a backtested BUY / SELL / HOLD / WAIT rule. Commentary, not investment advice.
+- [Crypto On-Chain Daily](https://wutcharin.com/onchain/): AI automation showcase (not financial advice) — live BTC/ETH/SOL on-chain dashboard refreshed daily via GitHub Actions and Gemini.
+- [On-Chain Daily Market Memos](https://wutcharin.com/onchain/memo/): Archived daily cycle and on-chain research memos generated automatically and preserved by date. Commentary, not investment advice.
 
 ## Agent demos
 - [RiskGuard AI](https://wutcharin.com/risk-guard): Transaction audit agent.

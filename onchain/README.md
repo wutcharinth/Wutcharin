@@ -12,7 +12,7 @@ A static dashboard (HTML + JS + JSON, no server) plus a daily Python pipeline th
 | `site/assets/` | `oc.css` + `oc*.js` (charts and tables), `theme.css` (colors/fonts — edit to match your brand), `dash-shim.js` (tiny data loader) |
 | `site/data/*.json` | Today's data snapshot (20 files, ~5 MB; gzip makes it ~1 MB over the wire) |
 | `pipeline/refresh.py` | Pulls ~12 free public APIs, computes everything, writes the JSON files (standard library only) |
-| `pipeline/brief.py` | Writes the daily brief — rules-based, or by Claude with news search if `ANTHROPIC_API_KEY` is set |
+| `pipeline/brief.py` | Writes the daily brief — rules-based, or by Gemini with Google Search news if `GEMINI_API_KEY` is set |
 | `pipeline/publish.py` | Copies results into `site/data/`, never replaces good data with an empty file, appends the decision log |
 | `pipeline/run_daily.sh` | Runs the three steps above |
 | `.github/workflows/daily.yml` | GitHub Actions: runs daily at 10:50 Bangkok and commits new data (your host redeploys) |
@@ -49,7 +49,7 @@ Details for each are in `AGENT_INSTRUCTIONS.md`.
 ## Daily refresh
 
 - Runs on GitHub Actions at **03:50 UTC (10:50 Bangkok)**; Coin Metrics publishes the previous UTC day's on-chain data by then.
-- Optional secret `ANTHROPIC_API_KEY` → the brief is written by Claude (`claude-sonnet-5-5`, change with `BRIEF_MODEL`) with 2–4 news items. Without it you get a rules-based brief and no news rows. Cost with the key: roughly a few US cents per day.
+- Optional secret `GEMINI_API_KEY` → the brief is written by Gemini (`gemini-3.8-flash`, change with `BRIEF_MODEL`) with Google Search grounding for 2–4 news items. Without it you get a rules-based brief and no news rows.
 - If a source fails, that dataset keeps yesterday's file and `site/data/_status.json` lists what was skipped.
 
 ## Important caveats
