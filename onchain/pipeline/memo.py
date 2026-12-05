@@ -92,7 +92,15 @@ def _load_summary_from_data(site_dir):
     kpis_list = read_rows("kpis")
     kpis = {r["id"]: r for r in kpis_list if isinstance(r, dict) and r.get("id")}
     fng = read_rows("fear_greed")
-    fng_last_8 = list(reversed(fng[-8:])) if fng else []
+    fng_last_8 = (
+        (
+            fng[:8]
+            if len(fng) >= 2 and str(fng[0].get("date", "")) >= str(fng[-1].get("date", ""))
+            else list(reversed(fng[-8:]))
+        )
+        if fng
+        else []
+    )
     mm_rows = read_rows("market_map")
     ag_rows = read_rows("agent_signal")
     macro = read_rows("macro_daily")
@@ -672,7 +680,12 @@ def _render_article_html(memo, prev_memo=None, next_memo=None, show_back_to_arch
     vis = memo.get("visuals") or {}
     issue_str = f"Memo #{memo.get('issue', 1):03d}"
     date_label = _fmt_date(memo["date"])
-    gen_label = f"Gemini · {memo.get('model', '')}" if memo.get("generator") == "gemini" else "Rules Engine"
+    if memo.get("generator") == "antigravity":
+        gen_label = f"Antigravity · {memo.get('model') or 'Gemini Pro'}"
+    elif memo.get("generator") == "gemini":
+        gen_label = f"Gemini · {memo.get('model', '')}"
+    else:
+        gen_label = "Rules Engine"
 
     vs200 = tel.get("btc_vs_200d_pct")
     vs200_cls = "memo-good" if (vs200 is not None and vs200 >= 0) else "memo-bad" if vs200 is not None else ""
@@ -1034,9 +1047,60 @@ ARCHIVE_JS = """(function () {
 })();"""
 
 
+def _load_content_json(path):
+    raw = json.load(open(path))
+    title = _clean(raw.get("title"))
+    subtitle = _clean(raw.get("subtitle"))
+    takeaways = [_clean(x) for x in (raw.get("takeaways") or []) if _clean(x)][:5]
+    default_keys = ["macro", "cycle", "btc", "positioning", "ecosystem", "s2"]
+    sections = []
+    for idx, sec in enumerate(raw.get("sections") or []):
+        heading = _clean(sec.get("heading"))
+        paras = [_clean(p) for p in (sec.get("paragraphs") or []) if _clean(p)]
+        skey = _clean(sec.get("key") or (default_keys[idx] if idx < len(default_keys) else f"sec{idx}"))
+        if heading and paras:
+            sections.append({"key": skey, "heading": heading, "paragraphs": paras})
+    if not title or len(sections) < 4:
+        raise ValueError("content-json is missing title or sections")
+    news = []
+    for item in raw.get("news") or []:
+        ntxt = _clean(item.get("text"))
+        nurl = item.get("url") if isinstance(item.get("url"), str) and item["url"].startswith("https://") else None
+        if ntxt and nurl:
+            news.append({"text": ntxt, "url": nurl})
+    gen = _clean(raw.get("generator") or "antigravity")
+    model = _clean(raw.get("model") or "Gemini Pro (Neon)")
+    return {
+        "title": title,
+        "subtitle": subtitle,
+        "takeaways": takeaways,
+        "sections": sections,
+        "news": news[:5],
+        "generator": gen,
+        "model": model,
+        "used_search": bool(raw.get("used_search", bool(news))),
+        "written_by": _clean(
+            raw.get("written_by")
+            or f"Antigravity ({model}), synthesizing live macro, Fed/news search, technicals, and on-chain metrics. AI automation showcase - commentary, not investment advice."
+        ),
+    }
+
+
 def main():
-    args = [a for a in sys.argv[1:] if a != "--force"]
-    force = "--force" in sys.argv[1:]
+    raw_args = list(sys.argv[1:])
+    force = "--force" in raw_args
+    content_json_path = None
+    args = []
+    i = 0
+    while i < len(raw_args):
+        if raw_args[i] == "--force":
+            i += 1
+        elif raw_args[i] == "--content-json" and i + 1 < len(raw_args):
+            content_json_path = raw_args[i + 1]
+            i += 2
+        else:
+            args.append(raw_args[i])
+            i += 1
 
     if len(args) >= 2 and args[0] == "--from-data":
         site_dir = args[1]
@@ -1046,7 +1110,7 @@ def main():
         summary = json.load(open(summary_path))
         brief_doc = json.load(open(brief_path)) if os.path.exists(brief_path) else {"rows": []}
     else:
-        print("Usage: memo.py SUMMARY_JSON BRIEF_JSON SITE_DIR [--force] | memo.py --from-data SITE_DIR [--force]", file=sys.stderr)
+        print("Usage: memo.py SUMMARY_JSON BRIEF_JSON SITE_DIR [--content-json FILE] [--force] | memo.py --from-data SITE_DIR [--content-json FILE] [--force]", file=sys.stderr)
         sys.exit(2)
 
     memos_data_dir = os.path.join(site_dir, "data", "memos")
@@ -1062,8 +1126,9 @@ def main():
     existing_today = json.load(open(today_path)) if os.path.exists(today_path) else None
     should_generate = (
         force
+        or content_json_path is not None
         or existing_today is None
-        or (existing_today.get("generator") != "gemini" and has_gemini_key)
+        or (existing_today.get("generator") == "rules" and has_gemini_key)
         or not existing_today.get("visuals")
     )
 
@@ -1072,7 +1137,9 @@ def main():
         telemetry = _build_telemetry(summary, visuals)
         agent_context = _build_agent_context(today, telemetry, visuals)
         memo_body = None
-        if has_gemini_key:
+        if content_json_path:
+            memo_body = _load_content_json(content_json_path)
+        elif has_gemini_key:
             try:
                 memo_body = _gemini_memo(today, summary, brief_doc, visuals)
             except Exception as e:

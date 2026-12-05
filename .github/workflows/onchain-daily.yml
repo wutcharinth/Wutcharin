@@ -1,10 +1,12 @@
-# Daily refresh at 10:50 Bangkok (03:50 UTC). Commits the new JSON and triggers
-# Cloudflare Pages deploy so wutcharin.com/onchain/ updates automatically.
+# Primary automation: Antigravity scheduled trigger at 10:50 Bangkok (Pro tier + live web search).
+# Self-healing fallback: this GitHub Actions cron runs 30 minutes later (11:20 Bangkok / 04:20 UTC)
+# and skips automatically if Antigravity already published today's memo on main, so the site never
+# misses a day and never overwrites Antigravity's analysis. Manual workflow_dispatch always runs.
 name: On-chain dashboard - daily refresh
 
 on:
   schedule:
-    - cron: "50 3 * * *"
+    - cron: "20 4 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -27,11 +29,29 @@ jobs:
         with:
           fetch-depth: 10
 
+      - name: Check if Antigravity already published today
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          TODAY=$(TZ=Asia/Bangkok date +%Y-%m-%d)
+          MEMO="public/onchain/data/memos/${TODAY}.json"
+          if [ -f "$MEMO" ] && python3 -c "import json,sys; d=json.load(open(sys.argv[1])); sys.exit(0 if d.get('generator')=='antigravity' else 1)" "$MEMO"; then
+            echo "Already published by Antigravity for ${TODAY} — skipping fallback."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           python-version: "3.12"
 
       - name: Refresh data and brief
+        if: steps.guard.outputs.skip != 'true'
         working-directory: onchain
         env:
           SITE_DATA: ../public/onchain/data
@@ -41,6 +61,7 @@ jobs:
 
       - name: Commit new data
         id: commit
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "onchain-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

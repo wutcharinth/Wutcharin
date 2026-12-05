@@ -1,1 +1,109 @@
-{"rows":[{"date":"2026-12-05","kind":"headline","asset":null,"text":"Market map: Capitulation, Recovery flag off. Fear & Greed is 9 (Extreme Fear) and BTC trades 16% below the average holder's cost. The published rule says WAIT.","url":null},{"date":"2026-12-05","kind":"regime","asset":null,"text":"Capitulation · Extreme Fear","url":null},{"date":"2026-12-05","kind":"asset","asset":"BTC","text":"BTC is at $43,888 (-16.2% in 24 hours), -16% versus the realized price of $52,059 (what the average coin last moved at). Recent buyers' average cost is $71,874 (holder-group data runs about a week behind). Exchange net flow over 7 days: +70,046 BTC. Funding on OKX averages +4.8% a year and implied volatility (DVOL) is 100. Hashprice is $24.72 per PH a day; the next difficulty change is estimated at -6.1%.","url":null},{"date":"2026-12-05","kind":"asset","asset":"ETH","text":"ETH is at $1,386 (-13.2% in 24 hours), -29% versus its realized price of $1,943. Over the last week about 3,005 ETH a day was issued and 438 burned; net supply is growing 0.85% a year. Funding on OKX averages +3.1% a year.","url":null},{"date":"2026-12-05","kind":"asset","asset":"SOL","text":"SOL is at $56.05 (-18.3% in 24 hours). Over 30 days its DEX volume was $43.1B (-26.5% vs the 30 days before) and apps earned $241M in fees. Stablecoins on Solana: $12.1B; DeFi TVL $4.3B. Funding +5.2% a year.","url":null},{"date":"2026-12-05","kind":"watch","asset":"BTC","text":"Agent BUY trigger: a daily close above $72,436 (2% over the 200-day average), or the Recovery flag turning on.","url":null},{"date":"2026-12-05","kind":"watch","asset":null,"text":"Market map: cheap & fearful 93 (65+ counts as cheap), money coming back 19 (needs 50+ for Recovery). Weakest flow inputs: 30-day price change 1, Dollar index (30d change, inverted) 3.","url":null},{"date":"2026-12-05","kind":"watch","asset":null,"text":"Alerts: BTC MVRV (price vs average cost basis): Below cost basis; Fear & Greed Index: Extreme panic; BTC exchange net flow (7 days): Coins moving to exchanges.","url":null},{"date":"2026-12-05","kind":"watch","asset":null,"text":"Fear & Greed 30-day average is 16; 168 of the last 365 days were Extreme Fear.","url":null}],"meta":[{"label":"Written by","value":"Rules-based summary of this run's numbers (no news search). Commentary, not investment advice."},{"label":"Prices as of","value":"2026-12-05 03:06 UTC"},{"label":"On-chain data through","value":"2026-12-04"}]}
+{
+  "rows": [
+    {
+      "date": "2026-12-05",
+      "kind": "headline",
+      "asset": null,
+      "text": "BTC dropped 16.3% to $43,888 as a Dec 2 NSA post-quantum warning triggered $2B+ in liquidations into a hawkish macro tape (US 10Y at 5.02%, 97% odds of a Dec 8-9 Fed hike). Fear & Greed sits at 9 (Extreme Fear), MVRV is 0.87x, and the S2 rule stays WAIT.",
+      "url": null
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "regime",
+      "asset": null,
+      "text": "Capitulation · Extreme Fear · Macro Headwind",
+      "url": null
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "asset",
+      "asset": "BTC",
+      "text": "BTC trades at $43,888 (-16.3% 24h, -45.4% 30d, -65.2% from its $126,080 high), sitting 16% below its $52,059 realized price (MVRV 0.87x) and 36.4% under the $71,016 200-day average. Short-term technicals are deeply washed out (RSI-14 at 11.5, Death Cross active), while +70,046 BTC flowed onto exchanges over 7 days, Coinbase premium averaged -0.12%, DVOL jumped to 100 (99.7th percentile), and hashprice compressed to $24.72/PH/d ahead of an estimated -6.1% difficulty cut.",
+      "url": null
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "asset",
+      "asset": "ETH",
+      "text": "ETH fell 13.2% in 24 hours to $1,386 (-43.0% 30d, -72.0% from ATH), trading 29% below its $1,943 realized price (MVRV 0.73x). Network issuance ran near 3,005 ETH/day against 438 ETH/day burned (+0.85% annualized net inflation), while Ethereum still anchors $128.2B in stablecoins, $34.9B in DeFi TVL, $50.9B in 30-day DEX volume, and $355M in 30-day app fees; OKX 7d funding is +3.1% and DVOL sits at 101.",
+      "url": null
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "asset",
+      "asset": "SOL",
+      "text": "SOL dropped 18.3% in 24 hours to $56.05 (-41.5% 30d, -80.9% from its $293.31 high), breaking below the $60 mark amid cross-market liquidations. On-chain usage cooled alongside price: 30-day DEX volume contracted 26.5% to $43.1B and app fees fell to $241M, leaving $12.1B in stablecoins and $4.3B in DeFi TVL while OKX 7d funding stays positive at +5.2%.",
+      "url": null
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "watch",
+      "asset": "BTC",
+      "text": "Dec 8-9 FOMC decision and 10Y Treasury yields: US 10Y hit 5.02% and DXY climbed to 104.95 (+3.4% 30d) as markets price a 25bp hike from 3.75%-4.00%; whether yields cool post-meeting will test the current -5/5 macro headwind.",
+      "url": null
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "watch",
+      "asset": "BTC",
+      "text": "S2 systematic BUY triggers: the rule stays WAIT (0% BTC exposure) until either a daily close above $72,436 (+2% above the 200D SMA) or the Market Map Recovery flag turns ON (flow axis must climb from 19.2 to 50+).",
+      "url": null
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "watch",
+      "asset": "BTC",
+      "text": "Short-term exhaustion vs spot selling: RSI-14 at 11.5 and Fear & Greed at 9 (30d avg 16) mark panic territory, yet +70,046 BTC in 7d exchange inflows, -4.5% 30d stablecoin contraction, and +4.8% BTC funding show dip-buyers remain levered.",
+      "url": null
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "watch",
+      "asset": null,
+      "text": "Active pipeline alerts: BTC MVRV below cost basis (0.87x), Fear & Greed extreme panic (9), and heavy 7-day BTC exchange inflows (+70,046 BTC); IBIT (-18.6% 7d on $4.39B vol) and MSTR (-21.1% 7d) echo institutional de-risking.",
+      "url": null
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "news",
+      "asset": null,
+      "text": "Fed hike odds jump to 97% ahead of the Dec 8-9 FOMC meeting as OECD forecasts a 25bp move and further early-2027 tightening after US PCE reached 3.8%.",
+      "url": "https://finance.biggo.com/news/a669fe08-448d-4c94-a08a-f8d953b69b51"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "news",
+      "asset": null,
+      "text": "US 10-year Treasury yield climbed ~9 bps this week to 5.021% as Charles Schwab noted sputtering US jobs growth still leaves a December Fed rate hike expected.",
+      "url": "https://www.morningstar.com/news/dow-jones/202612046673/10-year-treasury-yield-rises-to-5021-this-week-data-talk"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "news",
+      "asset": "BTC",
+      "text": "Bitcoin slid past $48k-$44k with over $2.07B in 24h liquidations after a Dec 2 NSA post-quantum cryptography advisory sparked fear despite no immediate breach.",
+      "url": "https://ceo.com.pl/en/bitcoin-sell-off-nsa-cryptography-warning-december-2026/"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "news",
+      "asset": "SOL",
+      "text": "Solana broke below $60 amid broad cross-market crypto liquidations and shrinking on-chain DEX activity.",
+      "url": "https://cryptoticker.io/en/solana-crash-liquidations-solana-price-below-60-dollars/"
+    }
+  ],
+  "meta": [
+    {
+      "label": "Written by",
+      "value": "Antigravity (Gemini Pro), from this run's refreshed numbers and live web search. AI automation showcase - commentary, not investment advice."
+    },
+    {
+      "label": "Prices as of",
+      "value": "2026-12-05 03:06 UTC"
+    },
+    {
+      "label": "On-chain data through",
+      "value": "2026-12-04"
+    }
+  ]
+}

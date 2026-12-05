@@ -236,9 +236,16 @@ def extract_visuals(summary, site_dir):
 
 def svg_pipeline_flow(memo):
     """Visual 00: Automated AI data-to-memo architecture flow."""
-    is_gemini = memo.get("generator") == "gemini"
-    synth_title = "Gemini AI" if is_gemini else "Rules Engine"
-    synth_sub = memo.get("model", "gemini-3.8-flash")[:16] if is_gemini else "Ready for Gemini"
+    gen = memo.get("generator")
+    if gen == "antigravity":
+        synth_title = "Antigravity AI"
+        synth_sub = (memo.get("model") or "Gemini Pro")[:16]
+    elif gen == "gemini":
+        synth_title = "Gemini AI"
+        synth_sub = (memo.get("model") or "gemini-3.8-flash")[:16]
+    else:
+        synth_title = "Rules Engine"
+        synth_sub = "Deterministic"
     issue = f"Memo #{memo.get('issue', 1):03d}"
     date_s = memo.get("date", "")
     nodes = [
@@ -444,10 +451,10 @@ def svg_cycle_flow(vis):
         ty = sy(tick)
         parts.append(f'<text x="{px0 - 7}" y="{ty + 3:.1f}" text-anchor="end" fill="var(--color-fg-muted)" font-size="9.5" font-family="var(--font-mono)">{tick}</text>')
     parts.append(
-        f'<text x="{px0 + pw/2:.1f}" y="{py0 + ph + 31}" text-anchor="middle" fill="var(--color-fg-muted)" font-size="10" font-family="var(--font-mono)">CHEAP &amp; FEARFUL (PERCENTILE) &rarr;</text>'
+        f'<text x="{px0 + pw/2:.1f}" y="{py0 + ph + 31}" text-anchor="middle" fill="var(--color-fg-muted)" font-size="10" font-family="var(--font-mono)">CHEAP &amp; FEARFUL (PERCENTILE) &#8594;</text>'
     )
     parts.append(
-        f'<text x="12" y="{py0 + ph/2:.1f}" text-anchor="middle" fill="var(--color-fg-muted)" font-size="10" font-family="var(--font-mono)" transform="rotate(-90 12 {py0 + ph/2:.1f})">MONEY COMING BACK &rarr;</text>'
+        f'<text x="12" y="{py0 + ph/2:.1f}" text-anchor="middle" fill="var(--color-fg-muted)" font-size="10" font-family="var(--font-mono)" transform="rotate(-90 12 {py0 + ph/2:.1f})">MONEY COMING BACK &#8594;</text>'
     )
 
     if len(trail) >= 2:
