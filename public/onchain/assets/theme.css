@@ -1,0 +1,291 @@
+/*
+ * theme.css - design tokens for BTC · ETH · SOL On-Chain Daily,
+ * aligned with wutcharin.com ("The Black Console" / "Daylight Console").
+ * oc.css and the chart scripts remain untouched and consume these tokens.
+ */
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/fonts/ClashDisplay-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/InstrumentSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Variable.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Default: The Black Console (dark) — matches wutcharin.com default */
+:root {
+  --font-anthropic-sans: "Helvetica Neue", Arial, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-anthropic-serif: "Clash Display", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+
+  --color-bg: #050505;
+  --color-panel: #0d0d0f;
+  --color-fg: #fafafa;
+  --color-fg-muted: #a3a3a3;
+  --color-border-line: rgba(255, 255, 255, 0.12);
+  --color-ok: #43c190;
+  --color-bad: #f26b5e;
+  --color-warn: #f0b44c;
+
+  --cds-text-secondary: var(--color-fg-muted);
+  --cds-border: 1px solid var(--color-border-line);
+  --cds-surface-popover: #141417;
+  --cds-shadow-popover: 0 12px 32px rgba(0, 0, 0, .55);
+  --cds-radius: 12px;
+
+  --cds-gap-xs: 4px;
+  --cds-gap-sm: 8px;
+  --cds-gap-md: 12px;
+  --cds-gap-lg: 20px;
+  --cds-gap-xl: 32px;
+  --cds-pad-sm: 8px;
+  --cds-pad-md: 14px;
+  --cds-pad-lg: 20px;
+
+  --cds-font-size-caption: 12.5px;
+  --cds-font-size-body: 15px;
+  --cds-font-size-heading: 20px;
+  --cds-font-size-title: 30px;
+  --cds-font-weight-medium: 600;
+
+  --cds-chart-axis: #8a8a92;
+  --cds-chart-grid: rgba(255, 255, 255, 0.08);
+  --cds-chart-muted: #6e6e75;
+  --cds-chart-reference: #8a8a92;
+  --cds-chart-status-critical: #f26b5e;
+
+  --color-seg-active: rgba(255, 255, 255, 0.09);
+  color-scheme: dark;
+}
+
+/* Daylight Console (light) — synced with wutcharin.com wt-theme toggle */
+html.light {
+  --color-bg: #f5f5f5;
+  --color-panel: #ffffff;
+  --color-fg: #0a0a0a;
+  --color-fg-muted: #6b6b6b;
+  --color-border-line: rgba(0, 0, 0, 0.12);
+  --color-ok: #0b6a4e;
+  --color-bad: #bf3329;
+  --color-warn: #93590a;
+
+  --cds-surface-popover: #ffffff;
+  --cds-shadow-popover: 0 8px 24px rgba(0, 0, 0, .12);
+  --cds-chart-axis: #6b6b6b;
+  --cds-chart-grid: rgba(0, 0, 0, 0.08);
+  --cds-chart-muted: #9a9a9a;
+  --cds-chart-reference: #6b6b6b;
+  --cds-chart-status-critical: #bf3329;
+
+  --color-seg-active: rgba(0, 0, 0, 0.07);
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-line) var(--color-bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-anthropic-sans);
+  font-size: var(--cds-font-size-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dash-root {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--cds-gap-lg) var(--cds-gap-md) 72px;
+  box-sizing: border-box;
+}
+
+a { color: inherit; }
+
+/* Brand typography refinements on top of oc.css */
+.oc-kicker,
+.oc-chapnum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+.oc-title,
+.oc-h2 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.oc-lede {
+  font-family: var(--font-anthropic-sans);
+  font-weight: 400;
+  color: var(--color-fg-muted);
+}
+
+.oc-big,
+.oc-kpi .oc-v,
+.oc-regime-v,
+.oc-axes .oc-v,
+.oc-action,
+.oc-fng-v,
+.oc-hist .oc-v {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.oc-tip {
+  border: 1px solid var(--color-border-line);
+}
+
+.oc-seg button[aria-pressed="true"] {
+  background: var(--color-seg-active);
+}
+
+/* Site bar & footer connecting back to wutcharin.com */
+.oc-sitebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--color-border-line);
+}
+
+.oc-sitebar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.oc-brand {
+  font-family: var(--font-anthropic-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--color-fg);
+}
+
+.oc-back {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-fg-muted);
+  transition: color 180ms ease;
+}
+
+.oc-back:hover { color: var(--color-fg); }
+
+.oc-theme-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-fg-muted);
+  background: transparent;
+  border: 1px solid var(--color-border-line);
+  border-radius: 9999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.oc-theme-btn:hover {
+  color: var(--color-fg);
+  border-color: var(--color-fg-muted);
+}
+
+.oc-theme-btn:focus-visible,
+.oc-back:focus-visible,
+.oc-brand:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.oc-footer {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--color-fg-muted);
+}
+
+.oc-footer a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border-line);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.oc-footer a:hover {
+  color: var(--color-fg);
+  border-color: var(--color-fg);
+}
+
+/* loading placeholder the drawings add and remove */
+.dash-skeleton {
+  position: relative;
+  color: transparent !important;
+  border-radius: 6px;
+  min-height: 1em;
+  background: linear-gradient(90deg, var(--color-border-line) 0%, var(--cds-chart-grid) 50%, var(--color-border-line) 100%);
+  background-size: 200% 100%;
+  animation: dash-shimmer 1.2s linear infinite;
+}
+.dash-skeleton * { visibility: hidden; }
+@keyframes dash-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .dash-skeleton { animation: none; } }
+
+/* select boxes used for "period" and "backtest" pickers */
+.dash-select {
+  font: inherit;
+  font-size: var(--cds-font-size-caption);
+  color: var(--color-fg);
+  background: var(--color-panel);
+  border: var(--cds-border);
+  border-radius: 8px;
+  padding: 4px 28px 4px 10px;
+  max-width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-fg-muted) 50%), linear-gradient(135deg, var(--color-fg-muted) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 55%, calc(100% - 9px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.dash-select:focus-visible {
+  outline: 2px solid var(--color-fg-muted);
+  outline-offset: 2px;
+}

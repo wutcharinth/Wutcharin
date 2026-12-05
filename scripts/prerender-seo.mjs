@@ -47,6 +47,9 @@ const template = readFileSync(join(dist, 'index.html'), 'utf8');
 const swap = (html, re, rep) => (re.test(html) ? html.replace(re, rep) : html);
 
 for (const pg of pages) {
+  if (pg.path !== '/' && existsSync(join(root, 'public', pg.path, 'index.html'))) {
+    continue;
+  }
   const url = SITE + (pg.path === '/' ? '/' : pg.path);
   const t = esc(pg.title), d = esc(pg.desc);
   let h = template;

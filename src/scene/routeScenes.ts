@@ -19,7 +19,7 @@ const TIER_FORMATION: Record<ProjectTier, FormationId> = {
 
 const derived = Object.fromEntries(
     projects
-        .filter((p) => p.link.startsWith('/') && !p.link.endsWith('.html'))
+        .filter((p) => p.link.startsWith('/') && !p.link.endsWith('.html') && !p.staticPage)
         .map((p) => [
             p.link,
             {

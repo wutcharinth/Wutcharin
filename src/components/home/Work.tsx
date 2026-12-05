@@ -44,11 +44,19 @@ const FILTERS: Array<{ id: Filter; label: string }> = [
 ];
 
 const isExternal = (p: Project) => p.link.startsWith('http') || p.link.endsWith('.html');
+const isStatic = (p: Project) => Boolean(p.staticPage);
 
 function ProjectLink({ project, className, children, ...rest }: { project: Project; className?: string; children: ReactNode } & Record<string, unknown>) {
     if (isExternal(project)) {
         return (
             <a href={project.link} target="_blank" rel="noopener noreferrer" className={className} data-cursor="open" {...rest}>
+                {children}
+            </a>
+        );
+    }
+    if (isStatic(project)) {
+        return (
+            <a href={project.link} className={className} data-cursor="open" {...rest}>
                 {children}
             </a>
         );
@@ -392,6 +400,7 @@ function IndexRow({
     onKeyboardFocus: (p: Project | null, rect?: DOMRect) => void;
 }) {
     const agent = project.tier === 'agent';
+    const live = agent || Boolean(project.staticPage);
     return (
         <ProjectLink
             project={project}
@@ -407,7 +416,7 @@ function IndexRow({
                 className="absolute inset-x-2 -top-px h-px origin-left scale-x-0 bg-signal transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
             />
             <span className="col-span-1 flex justify-center" aria-hidden="true">
-                {agent ? (
+                {live ? (
                     <span className="relative flex h-1.5 w-1.5">
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60 [animation-duration:2.4s]" />
                         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-signal" />
@@ -434,7 +443,7 @@ function IndexRow({
                 {project.tagline ?? project.role}
             </span>
             <span className="col-span-3 truncate text-right font-mono text-[11px] uppercase tracking-[0.18em] text-text-mute sm:col-span-1">
-                {agent ? 'Live' : project.tier === 'insight' ? 'Story' : 'Build'}
+                {agent ? 'Live' : project.staticPage ? 'Daily' : project.tier === 'insight' ? 'Story' : 'Build'}
             </span>
             <span className="col-span-1 flex justify-end">
                 <ArrowUpRight className="h-4 w-4 text-text-mute transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text-strong" aria-hidden="true" />

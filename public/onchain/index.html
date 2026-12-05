@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#050505">
+<title>BTC · ETH · SOL On-Chain Daily | Wutcharin Thatan</title>
+<meta name="description" content="Daily on-chain, sentiment and positioning read for Bitcoin, Ethereum and Solana, with a backtested BUY / SELL / HOLD / WAIT rule. Commentary, not investment advice.">
+<meta name="author" content="Wutcharin Thatan">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://wutcharin.com/onchain/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wutcharin Thatan">
+<meta property="og:url" content="https://wutcharin.com/onchain/">
+<meta property="og:title" content="BTC · ETH · SOL On-Chain Daily | Wutcharin Thatan">
+<meta property="og:description" content="Daily on-chain, sentiment and positioning read for Bitcoin, Ethereum and Solana, with a backtested BUY / SELL / HOLD / WAIT rule. Commentary, not investment advice.">
+<meta property="og:image" content="https://wutcharin.com/portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://wutcharin.com/onchain/">
+<meta name="twitter:title" content="BTC · ETH · SOL On-Chain Daily | Wutcharin Thatan">
+<meta name="twitter:description" content="Daily on-chain, sentiment and positioning read for Bitcoin, Ethereum and Solana, with a backtested BUY / SELL / HOLD / WAIT rule. Commentary, not investment advice.">
+<meta name="twitter:image" content="https://wutcharin.com/portrait.jpg">
+<link rel="preload" href="/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('wt-theme')==='light')document.documentElement.classList.add('light');}catch(e){}</script>
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/oc.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="assets/dash-shim.js"></script>
+</head>
+<body>
+<main class="dash-root">
+<div class="oc">
+  <nav class="oc-sitebar" aria-label="Site">
+    <div class="oc-sitebar-left">
+      <a href="/" class="oc-brand" aria-label="Wutcharin Thatan home">WT.</a>
+      <a href="/" class="oc-back">&larr; wutcharin.com</a>
+    </div>
+    <button type="button" class="oc-theme-btn" id="oc-theme-btn" aria-label="Toggle light or dark theme">Light</button>
+  </nav>
+  <header id="top">
+    <p class="oc-kicker">On-chain daily · Bitcoin · Ethereum · Solana</p>
+    <h1 class="oc-title">BTC · ETH · SOL On-Chain Daily</h1>
+    <p class="oc-lede dash-skeleton" data-draw="kv" data-source="daily_brief" data-field="text" data-where="kind=headline" data-fetchpriority="high">—</p>
+    <p class="oc-asof">Prices as of <span class="dash-skeleton" data-draw="kv" data-source="snapshot" data-field="as_of" data-where="asset=BTC">—</span> · On-chain data through <span class="dash-skeleton" data-draw="kv" data-source="kpis" data-field="as_of" data-where="id=btc_mvrv" data-fmt="date">—</span> · Refreshed every morning (Bangkok)</p>
+  </header>
+
+  <!-- 1. PULSE -->
+  <section id="pulse" class="oc-sec">
+    <p class="oc-chapnum">Today</p>
+    <h2 class="oc-h2">The pulse</h2>
+    <div class="oc-grid">
+      <article class="oc-card" id="card-btc">
+        <div class="oc-card-h"><span class="oc-asset"><span class="oc-sw" data-swatch="0"></span>Bitcoin · BTC</span><span class="oc-label">24h <b class="dash-skeleton" data-draw="kv" data-source="snapshot" data-field="chg_24h_pct" data-where="asset=BTC" data-fmt="spct" data-good="up">—</b></span></div>
+        <div class="oc-big dash-skeleton" data-draw="kv" data-source="snapshot" data-field="price_usd" data-where="asset=BTC" data-fmt="price" data-fetchpriority="high">—</div>
+        <div class="oc-chips"><span>7d <b data-draw="kv" data-source="snapshot" data-field="chg_7d_pct" data-where="asset=BTC" data-fmt="spct" data-good="up">—</b></span><span>30d <b data-draw="kv" data-source="snapshot" data-field="chg_30d_pct" data-where="asset=BTC" data-fmt="spct" data-good="up">—</b></span><span>From high <b data-draw="kv" data-source="snapshot" data-field="from_ath_pct" data-where="asset=BTC" data-fmt="spct" data-good="up">—</b></span><span>Mkt cap <b data-draw="kv" data-source="snapshot" data-field="mcap_usd" data-where="asset=BTC" data-fmt="usd">—</b></span></div>
+        <div class="oc-spark dash-skeleton" data-draw="spark" data-asset="BTC" data-source="btc_daily snapshot"></div>
+      </article>
+      <article class="oc-card" id="card-eth">
+        <div class="oc-card-h"><span class="oc-asset"><span class="oc-sw" data-swatch="1"></span>Ethereum · ETH</span><span class="oc-label">24h <b class="dash-skeleton" data-draw="kv" data-source="snapshot" data-field="chg_24h_pct" data-where="asset=ETH" data-fmt="spct" data-good="up">—</b></span></div>
+        <div class="oc-big dash-skeleton" data-draw="kv" data-source="snapshot" data-field="price_usd" data-where="asset=ETH" data-fmt="price" data-fetchpriority="high">—</div>
+        <div class="oc-chips"><span>7d <b data-draw="kv" data-source="snapshot" data-field="chg_7d_pct" data-where="asset=ETH" data-fmt="spct" data-good="up">—</b></span><span>30d <b data-draw="kv" data-source="snapshot" data-field="chg_30d_pct" data-where="asset=ETH" data-fmt="spct" data-good="up">—</b></span><span>From high <b data-draw="kv" data-source="snapshot" data-field="from_ath_pct" data-where="asset=ETH" data-fmt="spct" data-good="up">—</b></span><span>Mkt cap <b data-draw="kv" data-source="snapshot" data-field="mcap_usd" data-where="asset=ETH" data-fmt="usd">—</b></span></div>
+        <div class="oc-spark dash-skeleton" data-draw="spark" data-asset="ETH" data-source="eth_daily snapshot"></div>
+      </article>
+      <article class="oc-card" id="card-sol">
+        <div class="oc-card-h"><span class="oc-asset"><span class="oc-sw" data-swatch="2"></span>Solana · SOL</span><span class="oc-label">24h <b class="dash-skeleton" data-draw="kv" data-source="snapshot" data-field="chg_24h_pct" data-where="asset=SOL" data-fmt="spct" data-good="up">—</b></span></div>
+        <div class="oc-big dash-skeleton" data-draw="kv" data-source="snapshot" data-field="price_usd" data-where="asset=SOL" data-fmt="price" data-fetchpriority="high">—</div>
+        <div class="oc-chips"><span>7d <b data-draw="kv" data-source="snapshot" data-field="chg_7d_pct" data-where="asset=SOL" data-fmt="spct" data-good="up">—</b></span><span>30d <b data-draw="kv" data-source="snapshot" data-field="chg_30d_pct" data-where="asset=SOL" data-fmt="spct" data-good="up">—</b></span><span>From high <b data-draw="kv" data-source="snapshot" data-field="from_ath_pct" data-where="asset=SOL" data-fmt="spct" data-good="up">—</b></span><span>Mkt cap <b data-draw="kv" data-source="snapshot" data-field="mcap_usd" data-where="asset=SOL" data-fmt="usd">—</b></span></div>
+        <div class="oc-spark dash-skeleton" data-draw="spark" data-asset="SOL" data-source="sol_daily snapshot"></div>
+      </article>
+    </div>
+    <p class="oc-note" style="margin-top: var(--cds-gap-sm)">Whole crypto market: <b data-draw="kv" data-source="snapshot" data-field="mcap_usd" data-where="asset=Total crypto market" data-fmt="usd">—</b> (<b data-draw="kv" data-source="snapshot" data-field="chg_24h_pct" data-where="asset=Total crypto market" data-fmt="spct" data-good="up">—</b> in 24h). Bitcoin dominance <b data-draw="kv" data-source="snapshot" data-field="dominance_pct" data-where="asset=BTC" data-fmt="pct">—</b>. Sparklines show the last 90 days.</p>
+  </section>
+
+  <!-- 2. FEAR & GREED -->
+  <section id="scorecard" class="oc-sec">
+    <p class="oc-chapnum">30-second read</p>
+    <h2 class="oc-h2">Market map</h2>
+    <p class="oc-p">Two questions, kept apart so they can&rsquo;t cancel each other out. <b>How cheap and fearful is BTC?</b> uses MVRV, short-term holder MVRV and Fear &amp; Greed. <b>Is money coming back?</b> uses price against its 200-day average, 30-day momentum, exchange flows, stablecoin supply and the dollar. Each input is ranked against every earlier day since 2011, so 90 means more extreme than 90% of history. Together they place the market in one of six regimes, and the tables below show what BTC did after each one.</p>
+    <div class="oc-score">
+      <div class="oc-card" id="map-now">
+        <div class="oc-label">Regime at the last daily close, <span data-draw="kv" data-source="market_map" data-field="date" data-row="0" data-fmt="date">—</span></div>
+        <div class="oc-regime-v dash-skeleton" data-draw="kv" data-source="market_map" data-field="regime" data-row="0" data-fmt="text" data-fetchpriority="high">—</div>
+        <div class="oc-axes">
+          <div><div class="oc-label">Cheap &amp; fearful</div><div class="oc-v" data-draw="kv" data-source="market_map" data-field="value_axis" data-row="0" data-fmt="dec0">—</div></div>
+          <div><div class="oc-label">Money coming back</div><div class="oc-v" data-draw="kv" data-source="market_map" data-field="flow_axis" data-row="0" data-fmt="dec0">—</div></div>
+        </div>
+        <p class="oc-note">In this regime since <span data-draw="kv" data-source="market_map" data-field="regime_since" data-row="0" data-fmt="date">—</span> (<span data-draw="kv" data-source="market_map" data-field="days_in_regime" data-row="0" data-fmt="int">—</span> days). BTC vs its 200-day average: <span data-draw="kv" data-source="market_map" data-field="price_vs_200d_pct" data-row="0" data-fmt="spct">—</span>.</p>
+        <p class="oc-note" style="margin-top: 4px">Inputs, as percentiles of history: <span data-draw="kv" data-source="market_map" data-field="value_inputs" data-row="0" data-fmt="text">—</span>; <span data-draw="kv" data-source="market_map" data-field="flow_inputs" data-row="0" data-fmt="text">—</span>.</p>
+      </div>
+      <div class="oc-card" id="flag">
+        <div class="oc-card-h"><p class="oc-chart-t">Recovery flag</p><span class="oc-flag dash-skeleton" data-draw="flag_status" data-source="market_map" data-field="recovery_flag" data-row="0">—</span></div>
+        <p class="oc-chart-s">On when BTC is cheap and fearful (65 or more) and money is coming back (50 or more). It last switched on <span data-draw="kv" data-source="market_map" data-field="last_flag_start" data-row="0" data-fmt="date">—</span>; it has switched on <span data-draw="kv" data-source="market_map" data-field="flag_episodes_since_2012" data-row="0" data-fmt="int">—</span> times since 2012, each listed below.</p>
+        <p class="oc-p" style="margin: 0">After days in today&rsquo;s regime since 2012, BTC moved a median <b data-draw="kv" data-source="market_map" data-field="hist_median_90d_pct" data-row="0" data-fmt="spct">—</b> over the next 90 days and was higher <b data-draw="kv" data-source="market_map" data-field="hist_up_90d_pct" data-row="0" data-fmt="pct0">—</b> of the time. Over a year: median <b data-draw="kv" data-source="market_map" data-field="hist_median_365d_pct" data-row="0" data-fmt="spct">—</b>, higher <b data-draw="kv" data-source="market_map" data-field="hist_up_365d_pct" data-row="0" data-fmt="pct0">—</b> of the time. Since 2020 alone, the 90-day median was <b data-draw="kv" data-source="market_map" data-field="recent_median_90d_pct" data-row="0" data-fmt="spct">—</b>, higher <b data-draw="kv" data-source="market_map" data-field="recent_up_90d_pct" data-row="0" data-fmt="pct0">—</b> of the time.</p>
+      </div>
+    </div>
+    <div class="oc-card" id="map-chart-card" style="margin-top: var(--cds-gap-md)">
+      <p class="oc-chart-t">Where the market sits, with its path over the last 120 days</p>
+      <div class="oc-chart dash-skeleton" data-draw="map_chart" data-source="regime_daily" style="min-height: 300px"></div>
+    </div>
+    <div class="oc-card oc-table-wrap" id="regime-odds" style="margin-top: var(--cds-gap-md)">
+      <div class="oc-card-h"><p class="oc-chart-t">What BTC did next, by regime</p><select class="dash-select" data-draw="period_select" data-source="regime_stats" aria-label="Period"></select></div>
+      <p class="oc-chart-s">Median BTC price change after each day spent in a regime, and how often it was higher. Days overlap and there are only a few cycles, so read these as rough odds, not forecasts. 2020&ndash;now came after the rules were fixed, so it is the fairest test. Today&rsquo;s regime is highlighted.</p>
+      <table class="oc-table" data-source="regime_stats" data-row-key="period,group">
+        <thead><tr><th data-field="group">Regime</th><th data-field="days">Days</th><th data-field="median_90d_pct">90 days, median</th><th data-field="up_90d_pct">90 days, higher</th><th data-field="median_365d_pct">1 year, median</th><th data-field="up_365d_pct">1 year, higher</th></tr></thead>
+        <tbody data-draw="regime_stats_body"></tbody>
+      </table>
+    </div>
+    <div class="oc-card oc-table-wrap" id="flag-episodes" style="margin-top: var(--cds-gap-md)">
+      <p class="oc-chart-t">Every time the Recovery flag switched on since 2012</p>
+      <p class="oc-chart-s">The real test of the flag: what BTC did after each episode, newest first. A run of red at the top means the edge is fading.</p>
+      <table class="oc-table" data-source="flag_episodes" data-row-key="start">
+        <thead><tr><th data-field="start">Flag on</th><th data-field="btc_price">BTC</th><th data-field="fwd_90d_pct">+90 days</th><th data-field="fwd_180d_pct">+180 days</th><th data-field="fwd_365d_pct">+1 year</th><th data-field="worst_90d_pct">Worst drop within 90 days</th><th data-field="days_flagged">Days on</th></tr></thead>
+        <tbody data-draw="episodes_body"></tbody>
+      </table>
+    </div>
+    <div class="oc-grid2" style="margin-top: var(--cds-gap-md)">
+      <div class="oc-card"><p class="oc-chart-t">The two axes over time</p><div class="oc-legend"><span><span class="oc-sw" data-swatch="3"></span>Cheap &amp; fearful</span><span><span class="oc-sw" data-swatch="4"></span>Money coming back</span></div><div class="oc-chart dash-skeleton" data-draw="axes_chart" data-source="regime_daily"></div></div>
+      <div class="oc-card"><p class="oc-chart-t">BTC price, green while the Recovery flag was on (log scale)</p><div class="oc-legend"><span><span class="oc-sw" data-swatch="0"></span>BTC</span><span style="color: var(--color-fg-muted)"><span class="oc-line oc-dashed"></span>200-day average</span></div><div class="oc-chart dash-skeleton" data-draw="flag_price_chart" data-source="regime_daily"></div></div>
+    </div>
+    <div class="oc-score" style="margin-top: var(--cds-gap-md)">
+      <div class="oc-card" id="trend-filter">
+        <p class="oc-chart-t">Trend filter: the edge that held up best</p>
+        <p class="oc-p" style="margin: 0">The steadiest result in the test was risk control, not timing. Holding BTC only while its last close was above the 200-day average returned <b data-draw="kv" data-source="market_map" data-field="tf_cagr_2012_pct" data-row="0" data-fmt="pct0">—</b> a year since 2012 with a maximum drawdown of <b data-draw="kv" data-source="market_map" data-field="tf_maxdd_2012_pct" data-row="0" data-fmt="pct0">—</b>, against <b data-draw="kv" data-source="market_map" data-field="bh_cagr_2012_pct" data-row="0" data-fmt="pct0">—</b> a year and <b data-draw="kv" data-source="market_map" data-field="bh_maxdd_2012_pct" data-row="0" data-fmt="pct0">—</b> for simply holding. Since 2020: <b data-draw="kv" data-source="market_map" data-field="tf_cagr_2020_pct" data-row="0" data-fmt="pct0">—</b> and <b data-draw="kv" data-source="market_map" data-field="tf_maxdd_2020_pct" data-row="0" data-fmt="pct0">—</b>, against <b data-draw="kv" data-source="market_map" data-field="bh_cagr_2020_pct" data-row="0" data-fmt="pct0">—</b> and <b data-draw="kv" data-source="market_map" data-field="bh_maxdd_2020_pct" data-row="0" data-fmt="pct0">—</b>. Before fees and taxes.</p>
+      </div>
+      <div class="oc-card" id="alerts">
+        <p class="oc-chart-t">Alerts</p>
+        <p class="oc-chart-s">A regime change, or a signal past an extreme threshold. The daily refresh lists these in its phone notification.</p>
+        <ul class="oc-list oc-alerts dash-skeleton" data-draw="alerts_list" data-source="signals market_map"></ul>
+      </div>
+    </div>
+    <div class="oc-card oc-table-wrap" id="signals-table" style="margin-top: var(--cds-gap-md)">
+      <p class="oc-chart-t">Signal checklist</p>
+      <p class="oc-chart-s">Each signal with a fixed rule and a lean from +2 (supportive) to &minus;2 (stretched). Context only; they are not averaged into a score.</p>
+      <table class="oc-table oc-sig" data-source="signals" data-row-key="id">
+        <thead><tr><th data-field="signal">Signal and rule</th><th data-field="value">Now</th><th data-field="reading">Reading</th><th data-field="lean">Lean</th></tr></thead>
+        <tbody data-draw="signals_body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="agent" class="oc-sec">
+    <p class="oc-chapnum">Agent playbook</p>
+    <h2 class="oc-h2">Buy, sell, hold or wait</h2>
+    <p class="oc-p">A rule an AI agent can follow once a day, built from the two things that held up in testing: the 200-day trend and the Recovery flag. It is backtested over the last five years with trading fees, on BTC.</p>
+    <div class="oc-score">
+      <div class="oc-card" id="agent-today">
+        <div class="oc-label">Decision from the close of <span data-draw="kv" data-source="agent_signal" data-field="date" data-row="0" data-fmt="date">—</span></div>
+        <div class="oc-action dash-skeleton" data-draw="agent_action" data-source="agent_signal" data-field="action" data-row="0" data-fetchpriority="high">—</div>
+        <p class="oc-p" style="margin: 0 0 var(--cds-gap-xs)"><span data-draw="kv" data-source="agent_signal" data-field="reason" data-row="0" data-fmt="text">—</span>.</p>
+        <p class="oc-note">Position: <b data-draw="kv" data-source="agent_signal" data-field="current_exposure_pct" data-row="0" data-fmt="pct0">—</b> in BTC now, target <b data-draw="kv" data-source="agent_signal" data-field="target_exposure_pct" data-row="0" data-fmt="pct0">—</b>. BTC close <span data-draw="kv" data-source="agent_signal" data-field="btc_close" data-row="0" data-fmt="price">—</span>; 200-day average <span data-draw="kv" data-source="agent_signal" data-field="ma200" data-row="0" data-fmt="price">—</span>.</p>
+        <span data-draw="trigger_switch" data-source="agent_signal"></span>
+        <p class="oc-note" id="trig-buy" style="margin-top: 4px">Switches to BUY after a daily close above <b data-draw="kv" data-source="agent_signal" data-field="buy_trigger_price" data-row="0" data-fmt="price">—</b> (2% over today&rsquo;s 200-day average, which moves each day), or if the Recovery flag turns on.</p>
+        <p class="oc-note" id="trig-sell" style="margin-top: 4px" hidden>Switches to SELL after a daily close below <b data-draw="kv" data-source="agent_signal" data-field="sell_trigger_price" data-row="0" data-fmt="price">—</b> (2% under today&rsquo;s 200-day average) while the Recovery flag is off.</p>
+        <p class="oc-note" style="margin-top: 4px">Last trade in the backtest: <span data-draw="kv" data-source="agent_signal" data-field="last_trade_action" data-row="0" data-fmt="text">—</span> on <span data-draw="kv" data-source="agent_signal" data-field="last_trade_date" data-row="0" data-fmt="date">—</span> at <span data-draw="kv" data-source="agent_signal" data-field="last_trade_price" data-row="0" data-fmt="price">—</span>.</p>
+      </div>
+      <div class="oc-card" id="agent-rules">
+        <p class="oc-chart-t">The rules (S2)</p>
+        <ol class="oc-list">
+          <li>Decide once a day, on the UTC daily close. Act at the next refresh.</li>
+          <li>Hold 100% BTC while the trend is up or the Recovery flag is on. Otherwise hold 0% (cash or a stablecoin).</li>
+          <li>Trend up starts after a close 2% above the 200-day average, and ends after a close 2% below it. The band cuts trades caused by small wiggles around the line.</li>
+          <li>BUY moves 0% to 100%; SELL moves 100% to 0%; HOLD stays in; WAIT stays out.</li>
+          <li>Fees assumed: 0.25% per trade plus 0.05% slippage, and a stress test at double that.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="oc-h3" id="agent-tech">Technical panel</h3>
+    <div class="oc-kpis">
+      <div class="oc-kpi"><div class="oc-label">Trend</div><div class="oc-v oc-v-sm" data-draw="kv" data-source="agent_signal" data-field="trend_up" data-row="0" data-fmt="trend">—</div><div class="oc-sub">Last crossed <span data-draw="kv" data-source="agent_signal" data-field="last_200d_cross" data-row="0" data-fmt="date">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">vs 20 / 50 / 200-day average</div><div class="oc-v oc-v-sm"><span data-draw="kv" data-source="agent_signal" data-field="vs_20d_pct" data-row="0" data-fmt="spct">—</span> / <span data-draw="kv" data-source="agent_signal" data-field="vs_50d_pct" data-row="0" data-fmt="spct">—</span> / <span data-draw="kv" data-source="agent_signal" data-field="vs_200d_pct" data-row="0" data-fmt="spct">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">RSI (14 days)</div><div class="oc-v" data-draw="kv" data-source="agent_signal" data-field="rsi14" data-row="0" data-fmt="dec1">—</div><div class="oc-sub">Under 30 oversold, over 70 overbought</div></div>
+      <div class="oc-kpi"><div class="oc-label">90-day momentum</div><div class="oc-v" data-draw="kv" data-source="agent_signal" data-field="return_90d_pct" data-row="0" data-fmt="spct" data-good="up">—</div><div class="oc-sub">New 50-day high: <span data-draw="kv" data-source="agent_signal" data-field="new_50d_high" data-row="0" data-fmt="yesno">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">50 / 200-day cross</div><div class="oc-v oc-v-sm" data-draw="kv" data-source="agent_signal" data-field="golden_cross" data-row="0" data-fmt="cross">—</div></div>
+      <div class="oc-kpi"><div class="oc-label">Confirmed Recovery</div><div class="oc-v" data-draw="kv" data-source="agent_signal" data-field="confirmed_recovery" data-row="0" data-fmt="onoff">—</div><div class="oc-sub">Recovery flag on and price above the 200-day average</div></div>
+    </div>
+    <p class="oc-note">In testing since 2012, strength tended to continue: new 50-day highs and RSI over 70 were followed by above-average gains. Oversold readings during a crash were not reliable buy signals, so RSI is shown for context and is not part of the rules.</p>
+
+    <div class="oc-card oc-table-wrap" id="agent-backtest" style="margin-top: var(--cds-gap-md)">
+      <div class="oc-card-h"><p class="oc-chart-t">Backtest: $1,000, after fees</p><select class="dash-select" data-draw="strat_select" data-source="strategy_stats" aria-label="Test"></select></div>
+      <p class="oc-chart-s">Each strategy decides at a daily close and trades at the next close. Fees and slippage are taken from every trade. Max drawdown is the worst fall from a peak. DCA spreads the $1,000 into equal weekly buys instead.</p>
+      <table class="oc-table" data-source="strategy_stats" data-row-key="table,strategy,window">
+        <thead><tr><th data-field="strategy">Strategy</th><th data-field="end_value_usd">$1,000 became</th><th data-field="cagr_pct">Per year</th><th data-field="max_drawdown_pct">Max drawdown</th><th data-field="sharpe">Sharpe</th><th data-field="trades">Trades</th><th data-field="fees_usd">Fees paid</th><th data-field="in_market_pct">In market</th></tr></thead>
+        <tbody data-draw="strat_body"></tbody>
+      </table>
+    </div>
+    <div class="oc-card" id="agent-equity" style="margin-top: var(--cds-gap-md)">
+      <p class="oc-chart-t">Value of $1,000 over five years, after fees</p>
+      <div class="oc-legend"><span style="color: var(--color-fg)"><span class="oc-line"></span>S2 (recommended)</span><span><span class="oc-sw" data-swatch="3"></span>S0 trend only</span><span><span class="oc-sw" data-swatch="0"></span>Buy &amp; hold</span><span><span class="oc-sw" style="background: var(--color-ok); opacity: .35"></span>S2 in the market</span></div>
+      <div class="oc-chart oc-tall dash-skeleton" data-draw="equity_chart" data-source="strategy_equity"></div>
+    </div>
+    <div class="oc-grid2" style="margin-top: var(--cds-gap-md)">
+      <div class="oc-card oc-table-wrap oc-scroll" id="agent-trades">
+        <p class="oc-chart-t">Every S2 trade in the test</p>
+        <table class="oc-table" data-source="strategy_trades" data-row-key="date">
+          <thead><tr><th data-field="date">Date</th><th data-field="action">Action</th><th data-field="btc_price">BTC</th><th data-field="fee_usd">Fee</th><th data-field="equity_after_usd">Value after</th></tr></thead>
+          <tbody data-draw="trades_body"></tbody>
+        </table>
+      </div>
+      <div class="oc-card oc-table-wrap oc-scroll" id="agent-log">
+        <p class="oc-chart-t">Live record</p>
+        <p class="oc-chart-s">Each morning&rsquo;s decision is saved here as it happens and never edited. Over time, this shows whether the rule works outside the backtest.</p>
+        <table class="oc-table" data-source="decision_log" data-row-key="id">
+          <thead><tr><th data-field="id">Day</th><th data-field="action">Action</th><th data-field="target_exposure_pct">Target</th><th data-field="btc_close">BTC close</th><th data-field="reason">Why</th></tr></thead>
+          <tbody data-draw="log_body"></tbody>
+        </table>
+      </div>
+    </div>
+    <details class="oc-details" id="agent-caveats" style="margin-top: var(--cds-gap-md)">
+      <summary>Read before letting an agent trade on this</summary>
+      <dl>
+        <dt>Not a live record</dt><dd>The rules were chosen with this history in view, so the backtest flatters them. The live record above is the honest test.</dd>
+        <dt>When it lags</dt><dd>In strong bull markets it trailed buy and hold, because it buys late and sells on dips below the band. It earned its keep by cutting the deep drawdowns. Switch the table to &ldquo;earlier 5-year windows&rdquo; to see both.</dd>
+        <dt>BTC only</dt><dd>On ETH, adding the BTC-based Recovery flag made results worse than the plain trend rule; on SOL it helped. Neither was designed for those coins, so treat them as untested.</dd>
+        <dt>Not modelled</dt><dd>Taxes, withdrawal fees, exchange outages or failures, stablecoin risk, interest on cash, and orders that fill late in fast markets.</dd>
+        <dt>Guardrails</dt><dd>Cap the money the agent controls, allow at most one trade a day, use limit orders with a slippage cap, add a kill switch, and ask for human approval before each trade until the live record has built up.</dd>
+        <dt>Not advice</dt><dd>This is a research tool, not investment advice.</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section id="fear" class="oc-sec">
+    <p class="oc-chapnum">Crowd mood</p>
+    <h2 class="oc-h2">Fear &amp; Greed Index</h2>
+    <p class="oc-p">A 0–100 read of market mood from alternative.me, built from volatility, momentum and volume, social media, Bitcoin dominance and search trends. It measures how traders feel, not what the chain says. The chapters below test the mood against on-chain data.</p>
+    <div class="oc-fng">
+      <div class="oc-gauge" id="fng-gauge">
+        <div class="oc-gauge-box dash-skeleton" data-draw="fng_gauge" data-source="fear_greed"></div>
+        <div class="oc-fng-v dash-skeleton" data-draw="kv" data-source="fear_greed" data-field="value" data-row="0" data-fmt="int" data-tone="fng" data-fetchpriority="high">—</div>
+        <div class="oc-fng-l" data-draw="kv" data-source="fear_greed" data-field="label" data-row="0" data-tone="fng">—</div>
+        <div class="oc-asof"><span data-draw="kv" data-source="fear_greed" data-field="date" data-row="0" data-fmt="date">—</span></div>
+      </div>
+      <div>
+        <div class="oc-hist">
+          <div><div class="oc-label">Yesterday</div><div class="oc-v" data-draw="kv" data-source="fear_greed" data-field="value" data-row="1" data-fmt="int" data-tone="fng">—</div><div class="oc-sub" data-draw="kv" data-source="fear_greed" data-field="label" data-row="1">—</div></div>
+          <div><div class="oc-label">A week ago</div><div class="oc-v" data-draw="kv" data-source="fear_greed" data-field="value" data-row="7" data-fmt="int" data-tone="fng">—</div><div class="oc-sub" data-draw="kv" data-source="fear_greed" data-field="label" data-row="7">—</div></div>
+          <div><div class="oc-label">A month ago</div><div class="oc-v" data-draw="kv" data-source="fear_greed" data-field="value" data-row="30" data-fmt="int" data-tone="fng">—</div><div class="oc-sub" data-draw="kv" data-source="fear_greed" data-field="label" data-row="30">—</div></div>
+        </div>
+        <p class="oc-p">30-day average: <b data-draw="kv" data-source="kpis" data-field="value" data-where="id=fng_avg_30d" data-fmt="dec1">—</b>. Over the past 365 days the index sat in Extreme Fear (under 25) on <b data-draw="kv" data-source="kpis" data-field="value" data-where="id=fng_xfear_365" data-fmt="int">—</b> days. The last reading this low or lower was <b data-draw="kv" data-source="kpis" data-field="value" data-where="id=fng_prev_low" data-fmt="int">—</b> on <b data-draw="kv" data-source="kpis" data-field="ref_date" data-where="id=fng_prev_low" data-fmt="date">—</b>.</p>
+      </div>
+    </div>
+    <div class="oc-card" id="fng-history" style="margin-top: var(--cds-gap-md)">
+      <p class="oc-chart-t">Mood against price</p>
+      <p class="oc-chart-s">Daily index as a colored strip under the BTC price (log scale). Extreme Fear has tended to cluster near local lows.</p>
+      <div class="oc-legend"><span><span class="oc-sw" style="background: var(--color-bad)"></span>Extreme Fear</span><span><span class="oc-sw" style="background: var(--color-warn)"></span>Fear</span><span><span class="oc-sw" style="background: var(--cds-chart-muted)"></span>Neutral</span><span><span class="oc-sw" style="background: var(--color-ok); opacity: .55"></span>Greed</span><span><span class="oc-sw" style="background: var(--color-ok)"></span>Extreme Greed</span></div>
+      <div class="oc-chart oc-tall dash-skeleton" data-draw="fng_chart" data-source="fear_greed btc_daily" style="min-height: 280px"></div>
+    </div>
+  </section>
+
+  <!-- 3. TODAY'S READ -->
+  <section id="read" class="oc-sec">
+    <p class="oc-chapnum">Analysis · <span data-draw="kv" data-source="daily_brief" data-field="date" data-where="kind=headline" data-fmt="date">—</span></p>
+    <h2 class="oc-h2">Today’s read</h2>
+    <div class="oc-brief">
+      <span class="oc-regime dash-skeleton" data-draw="kv" data-source="daily_brief" data-field="text" data-where="kind=regime">—</span>
+      <div class="oc-bgrid">
+        <div class="oc-card" id="read-btc"><p class="oc-label"><span class="oc-sw" data-swatch="0"></span> Bitcoin</p><p class="dash-skeleton" data-draw="kv" data-source="daily_brief" data-field="text" data-where="kind=asset&amp;asset=BTC">—</p></div>
+        <div class="oc-card" id="read-eth"><p class="oc-label"><span class="oc-sw" data-swatch="1"></span> Ethereum</p><p class="dash-skeleton" data-draw="kv" data-source="daily_brief" data-field="text" data-where="kind=asset&amp;asset=ETH">—</p></div>
+        <div class="oc-card" id="read-sol"><p class="oc-label"><span class="oc-sw" data-swatch="2"></span> Solana</p><p class="dash-skeleton" data-draw="kv" data-source="daily_brief" data-field="text" data-where="kind=asset&amp;asset=SOL">—</p></div>
+      </div>
+      <div class="oc-grid2">
+        <div id="read-watch"><h3 class="oc-h3">What to watch</h3><ul class="oc-list dash-skeleton" data-draw="brief_list" data-kind="watch" data-source="daily_brief"></ul></div>
+        <div id="read-news"><h3 class="oc-h3">In the news</h3><ul class="oc-list dash-skeleton" data-draw="brief_list" data-kind="news" data-source="daily_brief"></ul></div>
+      </div>
+      <p class="oc-note" style="margin-top: var(--cds-gap-sm)">Written by Claude each morning from the refreshed numbers and a news search. Commentary, not investment advice.</p>
+    </div>
+  </section>
+
+  <!-- RANGE BAR -->
+  <div class="oc-range" id="range">
+    <span>Chart range</span>
+    <span class="oc-seg" role="group" aria-label="Chart range">
+      <button type="button" class="oc-rbtn" data-range="90" aria-pressed="false">90D</button>
+      <button type="button" class="oc-rbtn" data-range="365" aria-pressed="false">1Y</button>
+      <button type="button" class="oc-rbtn" data-range="1095" aria-pressed="false">3Y</button>
+      <button type="button" class="oc-rbtn" data-range="0" aria-pressed="true">Since 2020</button>
+    </span>
+    <nav aria-label="Chapters"><a href="#scorecard">Map</a><a href="#agent">Agent</a><a href="#btc">Bitcoin</a><a href="#eth">Ethereum</a><a href="#sol">Solana</a><a href="#positioning">Positioning</a><a href="#macro">Macro</a><a href="#compare">Side by side</a></nav>
+  </div>
+
+  <!-- 4. BITCOIN -->
+  <section id="btc" class="oc-sec" style="margin-top: var(--cds-gap-xl)">
+    <p class="oc-chapnum">Chapter 1 · Bitcoin</p>
+    <h2 class="oc-h2">Testing the market’s cost basis</h2>
+    <p class="oc-p"><b>Realized price</b> values every coin at the price it last moved on-chain, which makes it roughly the average price holders paid. <b>MVRV</b> is market value divided by that realized value: above 1 the average holder is in profit, below 1 the average holder is under water. Below 1 is rare and has marked the deepest parts of past bear markets.</p>
+    <div class="oc-kpis">
+      <div class="oc-kpi" id="btc-kpi-live"><div class="oc-label">Live price vs realized price</div><div class="oc-v" data-draw="kv" data-source="live_vs_realized" data-field="live_vs_realized_pct" data-where="asset=BTC" data-fmt="spct" data-good="up">—</div><div class="oc-sub">Realized price <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_realized_price" data-fmt="price">—</span></div></div>
+      <div class="oc-kpi" id="btc-kpi-mvrv"><div class="oc-label">MVRV at last daily close</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_mvrv" data-fmt="x">—</div><div class="oc-sub">30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=btc_mvrv" data-fmt="spct" data-good="up">—</span></div></div>
+      <div class="oc-kpi" id="btc-kpi-pctile"><div class="oc-label">Days since 2018 with a lower MVRV</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_mvrv_pctile" data-fmt="pct0">—</div><div class="oc-sub">Lower share = cheaper vs history</div></div>
+      <div class="oc-kpi" id="btc-kpi-prev"><div class="oc-label">Previous close below realized</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="ref_date" data-where="id=btc_prev_under1" data-fmt="month">—</div><div class="oc-sub"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_prev_under1" data-fmt="int">—</span> days before the last close</div></div>
+    </div>
+    <div class="oc-card" id="btc-rp">
+      <p class="oc-chart-t">Price against realized price</p>
+      <div class="oc-legend"><span><span class="oc-sw" data-swatch="0"></span>BTC price</span><span style="color: var(--color-fg-muted)"><span class="oc-line oc-dashed"></span>Realized price</span><span><span class="oc-sw" style="background: var(--color-bad); opacity: .35"></span>Price below realized</span><span>Dot: live price</span></div>
+      <div class="oc-chart oc-tall dash-skeleton" data-draw="btc_rp_chart" data-source="btc_daily snapshot"></div>
+    </div>
+    <p class="oc-p" style="margin-top: var(--cds-gap-md)">Past floors give a sense of depth. MVRV bottomed at <b data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_mvrv_low_2018" data-fmt="x">—</b> in <b data-draw="kv" data-source="kpis" data-field="ref_date" data-where="id=btc_mvrv_low_2018" data-fmt="month">—</b>, <b data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_mvrv_low_2020" data-fmt="x">—</b> in <b data-draw="kv" data-source="kpis" data-field="ref_date" data-where="id=btc_mvrv_low_2020" data-fmt="month">—</b> and <b data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_mvrv_low_2022" data-fmt="x">—</b> in <b data-draw="kv" data-source="kpis" data-field="ref_date" data-where="id=btc_mvrv_low_2022" data-fmt="month">—</b>. The tops have been shrinking too: <b data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_mvrv_high_2021" data-fmt="x">—</b> in 2021 against <b data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_mvrv_high_2024" data-fmt="x">—</b> in the 2024–25 cycle, a sign of a larger, more institutional holder base with less froth.</p>
+    <div class="oc-card" id="btc-mvrv">
+      <p class="oc-chart-t">MVRV ratio</p>
+      <p class="oc-chart-s">Red zone: market value below realized value.</p>
+      <div class="oc-chart dash-skeleton" data-draw="btc_mvrv_chart" data-source="btc_daily"></div>
+    </div>
+
+    <h3 class="oc-h3" id="btc-cohorts">Who is under water: holder groups</h3>
+    <p class="oc-p">Splitting holders by how long they have held shows who is hurting. <b>Short-term holders</b> (coins that moved in the last ~155 days) are recent buyers, the most likely to sell in a panic. <b>Long-term holders</b> are the conviction base. <b>SOPR</b> above 1 means coins moved that day sold at a profit; below 1, at a loss. <b>NUPL</b> is the share of market value that is unrealised profit. This source runs about a week behind; latest reading <b data-draw="kv" data-source="kpis" data-field="as_of" data-where="id=btc_sth_mvrv" data-fmt="date">—</b>.</p>
+    <div class="oc-kpis">
+      <div class="oc-kpi"><div class="oc-label">Live price vs short-term holder cost</div><div class="oc-v" data-draw="kv" data-source="live_vs_cohorts" data-field="live_vs_cost_pct" data-where="group=Short-term holders" data-fmt="spct" data-good="up">—</div><div class="oc-sub">Their cost basis <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_sth_realized_price" data-fmt="price">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Live price vs long-term holder cost</div><div class="oc-v" data-draw="kv" data-source="live_vs_cohorts" data-field="live_vs_cost_pct" data-where="group=Long-term holders" data-fmt="spct" data-good="up">—</div><div class="oc-sub">Their cost basis <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_lth_realized_price" data-fmt="price">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">SOPR, 7d avg</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_sopr_7d" data-fmt="dec3">—</div><div class="oc-sub">Under 1 = selling at a loss</div></div>
+      <div class="oc-kpi"><div class="oc-label">NUPL</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_nupl" data-fmt="dec3">—</div><div class="oc-sub">Under 0 = market in net loss</div></div>
+    </div>
+    <div class="oc-card" id="btc-cohort-chart"><p class="oc-chart-t">Average cost basis by holder group (log scale)</p><div class="oc-legend"><span><span class="oc-sw" data-swatch="0"></span>BTC price</span><span style="color: var(--color-fg-muted)"><span class="oc-line oc-dashed"></span>All holders</span><span><span class="oc-sw" data-swatch="3"></span>Short-term holders</span><span><span class="oc-sw" data-swatch="4"></span>Long-term holders</span></div><div class="oc-chart oc-tall dash-skeleton" data-draw="cohort_chart" data-source="cohorts_btc snapshot"></div></div>
+    <div class="oc-grid2" style="margin-top: var(--cds-gap-md)">
+      <div class="oc-card"><p class="oc-chart-t">SOPR (7-day average)</p><div class="oc-chart dash-skeleton" data-draw="sopr_chart" data-source="cohorts_btc"></div></div>
+      <div class="oc-card"><p class="oc-chart-t">NUPL (net unrealised profit or loss)</p><div class="oc-chart dash-skeleton" data-draw="nupl_chart" data-source="cohorts_btc"></div></div>
+    </div>
+
+    <h3 class="oc-h3" id="btc-exch">Who is selling: exchange balances</h3>
+    <p class="oc-p">Coins sent to exchanges are usually coins about to be sold or posted as collateral; coins leaving go to self-custody, ETFs or treasuries. Rising exchange balances in a sell-off point to holders capitulating.</p>
+    <div class="oc-kpis">
+      <div class="oc-kpi"><div class="oc-label">On exchanges</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_exch_supply" data-fmt="num">—</div><div class="oc-sub"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_exch_supply_pct" data-fmt="pct">—</span> of supply</div></div>
+      <div class="oc-kpi"><div class="oc-label">Net flow, 7 days</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_netflow_7d" data-fmt="snum" data-good="down">—</div><div class="oc-sub">BTC (+ = onto exchanges)</div></div>
+      <div class="oc-kpi"><div class="oc-label">Net flow, 30 days</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_netflow_30d" data-fmt="snum" data-good="down">—</div><div class="oc-sub">BTC</div></div>
+    </div>
+    <div class="oc-grid2">
+      <div class="oc-card"><p class="oc-chart-t">Share of supply on exchanges</p><div class="oc-chart dash-skeleton" data-draw="btc_exch_chart" data-source="btc_daily"></div></div>
+      <div class="oc-card"><p class="oc-chart-t">Daily net flow, last 120 days</p><div class="oc-legend"><span><span class="oc-sw" style="background: var(--color-bad)"></span>Onto exchanges</span><span><span class="oc-sw" style="background: var(--color-ok)"></span>Off exchanges</span></div><div class="oc-chart dash-skeleton" data-draw="btc_flow_chart" data-source="btc_daily"></div></div>
+    </div>
+
+    <h3 class="oc-h3" id="btc-miners">Miners: security holding, margins squeezed</h3>
+    <p class="oc-p"><b>Hashprice</b> is what miners earn per unit of hash power per day. When price falls faster than difficulty adjusts, it drops and weaker miners switch off or sell reserves.</p>
+    <div class="oc-kpis">
+      <div class="oc-kpi"><div class="oc-label">Hash rate, 7d avg</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_hashrate" data-fmt="int">—</span> EH/s</div><div class="oc-sub">Record <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_hashrate_ath" data-fmt="int">—</span> on <span data-draw="kv" data-source="kpis" data-field="ref_date" data-where="id=btc_hashrate_ath" data-fmt="date">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Hashprice, 7d avg</div><div class="oc-v">$<span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_hashprice" data-fmt="dec1">—</span>/PH/day</div><div class="oc-sub">30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=btc_hashprice" data-fmt="spct" data-good="up">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Next difficulty change (est.)</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_diff_adj_pct" data-fmt="spct">—</div><div class="oc-sub">Next-block fee <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_fee_fast" data-fmt="int">—</span> sat/vB</div></div>
+      <div class="oc-kpi"><div class="oc-label">Miner revenue, 7d avg</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_miner_rev" data-fmt="usd">—</div><div class="oc-sub">per day · 30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=btc_miner_rev" data-fmt="spct" data-good="up">—</span></div></div>
+    </div>
+    <div class="oc-grid2">
+      <div class="oc-card"><p class="oc-chart-t">Hash rate (EH/s, 7-day average)</p><div class="oc-chart dash-skeleton" data-draw="btc_hash_chart" data-source="btc_daily"></div></div>
+      <div class="oc-card"><p class="oc-chart-t">Hashprice (USD per PH/s per day, 7-day average)</p><div class="oc-chart dash-skeleton" data-draw="btc_hashprice_chart" data-source="btc_daily"></div></div>
+    </div>
+
+    <h3 class="oc-h3" id="btc-usage">Usage</h3>
+    <div class="oc-kpis">
+      <div class="oc-kpi"><div class="oc-label">Active addresses, 7d avg</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_active_addr" data-fmt="num">—</div><div class="oc-sub">30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=btc_active_addr" data-fmt="spct" data-good="up">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Transactions, 7d avg</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_tx" data-fmt="num">—</div><div class="oc-sub">30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=btc_tx" data-fmt="spct" data-good="up">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Fees paid, 7d avg</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_fees_usd" data-fmt="usd">—</div><div class="oc-sub">per day · 30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=btc_fees_usd" data-fmt="spct" data-good="up">—</span></div></div>
+    </div>
+    <div class="oc-card"><p class="oc-chart-t">Active addresses and transactions (7-day averages)</p><div class="oc-legend"><span><span class="oc-sw" data-swatch="0"></span>Active addresses</span><span style="color: var(--color-fg-muted)"><span class="oc-line oc-dashed"></span>Transactions</span></div><div class="oc-chart dash-skeleton" data-draw="btc_usage_chart" data-source="btc_daily"></div></div>
+  </section>
+
+  <!-- 5. ETHEREUM -->
+  <section id="eth" class="oc-sec">
+    <p class="oc-chapnum">Chapter 2 · Ethereum</p>
+    <h2 class="oc-h2">Below cost basis, and inflating</h2>
+    <p class="oc-p">ETH has spent much of the past year below its realized price, deeper than Bitcoin. Two things set it apart: its supply is growing again, and record activity no longer turns into meaningful fees.</p>
+    <div class="oc-kpis">
+      <div class="oc-kpi"><div class="oc-label">Live price vs realized price</div><div class="oc-v" data-draw="kv" data-source="live_vs_realized" data-field="live_vs_realized_pct" data-where="asset=ETH" data-fmt="spct" data-good="up">—</div><div class="oc-sub">Realized price <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_realized_price" data-fmt="price">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">MVRV at last daily close</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_mvrv" data-fmt="x">—</div><div class="oc-sub">Cycle low <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_mvrv_low_2022" data-fmt="x">—</span> (2022)</div></div>
+      <div class="oc-kpi"><div class="oc-label">Closes below realized, in a row</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_under1_streak_days" data-fmt="int">—</span> days</div><div class="oc-sub">Since <span data-draw="kv" data-source="kpis" data-field="ref_date" data-where="id=eth_under1_streak_days" data-fmt="date">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Days since 2018 with a lower MVRV</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_mvrv_pctile" data-fmt="pct0">—</div><div class="oc-sub">2024–25 cycle high <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_mvrv_high_2024" data-fmt="x">—</span></div></div>
+    </div>
+    <div class="oc-grid2">
+      <div class="oc-card" id="eth-rp"><p class="oc-chart-t">Price against realized price</p><div class="oc-legend"><span><span class="oc-sw" data-swatch="1"></span>ETH price</span><span style="color: var(--color-fg-muted)"><span class="oc-line oc-dashed"></span>Realized price</span><span><span class="oc-sw" style="background: var(--color-bad); opacity: .35"></span>Below realized</span></div><div class="oc-chart oc-tall dash-skeleton" data-draw="eth_rp_chart" data-source="eth_daily snapshot"></div></div>
+      <div class="oc-card" id="eth-mvrv"><p class="oc-chart-t">MVRV ratio</p><p class="oc-chart-s">Red zone: market value below realized value.</p><div class="oc-chart dash-skeleton" data-draw="eth_mvrv_chart" data-source="eth_daily"></div></div>
+    </div>
+
+    <h3 class="oc-h3" id="eth-supply">Supply: no longer shrinking</h3>
+    <p class="oc-p">Since the Merge, ETH is issued to stakers and part of every fee is burned. When activity is busy, burn can exceed issuance and supply falls. Cheap blockspace has flipped that: supply bottomed at <b data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_supply_low" data-fmt="num">—</b> ETH on <b data-draw="kv" data-source="kpis" data-field="ref_date" data-where="id=eth_supply_low" data-fmt="date">—</b> and is now <b data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_supply_since_merge_pct" data-fmt="spct">—</b> versus the Merge.</p>
+    <div class="oc-kpis">
+      <div class="oc-kpi"><div class="oc-label">Issued per day, 7d avg</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_issuance" data-fmt="int">—</span> ETH</div></div>
+      <div class="oc-kpi"><div class="oc-label">Burned per day, 7d avg</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_burn" data-fmt="int">—</span> ETH</div></div>
+      <div class="oc-kpi"><div class="oc-label">Net supply inflation</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_net_inflation_ann_pct" data-fmt="pct">—</div><div class="oc-sub">Last 30 days, annualised</div></div>
+      <div class="oc-kpi"><div class="oc-label">Total supply</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_supply" data-fmt="num">—</div><div class="oc-sub">ETH</div></div>
+    </div>
+    <div class="oc-grid2">
+      <div class="oc-card"><p class="oc-chart-t">ETH supply since 2022</p><div class="oc-chart dash-skeleton" data-draw="eth_supply_chart" data-source="eth_daily"></div></div>
+      <div class="oc-card"><p class="oc-chart-t">Issued vs burned per day (7-day averages)</p><div class="oc-legend"><span><span class="oc-sw" data-swatch="1"></span>Issued</span><span><span class="oc-sw" style="background: var(--cds-chart-status-critical)"></span>Burned</span></div><div class="oc-chart dash-skeleton" data-draw="eth_burn_chart" data-source="eth_daily"></div></div>
+    </div>
+
+    <h3 class="oc-h3" id="eth-usage">Busier but cheaper</h3>
+    <p class="oc-p">Base-layer transactions keep climbing while fees paid have collapsed, the result of higher gas limits and activity moving to cheaper layer-2 networks. Good for users; less value flowing to ETH holders through the burn.</p>
+    <div class="oc-kpis">
+      <div class="oc-kpi"><div class="oc-label">Transactions, 7d avg</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_tx" data-fmt="num">—</div><div class="oc-sub">30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=eth_tx" data-fmt="spct" data-good="up">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Active addresses, 7d avg</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_active_addr" data-fmt="num">—</div><div class="oc-sub">30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=eth_active_addr" data-fmt="spct" data-good="up">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Network fees, 30 days</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_fees_30d" data-fmt="usd">—</div><div class="oc-sub">vs prior 30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=eth_fees_30d" data-fmt="spct" data-good="up">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">On exchanges</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_exch_supply_pct" data-fmt="pct">—</div><div class="oc-sub">Net flow 7d <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_netflow_7d" data-fmt="snum" data-good="down">—</span> ETH</div></div>
+    </div>
+    <div class="oc-grid2">
+      <div class="oc-card"><p class="oc-chart-t">Transactions per day (7-day average)</p><div class="oc-chart dash-skeleton" data-draw="eth_tx_chart" data-source="eth_daily"></div></div>
+      <div class="oc-card"><p class="oc-chart-t">Fees paid per day, USD (7-day average, log scale)</p><div class="oc-chart dash-skeleton" data-draw="eth_usage_chart" data-source="eth_daily"></div></div>
+    </div>
+    <div class="oc-grid2" style="margin-top: var(--cds-gap-md)">
+      <div class="oc-card"><p class="oc-chart-t">Share of ETH supply on exchanges</p><div class="oc-chart dash-skeleton" data-draw="eth_exch_chart" data-source="eth_daily"></div></div>
+      <div class="oc-card"><p class="oc-chart-t">Daily ETH exchange net flow, last 120 days</p><div class="oc-legend"><span><span class="oc-sw" style="background: var(--color-bad)"></span>Onto exchanges</span><span><span class="oc-sw" style="background: var(--color-ok)"></span>Off exchanges</span></div><div class="oc-chart dash-skeleton" data-draw="eth_flow_chart" data-source="eth_daily"></div></div>
+    </div>
+  </section>
+
+  <!-- 6. SOLANA -->
+  <section id="sol" class="oc-sec">
+    <p class="oc-chapnum">Chapter 3 · Solana</p>
+    <h2 class="oc-h2">The activity chain in a drawdown</h2>
+    <p class="oc-p">Solana has the deepest price drawdown of the three, yet it still rivals Ethereum on trading activity. Free on-chain cost-basis data (MVRV) isn’t available for SOL, so this chapter reads the chain through its economy: trading, fees, stablecoins and staking.</p>
+    <div class="oc-kpis">
+      <div class="oc-kpi"><div class="oc-label">DEX volume, 30 days</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=sol_dex_30d" data-fmt="usd">—</div><div class="oc-sub">vs prior 30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=sol_dex_30d" data-fmt="spct" data-good="up">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">App fees, 30 days</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=sol_app_fees_30d" data-fmt="usd">—</div><div class="oc-sub">vs prior 30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=sol_app_fees_30d" data-fmt="spct" data-good="up">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Stablecoins on Solana</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=sol_stables" data-fmt="usd">—</div><div class="oc-sub">30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=sol_stables" data-fmt="spct" data-good="up">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">DeFi TVL</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=sol_tvl" data-fmt="usd">—</div><div class="oc-sub">30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=sol_tvl" data-fmt="spct" data-good="up">—</span></div></div>
+    </div>
+    <div class="oc-card" id="sol-price"><p class="oc-chart-t">SOL price (log scale)</p><div class="oc-chart oc-tall dash-skeleton" data-draw="sol_price_chart" data-source="sol_daily snapshot"></div></div>
+    <h3 class="oc-h3" id="sol-vs-eth">Head to head with Ethereum</h3>
+    <p class="oc-p">Rolling 30-day totals. Solana’s DEX volume now runs close to Ethereum’s, while stablecoin balances, the capital that sits on a chain, remain about ten times larger on Ethereum.</p>
+    <div class="oc-legend"><span><span class="oc-sw" data-swatch="1"></span>Ethereum</span><span><span class="oc-sw" data-swatch="2"></span>Solana</span></div>
+    <div class="oc-grid2">
+      <div class="oc-card"><p class="oc-chart-t">DEX volume, rolling 30 days</p><div class="oc-chart dash-skeleton" data-draw="dex_chart" data-source="eth_daily sol_daily"></div></div>
+      <div class="oc-card"><p class="oc-chart-t">Fees paid to apps, rolling 30 days</p><div class="oc-chart dash-skeleton" data-draw="appfees_chart" data-source="eth_daily sol_daily"></div></div>
+    </div>
+    <div class="oc-grid2" style="margin-top: var(--cds-gap-md)">
+      <div class="oc-card"><p class="oc-chart-t">Stablecoins on chain (log scale)</p><div class="oc-chart dash-skeleton" data-draw="stables_chart" data-source="eth_daily sol_daily"></div></div>
+      <div class="oc-card"><p class="oc-chart-t">Solana: app fees vs network fees and revenue, rolling 30 days</p><div class="oc-legend"><span><span class="oc-sw" data-swatch="2"></span>App fees</span><span><span class="oc-sw" style="background: var(--color-fg-muted)"></span>Network fees</span><span style="color: var(--cds-chart-status-critical)"><span class="oc-line oc-dashed"></span>Network revenue</span></div><div class="oc-chart dash-skeleton" data-draw="sol_rev_chart" data-source="sol_daily"></div></div>
+    </div>
+    <h3 class="oc-h3" id="sol-network">Network and staking</h3>
+    <div class="oc-kpis">
+      <div class="oc-kpi"><div class="oc-label">Share of SOL staked</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=sol_staked_pct" data-fmt="pct">—</div><div class="oc-sub"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=sol_staked" data-fmt="num">—</span> SOL</div></div>
+      <div class="oc-kpi"><div class="oc-label">Inflation rate</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=sol_inflation_pct" data-fmt="pct">—</div><div class="oc-sub">Paid to stakers</div></div>
+      <div class="oc-kpi"><div class="oc-label">Active validators</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=sol_validators" data-fmt="int">—</div></div>
+      <div class="oc-kpi"><div class="oc-label">Non-vote transactions/sec</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=sol_tps_nonvote" data-fmt="int">—</div><div class="oc-sub">Last ~30 min at refresh</div></div>
+      <div class="oc-kpi"><div class="oc-label">Network revenue, 30 days</div><div class="oc-v" data-draw="kv" data-source="kpis" data-field="value" data-where="id=sol_chain_rev_30d" data-fmt="usd">—</div><div class="oc-sub">vs prior 30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=sol_chain_rev_30d" data-fmt="spct" data-good="up">—</span></div></div>
+    </div>
+  </section>
+
+  <!-- 7. COMPARE -->
+  <section id="positioning" class="oc-sec">
+    <p class="oc-chapnum">Chapter 4 · Positioning</p>
+    <h2 class="oc-h2">Leverage and options: who is crowded</h2>
+    <p class="oc-p"><b>Funding</b> is what perpetual-futures traders pay each other to keep positions open. Positive means longs pay shorts (bullish crowding); negative means shorts pay. <b>Open interest</b> is the total size of open futures bets; a sharp drop after a crash means leverage was flushed out. The <b>long/short account ratio</b> counts accounts, not money, so it leans toward retail traders. <b>DVOL</b> is the options market&rsquo;s expected yearly volatility, and the <b>put/call ratio</b> compares bearish with bullish option bets. Sources are OKX, Hyperliquid and Deribit; Binance and Bybit block the region the daily refresh runs from.</p>
+    <div class="oc-kpis">
+      <div class="oc-kpi"><div class="oc-label">BTC funding, OKX 7d avg</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_funding_7d" data-fmt="spct">—</span>/yr</div><div class="oc-sub">Hyperliquid now <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_hl_funding" data-fmt="spct">—</span>/yr</div></div>
+      <div class="oc-kpi"><div class="oc-label">ETH funding, OKX 7d avg</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_funding_7d" data-fmt="spct">—</span>/yr</div><div class="oc-sub">Hyperliquid now <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_hl_funding" data-fmt="spct">—</span>/yr</div></div>
+      <div class="oc-kpi"><div class="oc-label">SOL funding, OKX 7d avg</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=sol_funding_7d" data-fmt="spct">—</span>/yr</div><div class="oc-sub">Hyperliquid now <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=sol_hl_funding" data-fmt="spct">—</span>/yr</div></div>
+      <div class="oc-kpi"><div class="oc-label">BTC open interest, OKX</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_oi" data-fmt="usd">—</span></div><div class="oc-sub">30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=btc_oi" data-fmt="spct">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">BTC long/short accounts, OKX</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_ls_ratio" data-fmt="dec2">—</span></div><div class="oc-sub">7 days ago <span data-draw="kv" data-source="kpis" data-field="prev_7d" data-where="id=btc_ls_ratio" data-fmt="dec2">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Implied volatility (DVOL)</div><div class="oc-v">BTC <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_dvol" data-fmt="dec0">—</span> · ETH <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_dvol" data-fmt="dec0">—</span></div><div class="oc-sub">BTC 30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=btc_dvol" data-fmt="spct">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Put/call ratio, open interest</div><div class="oc-v">BTC <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=btc_put_call_oi" data-fmt="dec2">—</span> · ETH <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=eth_put_call_oi" data-fmt="dec2">—</span></div><div class="oc-sub">Over 1 = more bearish bets</div></div>
+    </div>
+    <div class="oc-legend"><span><span class="oc-sw" data-swatch="0"></span>BTC</span><span><span class="oc-sw" data-swatch="1"></span>ETH</span><span><span class="oc-sw" data-swatch="2"></span>SOL</span></div>
+    <div class="oc-grid2">
+      <div class="oc-card" id="funding"><p class="oc-chart-t">Funding rate, OKX (7-day average, annualised)</p><div class="oc-chart dash-skeleton" data-draw="funding_chart" data-source="derivs_daily"></div></div>
+      <div class="oc-card" id="oi"><p class="oc-chart-t">Open interest, OKX perpetuals (USD, log scale)</p><div class="oc-chart dash-skeleton" data-draw="oi_chart" data-source="derivs_daily"></div></div>
+    </div>
+    <div class="oc-grid2" style="margin-top: var(--cds-gap-md)">
+      <div class="oc-card" id="ls"><p class="oc-chart-t">Long/short account ratio, OKX</p><div class="oc-chart dash-skeleton" data-draw="ls_chart" data-source="derivs_daily"></div></div>
+      <div class="oc-card" id="dvol"><p class="oc-chart-t">Implied volatility, Deribit DVOL (BTC and ETH)</p><div class="oc-chart dash-skeleton" data-draw="dvol_chart" data-source="derivs_daily"></div></div>
+    </div>
+  </section>
+
+  <section id="macro" class="oc-sec">
+    <p class="oc-chapnum">Chapter 5 · Macro and new money</p>
+    <h2 class="oc-h2">Is it crypto, or everything?</h2>
+    <p class="oc-p">Crypto trades as a high-risk asset, so rising yields and a stronger dollar tend to pull it down. Comparing it with stocks and gold separates crypto-specific selling from a broad flight from risk. Stablecoin supply and the Coinbase premium show whether new money is arriving. The premium is the gap between Coinbase&rsquo;s BTC-USD price, where US buyers trade, and OKX&rsquo;s offshore BTC-USDT price.</p>
+    <div class="oc-kpis">
+      <div class="oc-kpi"><div class="oc-label">US 10-year yield</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=us10y" data-fmt="pct2">—</span></div><div class="oc-sub">30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=us10y" data-fmt="spts">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">US dollar index</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=dxy" data-fmt="dec1">—</span></div><div class="oc-sub">30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=dxy" data-fmt="spct" data-good="down">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Nasdaq, 30 days</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=nasdaq" data-fmt="spct" data-good="up">—</span></div><div class="oc-sub">Last close <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=nasdaq" data-fmt="int">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Gold, 30 days</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=gold" data-fmt="spct" data-good="up">—</span></div><div class="oc-sub">Last close $<span data-draw="kv" data-source="kpis" data-field="value" data-where="id=gold" data-fmt="int">—</span>/oz</div></div>
+      <div class="oc-kpi"><div class="oc-label">IBIT trading volume</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=ibit_dollar_vol" data-fmt="usd">—</span></div><div class="oc-sub">Last session · IBIT 30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=ibit" data-fmt="spct" data-good="up">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Strategy (MSTR), 30 days</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=mstr" data-fmt="spct" data-good="up">—</span></div><div class="oc-sub">Last close <span data-draw="kv" data-source="kpis" data-field="value" data-where="id=mstr" data-fmt="price">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Stablecoins, all chains</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=stables_total" data-fmt="usd">—</span></div><div class="oc-sub">30d <span data-draw="kv" data-source="kpis" data-field="chg_30d_pct" data-where="id=stables_total" data-fmt="spct" data-good="up">—</span></div></div>
+      <div class="oc-kpi"><div class="oc-label">Coinbase premium, 7d avg</div><div class="oc-v"><span data-draw="kv" data-source="kpis" data-field="value" data-where="id=coinbase_premium_7d" data-fmt="spct3" data-good="up">—</span></div><div class="oc-sub">Positive = US buyers paying more</div></div>
+    </div>
+    <div class="oc-card" id="macro-idx"><p class="oc-chart-t">BTC vs Nasdaq vs gold (indexed to 100 at the start of the range, log scale)</p><div class="oc-legend"><span><span class="oc-sw" data-swatch="0"></span>BTC</span><span><span class="oc-sw" data-swatch="3"></span>Nasdaq</span><span><span class="oc-sw" data-swatch="4"></span>Gold</span></div><div class="oc-chart oc-tall dash-skeleton" data-draw="macro_idx_chart" data-source="macro_daily"></div></div>
+    <div class="oc-grid2" style="margin-top: var(--cds-gap-md)">
+      <div class="oc-card"><p class="oc-chart-t">US 10-year Treasury yield</p><div class="oc-chart dash-skeleton" data-draw="us10y_chart" data-source="macro_daily"></div></div>
+      <div class="oc-card"><p class="oc-chart-t">US dollar index</p><div class="oc-chart dash-skeleton" data-draw="dxy_chart" data-source="macro_daily"></div></div>
+    </div>
+    <div class="oc-grid2" style="margin-top: var(--cds-gap-md)">
+      <div class="oc-card"><p class="oc-chart-t">Stablecoins, all chains</p><div class="oc-chart dash-skeleton" data-draw="stables_total_chart" data-source="macro_daily"></div></div>
+      <div class="oc-card"><p class="oc-chart-t">Coinbase premium (7-day average)</p><div class="oc-chart dash-skeleton" data-draw="premium_chart" data-source="macro_daily"></div></div>
+    </div>
+  </section>
+
+  <section id="compare" class="oc-sec">
+    <p class="oc-chapnum">Chapter 6</p>
+    <h2 class="oc-h2">Side by side</h2>
+    <div class="oc-card" id="ath"><p class="oc-chart-t">Drop from all-time high</p><div class="oc-chart dash-skeleton" data-draw="ath_bars" data-source="snapshot" style="min-height: 110px"></div></div>
+    <div class="oc-card oc-table-wrap" id="compare-table" style="margin-top: var(--cds-gap-md)">
+      <table class="oc-table" data-source="compare" data-row-key="metric">
+        <thead><tr><th data-field="metric">Metric</th><th data-field="BTC">BTC</th><th data-field="ETH">ETH</th><th data-field="SOL">SOL</th></tr></thead>
+        <tbody data-draw="compare_body"></tbody>
+      </table>
+      <p class="oc-note" style="margin-top: var(--cds-gap-sm)">“–” means no comparable free data. Market cap ÷ annualised app fees is a rough price-to-sales lens on each chain’s app economy; it ignores token supply growth and what share of fees reaches holders.</p>
+    </div>
+  </section>
+
+  <details class="oc-details" id="notes">
+    <summary>Definitions, sources and timing</summary>
+    <dl>
+      <dt>Realized price</dt><dd>Realized value (every coin priced when it last moved on-chain) divided by supply. Roughly the market’s average cost basis. Coin Metrics, derived as price ÷ MVRV.</dd>
+      <dt>MVRV</dt><dd>Market value ÷ realized value. Below 1, the average holder is at a loss.</dd>
+      <dt>Exchange supply and net flow</dt><dd>Coins held in known exchange wallets, and daily inflows minus outflows. Coin Metrics labels; a positive flow means coins moved onto exchanges.</dd>
+      <dt>Hashprice</dt><dd>Miner revenue (new coins plus fees, in USD) per PH/s of hash rate per day.</dd>
+      <dt>ETH burned</dt><dd>Estimated as new issuance minus the daily change in total supply.</dd>
+      <dt>App fees</dt><dd>Fees users pay to apps on the chain (DEXs, lending, launchpads and so on), from DefiLlama.</dd>
+      <dt>Network fees / revenue (SOL)</dt><dd>Fees paid to the network, and the part of them burned or otherwise kept by the protocol, from DefiLlama.</dd>
+      <dt>Fear &amp; Greed Index</dt><dd>alternative.me Crypto Fear &amp; Greed Index, published once a day (00:00 UTC).</dd>
+      <dt>Market map</dt><dd>Each input is turned into its percentile among all earlier days (no look-ahead), averaged per axis and smoothed over 7 days. Regimes: cheap &amp; fearful 65+ is Capitulation or Recovery, under 35 is Distribution or Euphoria, otherwise Neutral; money coming back 50+ splits each pair. Inputs without long history (Fear &amp; Greed from 2018, stablecoins, dollar, holder groups) join when they start. Rules live in the refresh script shown in Sources.</dd>
+      <dt>Agent strategy (S2)</dt><dd>100% BTC while BTC is in an uptrend (entered after a close 2% above the 200-day average, left after a close 2% below) or the Recovery flag is on; otherwise 0%. Backtests decide at a daily close and trade at the next close, after fees.</dd>
+      <dt>Signal checklist</dt><dd>Fixed rules giving each signal a lean from +2 to &minus;2; percentile signals compare with earlier days only.</dd>
+      <dt>Short- and long-term holders</dt><dd>Coins last moved under or over about 155 days ago. Cost basis is their realized price. From bitcoin-data.com&rsquo;s free tier, about a week behind.</dd>
+      <dt>SOPR / NUPL</dt><dd>SOPR: sale price &divide; purchase price of coins moved that day. NUPL: (market value &minus; realized value) &divide; market value.</dd>
+      <dt>Funding, open interest, long/short</dt><dd>OKX USDT perpetuals, daily; funding is the day&rsquo;s total funding &times; 365. Hyperliquid funding is the current hourly rate &times; 24 &times; 365.</dd>
+      <dt>DVOL / put-call</dt><dd>Deribit&rsquo;s 30-day implied volatility index, and open interest in puts &divide; calls across all expiries.</dd>
+      <dt>Coinbase premium</dt><dd>Coinbase BTC-USD daily close &divide; OKX BTC-USDT daily close &minus; 1. A USDT price away from $1 shifts it slightly.</dd>
+      <dt>Macro</dt><dd>Yahoo Finance daily closes: 10-year yield (^TNX), dollar index (DX-Y.NYB), Nasdaq, S&amp;P 500, gold futures, IBIT and MSTR. Unofficial feed.</dd>
+      <dt>Timing</dt><dd>Prices and the whole-market figures come from CoinGecko at refresh time. On-chain data closes each UTC day and lands the next morning, so it runs about a day behind live prices. Solana staking, validators and transactions per second come from the Solana RPC; Bitcoin fee and difficulty estimates from mempool.space, both at refresh time.</dd>
+      <dt>Not included</dt><dd>ETF flows, ETH staking, Solana cost-basis data and reliable liquidation totals need paid or keyed sources, so they appear only through the daily news notes.</dd>
+    </dl>
+  </details>
+  <footer class="oc-footer">
+    <span>Commentary, not investment advice.</span>
+    <a href="/">Wutcharin Thatan &middot; wutcharin.com</a>
+  </footer>
+</div>
+
+<script>
+dash.calc('live_vs_realized', {
+  title: 'Live price vs realized price',
+  description: 'Live CoinGecko price compared with the latest Coin Metrics realized price, for BTC and ETH.',
+  inputs: ['snapshot', 'kpis'],
+  fn: (snapshot, kpis) => ['BTC', 'ETH'].map((asset) => {
+    const live = snapshot.find((r) => r.asset === asset);
+    const rp = kpis.find((r) => r.id === asset.toLowerCase() + '_realized_price');
+    const p = live ? +live.price_usd : null;
+    const r = rp ? +rp.value : null;
+    return { asset, live_price: p, realized_price: r, live_vs_realized_pct: p && r ? (p / r - 1) * 100 : null };
+  }),
+});
+dash.calc('live_vs_cohorts', {
+  title: 'Live price vs holder-group cost basis',
+  description: 'Live CoinGecko BTC price compared with the latest cost basis of all holders, short-term holders and long-term holders.',
+  inputs: ['snapshot', 'kpis'],
+  fn: (snapshot, kpis) => {
+    const live = snapshot.find((r) => r.asset === 'BTC');
+    const p = live ? +live.price_usd : null;
+    return [['All holders', 'btc_realized_price'], ['Short-term holders', 'btc_sth_realized_price'], ['Long-term holders', 'btc_lth_realized_price']].map(([group, id]) => {
+      const k = kpis.find((r) => r.id === id);
+      const c = k ? +k.value : null;
+      return { group, cost_basis: c, live_price: p, live_vs_cost_pct: p && c ? (p / c - 1) * 100 : null };
+    });
+  },
+});
+dash.calc('compare', {
+  title: 'BTC, ETH and SOL side by side',
+  description: 'Market and on-chain figures for the three assets in one table; the fee multiple is market cap divided by 30-day app fees × 365/30.',
+  inputs: ['snapshot', 'kpis'],
+  fn: (snapshot, kpis) => {
+    const s = (a, f) => { const r = snapshot.find((x) => x.asset === a); return r && r[f] != null ? +r[f] : null; };
+    const k = (id) => { const r = kpis.find((x) => x.id === id); return r && r.value != null ? +r.value : null; };
+    const live = (a) => { const p = s(a, 'price_usd'), rp = k(a.toLowerCase() + '_realized_price'); return p && rp ? (p / rp - 1) * 100 : null; };
+    const mult = (a) => { const m = s(a, 'mcap_usd'), f = k(a.toLowerCase() + '_app_fees_30d'); return m && f ? m / (f * 365 / 30) : null; };
+    return [
+      { metric: 'Market cap', fmt: 'usd', BTC: s('BTC', 'mcap_usd'), ETH: s('ETH', 'mcap_usd'), SOL: s('SOL', 'mcap_usd') },
+      { metric: 'Drop from all-time high', fmt: 'spct', BTC: s('BTC', 'from_ath_pct'), ETH: s('ETH', 'from_ath_pct'), SOL: s('SOL', 'from_ath_pct') },
+      { metric: 'Price change, 30 days', fmt: 'spct', BTC: s('BTC', 'chg_30d_pct'), ETH: s('ETH', 'chg_30d_pct'), SOL: s('SOL', 'chg_30d_pct') },
+      { metric: 'MVRV (last close)', fmt: 'x', BTC: k('btc_mvrv'), ETH: k('eth_mvrv'), SOL: null },
+      { metric: 'Live price vs realized price', fmt: 'spct', BTC: live('BTC'), ETH: live('ETH'), SOL: null },
+      { metric: 'Supply on exchanges', fmt: 'pct', BTC: k('btc_exch_supply_pct'), ETH: k('eth_exch_supply_pct'), SOL: null },
+      { metric: 'Funding rate, OKX (7d avg, yearly)', fmt: 'spct', BTC: k('btc_funding_7d'), ETH: k('eth_funding_7d'), SOL: k('sol_funding_7d') },
+      { metric: 'Open interest, OKX', fmt: 'usd', BTC: k('btc_oi'), ETH: k('eth_oi'), SOL: k('sol_oi') },
+      { metric: 'Long/short accounts, OKX', fmt: 'dec2', BTC: k('btc_ls_ratio'), ETH: k('eth_ls_ratio'), SOL: k('sol_ls_ratio') },
+      { metric: 'Implied volatility (DVOL)', fmt: 'dec0', BTC: k('btc_dvol'), ETH: k('eth_dvol'), SOL: null },
+      { metric: 'Network fees, 30 days', fmt: 'usd', BTC: k('btc_fees_30d'), ETH: k('eth_fees_30d'), SOL: k('sol_chain_fees_30d') },
+      { metric: 'App fees, 30 days', fmt: 'usd', BTC: null, ETH: k('eth_app_fees_30d'), SOL: k('sol_app_fees_30d') },
+      { metric: 'DEX volume, 30 days', fmt: 'usd', BTC: null, ETH: k('eth_dex_30d'), SOL: k('sol_dex_30d') },
+      { metric: 'Stablecoins on chain', fmt: 'usd', BTC: null, ETH: k('eth_stables'), SOL: k('sol_stables') },
+      { metric: 'DeFi TVL', fmt: 'usd', BTC: null, ETH: k('eth_tvl'), SOL: k('sol_tvl') },
+      { metric: 'Market cap ÷ annualised app fees', fmt: 'x1', BTC: null, ETH: mult('ETH'), SOL: mult('SOL') },
+    ];
+  },
+});
+</script>
+<script src="assets/oc.js"></script>
+<script src="assets/oc2.js"></script>
+<script src="assets/oc3.js"></script>
+<script src="assets/oc4.js"></script>
+<script>
+(function () {
+  document.querySelectorAll('[data-swatch]').forEach((el) => { el.style.background = dash.colors[+el.dataset.swatch] || ['var(--color-warn)', 'var(--color-ok)'][+el.dataset.swatch - 3] || 'var(--cds-chart-muted)'; });
+  const btns = document.querySelectorAll('.oc-rbtn');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    window.ocRange = +b.dataset.range;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    (window.ocCharts || []).forEach((n) => dash.draw(n));
+  }));
+  const themeBtn = document.getElementById('oc-theme-btn');
+  const syncTheme = () => {
+    const isLight = document.documentElement.classList.contains('light');
+    if (themeBtn) themeBtn.textContent = isLight ? 'Dark' : 'Light';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isLight ? '#f5f5f5' : '#050505');
+  };
+  syncTheme();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const nextLight = !document.documentElement.classList.contains('light');
+      document.documentElement.classList.toggle('light', nextLight);
+      try { localStorage.setItem('wt-theme', nextLight ? 'light' : 'dark'); } catch (e) {}
+      syncTheme();
+    });
+  }
+})();
+</script>
+</main>
+</body>
+</html>

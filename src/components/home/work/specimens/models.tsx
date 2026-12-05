@@ -653,3 +653,65 @@ export function GeminiOCR() {
         </group>
     );
 }
+
+const ONCHAIN_HEIGHTS = [0.42, 0.62, 0.54, 0.86, 0.72, 1.08, 1.24];
+
+/** Crypto On-Chain Daily: three linked chain blocks beneath a moving trend curve and 200d threshold. */
+export function OnchainDaily() {
+    const p = usePalette();
+    const bars = useRef<Array<THREE.Mesh | null>>([]);
+    const pulse = useRef<THREE.Mesh>(null);
+    const trendPts = useMemo(
+        () => ONCHAIN_HEIGHTS.map((h, i): [number, number, number] => [-1.05 + i * 0.35, h + 0.16, 0.24]),
+        [],
+    );
+    useFrame(({ clock }) => {
+        const t = clock.elapsedTime;
+        const u = loop(t, 4.5);
+        bars.current.forEach((m, i) => {
+            if (!m) return;
+            const wave = Math.sin(t * 1.4 + i * 0.6) * 0.06;
+            const h = ONCHAIN_HEIGHTS[i] + wave;
+            m.scale.y = h;
+            m.position.y = h / 2 + 0.02;
+            const mat = glowOf(m);
+            if (mat) mat.emissiveIntensity = h > 0.85 ? 0.55 : 0;
+        });
+        if (pulse.current) {
+            const idx = u * (trendPts.length - 1);
+            const i0 = Math.floor(idx);
+            const i1 = Math.min(trendPts.length - 1, i0 + 1);
+            const f = idx - i0;
+            pulse.current.position.set(
+                THREE.MathUtils.lerp(trendPts[i0][0], trendPts[i1][0], f),
+                THREE.MathUtils.lerp(trendPts[i0][1], trendPts[i1][1], f),
+                0.24,
+            );
+        }
+    });
+    return (
+        <group>
+            {/* 200-day threshold reference plane */}
+            <Line
+                points={[[-1.3, 0.85, 0.24], [1.3, 0.85, 0.24]]}
+                color={p.mid}
+                lineWidth={1}
+                dashed
+                dashSize={0.12}
+                gapSize={0.08}
+            />
+            <Line points={trendPts} color={p.ink} lineWidth={1.6} />
+            <Spark ref={pulse} r={0.07} />
+            {ONCHAIN_HEIGHTS.map((_, i) => (
+                <Block
+                    key={i}
+                    ref={(m) => { bars.current[i] = m; }}
+                    size={[0.2, 1, 0.26]}
+                    position={[-1.05 + i * 0.35, 0.5, -0.05]}
+                    tone={i >= 5 ? 'paper' : 'fill'}
+                    edge={0.7}
+                />
+            ))}
+        </group>
+    );
+}

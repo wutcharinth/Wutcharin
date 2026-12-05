@@ -6,6 +6,7 @@ import type { Project } from '../../../../data/projects';
  * description; nothing here adds a claim.
  */
 export const DOES: Record<string, string> = {
+    'onchain-daily': 'Daily BTC, ETH and SOL on-chain read, regime map and backtested S2 trend rule.',
     'risk-guard': 'Tests every transaction as it happens and pulls out the risky ones.',
     'project-flow': 'Runs Scrum on Jira: moves the work, flags scope creep, checks done.',
     'review-flow': 'Reads each review for sentiment and routes it to the team that fixes it.',
@@ -25,6 +26,7 @@ export const DOES: Record<string, string> = {
 /** What clicking the row opens. */
 export function opens(p: Project): string {
     if (p.link.startsWith('http')) return `Opens ${new URL(p.link).hostname.replace(/^www\./, '')}`;
+    if (p.staticPage) return 'Opens the live dashboard';
     if (p.tier === 'agent') return 'Opens the live demo';
     if (p.tier === 'insight') return 'Opens the interactive story';
     return 'Opens the build';

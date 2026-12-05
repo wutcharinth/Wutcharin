@@ -131,6 +131,7 @@ export default function CommandPalette() {
             })),
             ...projects.map<Item>((p) => {
                 const ext = p.link.startsWith('http') || p.link.endsWith('.html');
+                const staticPage = Boolean(p.staticPage);
                 const Icon = p.icon;
                 return {
                     id: `p-${p.id}`,
@@ -141,10 +142,15 @@ export default function CommandPalette() {
                     icon: <Icon className="h-4 w-4" style={{ color: p.accent }} />,
                     run: ext
                         ? external(p.link)
-                        : () => {
-                              close();
-                              navigate(p.link);
-                          },
+                        : staticPage
+                          ? () => {
+                                close();
+                                window.location.assign(p.link);
+                            }
+                          : () => {
+                                close();
+                                navigate(p.link);
+                            },
                 };
             }),
             {

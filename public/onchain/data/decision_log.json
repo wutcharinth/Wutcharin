@@ -1,0 +1,28 @@
+{
+ "rows": [
+  {
+   "id": "2026-12-05",
+   "decided_on_close": "2026-12-04",
+   "action": "WAIT",
+   "current_exposure_pct": 0.0,
+   "target_exposure_pct": 0.0,
+   "btc_close": 45168.27,
+   "ma200": 71016.0,
+   "buy_trigger_price": 72436.0,
+   "sell_trigger_price": null,
+   "recovery_flag": false,
+   "regime": "Capitulation",
+   "value_axis": 93.0,
+   "flow_axis": 19.2,
+   "reason": "Downtrend: BTC is 36% below its 200-day average and the Recovery flag is off",
+   "recorded_at": "2026-12-05T02:20:00Z",
+   "recorded_by": "Claude (daily refresh)"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Inputs",
+   "value": "One row per Bangkok day, appended by pipeline/publish.py; never overwritten"
+  }
+ ]
+}

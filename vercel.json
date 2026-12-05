@@ -1,9 +1,20 @@
 {
     "buildCommand": "npm run build",
     "outputDirectory": "dist",
+    "redirects": [
+        {
+            "source": "/onchain",
+            "destination": "/onchain/",
+            "permanent": true
+        }
+    ],
     "rewrites": [
         {
-            "source": "/((?!api/).*)",
+            "source": "/onchain/",
+            "destination": "/onchain/index.html"
+        },
+        {
+            "source": "/((?!api/|onchain(?:/|$)).*)",
             "destination": "/index.html"
         }
     ],
