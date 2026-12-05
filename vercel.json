@@ -6,12 +6,21 @@
             "source": "/onchain",
             "destination": "/onchain/",
             "permanent": true
+        },
+        {
+            "source": "/onchain/memo",
+            "destination": "/onchain/memo/",
+            "permanent": true
         }
     ],
     "rewrites": [
         {
             "source": "/onchain/",
             "destination": "/onchain/index.html"
+        },
+        {
+            "source": "/onchain/memo/",
+            "destination": "/onchain/memo/index.html"
         },
         {
             "source": "/((?!api/|onchain(?:/|$)).*)",

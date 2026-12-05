@@ -50,7 +50,7 @@ Then pick **Option A** unless the host cannot serve a static subfolder or the ow
 
 ## Secrets and settings (both options)
 
-- Optional: repo secret `ANTHROPIC_API_KEY` for the Claude-written brief with news. Without it the brief is rules-based. Ask the owner; never commit a key.
+- Optional: repo secret `GEMINI_API_KEY` for the Gemini-written brief with Google Search news. Without it the brief is rules-based. Ask the owner; never commit a key.
 - Settings → Actions → General → Workflow permissions: **Read and write** (the job commits data).
 - First run: trigger the workflow manually and read the log. It prints `AGENT <action>` and `MAP <regime>`, plus any `WARN` lines.
 
