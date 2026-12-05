@@ -1,0 +1,26 @@
+{
+ "refreshed_at_utc": "2026-12-05 03:07",
+ "bangkok_date": "2026-12-05",
+ "copied": [
+  "agent_signal.json",
+  "btc_daily.json",
+  "cohorts_btc.json",
+  "daily_brief.json",
+  "derivs_daily.json",
+  "eth_daily.json",
+  "fear_greed.json",
+  "flag_episodes.json",
+  "kpis.json",
+  "macro_daily.json",
+  "market_map.json",
+  "regime_daily.json",
+  "regime_stats.json",
+  "signals.json",
+  "snapshot.json",
+  "sol_daily.json",
+  "strategy_equity.json",
+  "strategy_stats.json",
+  "strategy_trades.json"
+ ],
+ "skipped": []
+}
