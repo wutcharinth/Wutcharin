@@ -1,7 +1,23 @@
 {
-  "updated_at_utc": "2026-12-05T15:49:13Z",
-  "count": 1,
+  "updated_at_utc": "2026-12-06T03:53:22Z",
+  "count": 2,
   "memos": [
+    {
+      "issue": 2,
+      "date": "2026-12-06",
+      "url": "/onchain/memo/2026-12-06/",
+      "json_url": "/onchain/data/memos/2026-12-06.json",
+      "title": "Volatility Cools to 95 DVOL as $44.2k BTC Awaits the Dec 8-9 FOMC",
+      "subtitle": "BTC stabilizes at $44,207 after $9B+ in weekly liquidations and Dec 5 post-quantum clarifications, while 5.02% US 10Y yields and a 16.6 Flow Axis keep S2 on WAIT.",
+      "regime": "Capitulation",
+      "macro_pressure": "HEADWIND",
+      "action": "WAIT",
+      "btc_price": 44207,
+      "fng_value": 8,
+      "generator": "antigravity",
+      "model": "Gemini Pro (Neon)",
+      "reading_minutes": 8
+    },
     {
       "issue": 1,
       "date": "2026-12-05",
