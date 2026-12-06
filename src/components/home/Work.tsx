@@ -443,7 +443,7 @@ function IndexRow({
                 {project.tagline ?? project.role}
             </span>
             <span className="col-span-3 truncate text-right font-mono text-[11px] uppercase tracking-[0.18em] text-text-mute sm:col-span-1">
-                {agent ? 'Live' : project.staticPage ? 'Daily' : project.tier === 'insight' ? 'Story' : 'Build'}
+                {agent ? 'Live' : project.badge?.startsWith('Daily') ? 'Daily' : project.tier === 'insight' ? 'Story' : 'Build'}
             </span>
             <span className="col-span-1 flex justify-end">
                 <ArrowUpRight className="h-4 w-4 text-text-mute transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text-strong" aria-hidden="true" />
