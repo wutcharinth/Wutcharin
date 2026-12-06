@@ -13,6 +13,7 @@ import * as M from './models';
  */
 
 const MODELS: Record<string, ComponentType> = {
+    thaiciv: M.ThaiCiv,
     'onchain-daily': M.OnchainDaily,
     'risk-guard': M.RiskGuard,
     'project-flow': M.ProjectFlow,

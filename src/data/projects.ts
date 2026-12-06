@@ -1,7 +1,7 @@
 import {
     Activity, ShieldCheck, SquareKanban, StarHalf, Database,
     FileText, ScanText, Code, Receipt, TrendingUp, Briefcase, Brain,
-    Sparkles, Heart, Inbox, Bot, BookCheck, Plane, type LucideIcon,
+    Sparkles, Heart, Inbox, Bot, BookCheck, Plane, Hexagon, type LucideIcon,
 } from 'lucide-react';
 import type { FormationId } from '../scene/formations';
 
@@ -38,10 +38,30 @@ export type Project = {
     formation?: FormationId;
     /** Real screenshot (16:9 WebP in /public/work) for the case-study plate. */
     poster?: string;
+    /** What clicking the index row opens, when the default wording does not fit. */
+    cta?: string;
 };
 
 export const projects: Project[] = [
     // --- Interactive lecture insights & data stories ---
+    {
+        id: 'thaiciv',
+        formation: 'lattice',
+        poster: '/work/thaiciv.webp',
+        title: 'Thailand Strategy Map',
+        navTitle: 'Thailand strategy map',
+        role: 'Data Storyteller',
+        badge: 'Data Story',
+        desc: "The real Thailand drawn as a 4X strategy board: 6,000 hexes painted from satellite land cover, 77 provinces and 928 districts. 29 lenses of public data, from income, jobs and tourism to floods, rainfall and ageing, with advisors and a scatter explorer.",
+        tagline: "Thailand, as a strategy map",
+        tags: ['Open Data', 'Geospatial', 'Canvas', 'Python'],
+        link: '/thaiciv/',
+        staticPage: true,
+        cta: 'Opens the interactive map',
+        icon: Hexagon,
+        accent: '#e3c06e',
+        tier: 'insight',
+    },
     {
         id: 'onchain-daily',
         formation: 'wave',

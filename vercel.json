@@ -11,6 +11,11 @@
             "source": "/onchain/memo",
             "destination": "/onchain/memo/",
             "permanent": true
+        },
+        {
+            "source": "/thaiciv",
+            "destination": "/thaiciv/",
+            "permanent": true
         }
     ],
     "rewrites": [
@@ -23,7 +28,11 @@
             "destination": "/onchain/memo/index.html"
         },
         {
-            "source": "/((?!api/|onchain(?:/|$)).*)",
+            "source": "/thaiciv/",
+            "destination": "/thaiciv/index.html"
+        },
+        {
+            "source": "/((?!api/|onchain(?:/|$)|thaiciv(?:/|$)).*)",
             "destination": "/index.html"
         }
     ],

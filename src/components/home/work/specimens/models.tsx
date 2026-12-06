@@ -715,3 +715,62 @@ export function OnchainDaily() {
         </group>
     );
 }
+
+/** Axial coordinates of a radius-2 hex board: 19 cells, centre first. */
+const HEX_BOARD: Array<[number, number]> = (() => {
+    const cells: Array<[number, number]> = [[0, 0]];
+    for (let q = -2; q <= 2; q++) {
+        for (let r = -2; r <= 2; r++) {
+            if ((q || r) && Math.abs(-q - r) <= 2) cells.push([q, r]);
+        }
+    }
+    return cells;
+})();
+/** Two "lenses" of heights per cell, fixed so the specimen is stable between visits. */
+const HEX_LENSES = HEX_BOARD.map((_, i) => [
+    0.12 + ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 * 0.5,
+    0.12 + ((Math.sin(i * 78.233) * 12345.678) % 1 + 1) % 1 * 0.5,
+]);
+
+/** Thailand Strategy Map: a hex board whose terrain re-forms as the lens changes; the capital stays lit. */
+export function ThaiCiv() {
+    const p = usePalette();
+    const cells = useRef<Array<THREE.Mesh | null>>([]);
+    const R = 0.34;
+    useFrame(({ clock }) => {
+        const t = clock.elapsedTime;
+        const u = ease((Math.sin(t * 0.8) + 1) / 2);
+        cells.current.forEach((m, i) => {
+            if (!m) return;
+            const [a, b] = HEX_LENSES[i];
+            const h = (i === 0 ? 0.3 : 0) + a + (b - a) * u;
+            m.scale.y = h;
+            m.position.y = h / 2;
+            const mat = glowOf(m);
+            if (mat) mat.emissiveIntensity = i === 0 ? 0.45 + Math.sin(t * 2.2) * 0.15 : 0;
+        });
+    });
+    return (
+        <group rotation={[0, Math.PI / 6, 0]}>
+            {HEX_BOARD.map(([q, r], i) => (
+                <mesh
+                    key={i}
+                    ref={(m) => { cells.current[i] = m; }}
+                    position={[R * Math.sqrt(3) * (q + r / 2), 0.2, R * 1.5 * r]}
+                    castShadow
+                    receiveShadow
+                >
+                    <cylinderGeometry args={[R * 0.95, R * 0.95, 1, 6]} />
+                    <meshStandardMaterial
+                        color={i === 0 ? p.paper : i % 3 === 0 ? p.mid : p.fill}
+                        roughness={0.38}
+                        metalness={0.25}
+                        emissive={p.ink}
+                        emissiveIntensity={0}
+                    />
+                    <Edges color={p.ink} transparent opacity={0.6} />
+                </mesh>
+            ))}
+        </group>
+    );
+}
