@@ -8,7 +8,7 @@ import { SIM_IDS } from './ids';
  */
 
 export const SIM_LOADERS: Record<(typeof SIM_IDS)[number], () => Promise<{ default: ComponentType<SimProps> }>> = {
-    pidngod: () => import('./PidngodSim'),
+    thaiciv: () => import('./ThaiCivSim'),
     'nava-airlines': () => import('./NavaSim'),
     'splitbill-ai': () => import('./SplitBillSim'),
     jongtoh: () => import('./JongtohSim'),
@@ -16,7 +16,7 @@ export const SIM_LOADERS: Record<(typeof SIM_IDS)[number], () => Promise<{ defau
 };
 
 export const SIM_COMPONENTS: Record<(typeof SIM_IDS)[number], ComponentType<SimProps>> = {
-    pidngod: lazy(SIM_LOADERS.pidngod),
+    thaiciv: lazy(SIM_LOADERS.thaiciv),
     'nava-airlines': lazy(SIM_LOADERS['nava-airlines']),
     'splitbill-ai': lazy(SIM_LOADERS['splitbill-ai']),
     jongtoh: lazy(SIM_LOADERS.jongtoh),

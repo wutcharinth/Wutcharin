@@ -46,6 +46,7 @@ export const projects: Project[] = [
     // --- Interactive lecture insights & data stories ---
     {
         id: 'thaiciv',
+        featured: 1,
         formation: 'lattice',
         poster: '/work/thaiciv.webp',
         title: 'Thailand Strategy Map',
@@ -226,7 +227,6 @@ export const projects: Project[] = [
     {
         id: 'pidngod',
         poster: '/work/pidngod.webp',
-        featured: 1,
         formation: 'lattice',
         title: 'Pidngod',
         role: 'Founder & Builder',

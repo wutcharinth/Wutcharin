@@ -99,16 +99,6 @@ export default function Header() {
                                     </li>
                                 );
                             })}
-                            <li>
-                                <a
-                                    href="/onchain/"
-                                    data-cursor="open"
-                                    className="relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-tight text-text-mute transition-colors hover:text-text-strong"
-                                >
-                                    <span className="h-1.5 w-1.5 rounded-full bg-signal/70" aria-hidden="true" />
-                                    <span>On-Chain</span>
-                                </a>
-                            </li>
                         </ul>
                     </nav>
 

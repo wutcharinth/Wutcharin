@@ -116,7 +116,7 @@ function PlateCopy({ project, index }: { project: Project; index: number }) {
                     project={project}
                     className={`group inline-flex items-center gap-2 rounded-full border border-hairline-strong px-5 py-2.5 text-sm text-text-strong transition-colors hover:bg-text-strong hover:text-bg ${focusRing}`}
                 >
-                    {isExternal(project) ? 'Visit live' : 'Open case study'}
+                    {isExternal(project) ? 'Visit live' : isStatic(project) ? 'Open the live map' : 'Open case study'}
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 </ProjectLink>
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-text-mute">{project.role}</span>
