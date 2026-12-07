@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#050505">
 <title>Thailand Strategy Map | Wutcharin Thatan</title>
-<meta name="description" content="The real Thailand drawn as a 4X strategy board: 6,000 hexes painted from satellite land cover, 77 provinces and 928 districts, with 29 lenses of public data from income, jobs and tourism to floods, rainfall and ageing.">
+<meta name="description" content="The real Thailand drawn as a 4X strategy board: 6,000 hexes painted from satellite land cover, 77 provinces and 928 districts, with 29 lenses of public data from income, jobs and tourism to road deaths, doctors, rainfall and ageing, plus tourist attractions and isometric city dioramas.">
 <meta name="author" content="Wutcharin Thatan">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://wutcharin.com/thaiciv/">
@@ -16,11 +16,11 @@
 <meta property="og:site_name" content="Wutcharin Thatan">
 <meta property="og:url" content="https://wutcharin.com/thaiciv/">
 <meta property="og:title" content="Thailand Strategy Map | Wutcharin Thatan">
-<meta property="og:description" content="The real Thailand drawn as a 4X strategy board: 6,000 hexes painted from satellite land cover, 77 provinces and 928 districts, with 29 lenses of public data from income, jobs and tourism to floods, rainfall and ageing.">
+<meta property="og:description" content="The real Thailand drawn as a 4X strategy board: 6,000 hexes painted from satellite land cover, 77 provinces and 928 districts, with 29 lenses of public data from income, jobs and tourism to road deaths, doctors, rainfall and ageing, plus tourist attractions and isometric city dioramas.">
 <meta property="og:image" content="https://wutcharin.com/work/thaiciv.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Thailand Strategy Map | Wutcharin Thatan">
-<meta name="twitter:description" content="The real Thailand drawn as a 4X strategy board: 6,000 hexes painted from satellite land cover, 77 provinces and 928 districts, with 29 lenses of public data from income, jobs and tourism to floods, rainfall and ageing.">
+<meta name="twitter:description" content="The real Thailand drawn as a 4X strategy board: 6,000 hexes painted from satellite land cover, 77 provinces and 928 districts, with 29 lenses of public data from income, jobs and tourism to road deaths, doctors, rainfall and ageing, plus tourist attractions and isometric city dioramas.">
 <meta name="twitter:image" content="https://wutcharin.com/work/thaiciv.webp">
 <link rel="preload" href="/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -292,12 +292,13 @@ kbd{display:inline-block;min-width:20px;padding:1px 7px;border:1px solid var(--l
 .cats2>div{display:grid;grid-template-columns:104px 1fr 56px;align-items:center;gap:8px;font-size:13px;margin:6px 0}
 .cats2 .tr{position:relative;height:6px;background:var(--faint);border-radius:9999px}.cats2 i{display:block;height:6px;border-radius:9999px}.cats2 u{position:absolute;top:-4px;width:2px;height:14px;margin-left:-1px;background:var(--strong);border-radius:1px}.cats2 b{text-align:right;font-family:var(--f-mono);font-weight:500;font-size:12px}
 .spots button{display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;color:inherit;cursor:pointer;font:inherit}.spots button:hover{border-color:var(--strong)}.spots b{display:block;color:var(--strong);font-weight:600}.spots span{font-size:12.5px;color:var(--mut)}
+.sights>div{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.sights i{flex:none;width:8px;height:8px;border-radius:2px;margin-top:6px}.sights b{display:block;font-weight:600;color:var(--strong)}.sights a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.sights a:hover{border-color:currentColor}.sights em{display:block;font-style:normal;font-size:12.5px;color:var(--mut)}
 </style>
 </head>
 <body>
 <canvas id="map" aria-label="Interactive hex map of Thailand"></canvas>
 <div id="loading"><div><b>Thailand, as a <em>strategy map</em></b><span id="ldtxt">Surveying the kingdom…</span><i><em id="ldbar"></em></i></div></div>
-<noscript><main style="position:relative;z-index:60;padding:80px 24px;max-width:70ch"><h1>Thailand Strategy Map</h1><p>The real Thailand drawn as a 4X strategy board: 6,000 hexes painted from satellite land cover, 77 provinces and 928 districts, with 29 lenses of public data from income, jobs and tourism to floods, rainfall and ageing.</p><p><a href="/">More work by Wutcharin Thatan</a></p></main></noscript>
+<noscript><main style="position:relative;z-index:60;padding:80px 24px;max-width:70ch"><h1>Thailand Strategy Map</h1><p>The real Thailand drawn as a 4X strategy board: 6,000 hexes painted from satellite land cover, 77 provinces and 928 districts, with 29 lenses of public data from income, jobs and tourism to road deaths, doctors, rainfall and ageing, plus tourist attractions and isometric city dioramas.</p><p><a href="/">More work by Wutcharin Thatan</a></p></main></noscript>
 
 <header id="top">
   <a id="brand" href="/" aria-label="Wutcharin Thatan home">WT.</a><a class="back" href="/">&larr; wutcharin.com</a><span class="ttl">Thailand <em>strategy map</em></span>
@@ -352,6 +353,9 @@ const IC = {
   cube:'M12 2l9 5v10l-9 5-9-5V7zm0 2.3L5.2 8 12 11.7 18.8 8zM4.5 9.6v6.5l6.5 3.6v-6.5zm15 0L13 13.2v6.5l6.5-3.6z',
   ingot:'M4 19l2.4-8h11.2l2.4 8zM8 10l1.3-4.5h5.4L16 10z',
   cap:'M12 3L1 9l11 6 9-4.9V17h2V9zM5 13.2V17c0 2 3 4 7 4s7-2 7-4v-3.8L12 17z',
+  umbrella:'M12 3C7 3 3 6.6 3 11h18c0-4.4-4-8-9-8zM11 11h2v7.5a2.5 2.5 0 0 1-5 0V18h2v.5a.5.5 0 0 0 1 0z',
+  bag:'M7 8V7a5 5 0 0 1 10 0v1h3l-1 13H5L4 8zm2 0h6V7a3 3 0 0 0-6 0z',
+  columns:'M12 2 2 7v2h20V7zM4 10v8h2v-8zm5 0v8h2v-8zm4 0v8h2v-8zm5 0v8h2v-8zM2 19h20v3H2z',
   stupa:'M11.4 1h1.2l.7 4h-2.6zM10 6h4l1.2 3H8.8zm-2.5 4h9L19 15H5zM4 16h16v2H4zm-2 3h20v3H2z',
   palace:'M3 21V11l3-2V7l2 1V5l4-3 4 3v3l2-1v2l3 2v10h-6v-5a2 2 0 0 0-4 0v5z',
   bridge:'M2 15h20v2h-2v4h-2v-4H6v4H4v-4H2zm1-2c3-5 15-5 18 0h-2.4c-3-3.2-10.2-3.2-13.2 0z',
@@ -383,6 +387,7 @@ const IC = {
   sun:'M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z',
   wind:'M11 9h2v13h-2zM12 2.5l1.6 6.5h-3.2zM12 9l6 3-.9 1.7-6-3zM12 9l-6 3 .9 1.7 6-3z',
   cross:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
+  car:'M4 11.5 6.2 6A2 2 0 0 1 8 4.8h8a2 2 0 0 1 1.8 1.2l2.2 5.5c.6.3 1 .9 1 1.6V19h-2.5v1.5a1.5 1.5 0 0 1-3 0V19h-7v1.5a1.5 1.5 0 0 1-3 0V19H3v-5.9c0-.7.4-1.3 1-1.6zm2.3-.5h11.4l-1.6-4.2H7.9zM6.5 13.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zm11 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z',
   scatter:'M3 3h2v16h16v2H3zm5 11a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm4-5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm5-4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm1 7a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',
   advisor:'M12 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 22c0-4.4 3.6-8 8-8s8 3.6 8 8zm8-6.5l1 2h2.2l-1.7 1.3.7 2.2-2.2-1.4-2.2 1.4.7-2.2-1.7-1.3H11z',
   therm:'M10 3a2 2 0 0 1 4 0v10.3a4 4 0 1 1-4 0zm1 4v7.1a2.2 2.2 0 1 0 2 0V7z',
@@ -418,7 +423,7 @@ const REGN = Object.keys(REG);
 let LEVH, D, g, COLS, ROWS, N, W, R, DY, X0, Y0, WX, WY, terr, relief, owner, elev, emax, F5, CX, CY, SH, RN, HP, RAIN, TEMP, PROT, DH, DW, HEXA;
 let hoverProv = null, lensRange = null, legendMin = innerWidth <= 600, sheet = 'half';
 let PV = [], FEAT = [], TOWNS = [], LINES, DST = [], DSH = null, lens = 'terrain', sel = null, selDist = -1, hoverHex = -1, showLabels = true;
-const LAY = { culture: true, res: true, energy: true, transport: true, industry: true, nature: true };
+const LAY = { attract: true, culture: true, res: true, energy: true, transport: true, industry: true, nature: true };
 const cam = { x: 0, y: 0, s: 1 }; let sMin = .2, sMax = 36, fitS = 1;
 const VX = [], VY = [];
 const T_LAND = 10;
@@ -514,11 +519,13 @@ function init(data) {
   const nt = NAT.pyr[0].reduce((a, b) => a + b) + NAT.pyr[1].reduce((a, b) => a + b);
   NAT.old = (NAT.pyr[0].slice(13).reduce((a, b) => a + b) + NAT.pyr[1].slice(13).reduce((a, b) => a + b)) / nt * 100;
   NAT.kid = (NAT.pyr[0].slice(0, 3).reduce((a, b) => a + b) + NAT.pyr[1].slice(0, 3).reduce((a, b) => a + b)) / nt * 100;
-  for (const k of ['medAge', 'urban', 'hacc', 'flood', 'rain', 'temp', 'prot', 'tourPc', 'pc', 'cagr', 'forest']) NAT['med_' + k] = median(PV.map(p => p[k]));
+  for (const k of ['medAge', 'urban', 'doc10k', 'rdr', 'rain', 'temp', 'prot', 'tourPc', 'pc', 'cagr', 'forest']) NAT['med_' + k] = median(PV.map(p => p[k]));
   NAT.vis = sum(p => p.vis); NAT.rec = sum(p => p.rec);
   deriveV4(D);
   FEAT = D.features.map(f => f.t === 'res' ? { ...f, x: CX[f.h], y: CY[f.h] } : f);
   TOWNS = D.towns; LINES = D.lines;
+  buildCities();
+  buildAttr(D);
   LINES.rivers.sort((a, b) => b.s - a.s);
   buildRegions(); buildStats(); buildBar(); buildLensPanel(); buildLayers();
   resize(); fit(); ensureBase('terrain'); renderMini();
@@ -572,6 +579,7 @@ const PAL = {
   flood: ramp(['#f2ead2', '#c9dcc9', '#8fc1c9', '#4f96c0', '#2f63a4', '#2a3a7a', '#1a1d4a']),
   rain: ramp(['#f5ecd2', '#cfe3c4', '#8dcbc2', '#4ea6c4', '#2d74b0', '#2a4692', '#21245e']),
   temp: ramp(['#2c4f8a', '#4f8fbf', '#9fcfc2', '#f2e3a0', '#f2a65e', '#d9613f', '#9e2a2b']),
+  risk: ramp(['#f3ead6', '#efcf9c', '#e5a066', '#d0683f', '#a63a30', '#6c1f2c', '#3a0f1e']),
   prot: ramp(['#e9e2cf', '#bcd4a8', '#79b48a', '#3f8f72', '#1f6658', '#0f3e3c'])
 };
 const lg = (v, a, b) => (Math.log(Math.max(v, 1e-9)) - Math.log(a)) / (Math.log(b) - Math.log(a));
@@ -597,8 +605,8 @@ const LENS = [
   { id: 'self', grp: 'Work', name: 'Self-employed', ic: 'people', pal: PAL.urban, prov: p => p.selfSh, t: v => v / 80, f: v => Math.round(v) + '% work for themselves or family', lo: '0%', hi: '80%', better: 'More to the right', desc: 'Share of employed people working on their own account or unpaid in a family business or farm.', src: 'NSO Labour Force Survey, Q4 2024' },
   { id: 'unemp', grp: 'Work', name: 'Unemployment', ic: 'growth', pal: PAL.flood, prov: p => p.urate, t: v => Math.sqrt(v / 3.5), f: v => v.toFixed(1) + '% unemployed', lo: '0%', hi: '3.5%', better: 'Higher to the right', desc: 'Unemployed people as a share of the labour force. Provinces with too few cases to estimate are left blank.', src: 'NSO Labour Force Survey, Q4 2024' },
   { id: 'higher', grp: 'Work', name: 'Higher education', ic: 'cap', pal: PAL.kid, prov: p => p.higher, t: v => v / 36, f: v => Math.round(v) + '% of adults finished higher education', lo: '0%', hi: '36%', better: 'More to the right', desc: 'Share of people aged 15 and over whose highest level is a degree or higher vocational diploma.', src: 'NSO Labour Force Survey, Q4 2024' },
-  { id: 'hosp', grp: 'Services & risk', name: 'Hospital access', ic: 'cross', pal: PAL.acc, dist: d => d.hacc, prov: p => p.hacc, t: v => (v - 40) / 60, f: v => Math.round(v) + '% within 30 min of a hospital', lo: '40%', hi: '100%', better: '▲ Better access', desc: 'Share of each district’s people within a 30-minute drive of a hospital mapped in OpenStreetMap.', src: 'HeiGIT accessibility indicators (openrouteservice + OpenStreetMap), via HDX' },
-  { id: 'flood', grp: 'Services & risk', name: 'Flood exposure', ic: 'wave', pal: PAL.flood, dist: d => d.flood, prov: p => p.flood, t: v => Math.sqrt(Math.max(0, v) / 100), f: v => Math.round(v) + '% in the 1-in-100-year flood zone', lo: '0%', hi: '100%', better: '▼ Lower is safer', desc: 'Modelled share of residents where a 1-in-100-year flood would be deeper than 30 cm.', src: 'HeiGIT risk-assessment indicators, via HDX' },
+  { id: 'doc', grp: 'Services & risk', name: 'Doctors', ic: 'cross', pal: PAL.acc, prov: p => p.doc10k, t: v => Math.log(v / 1.5) / Math.log(25 / 1.5), f: v => v.toFixed(1) + ' doctors per 10,000 people (1 per ' + comma(Math.round(1e4 / v)) + ')', lo: '1.5', hi: '25', better: '▲ More doctors per person', desc: 'Doctors working in the province in 2025, in government, university, local and private hospitals, per 10,000 registered residents. Medical schools and private hospitals pull doctors into Bangkok and a few regional cities.', src: 'Ministry of Public Health, Health Resources Report 2025 (Table 11)' },
+  { id: 'road', grp: 'Services & risk', name: 'Road deaths', ic: 'car', pal: PAL.risk, prov: p => p.rdr, t: v => (v - 10) / 45, f: v => v.toFixed(1) + ' road deaths a year per 100,000 people', lo: '10', hi: '55', better: '▼ Lower is safer', desc: 'Average yearly road deaths in 2024 and 2025 per 100,000 registered residents, counted in the province where the crash or death happened. Thailand counts them by matching death certificates, insurance claims and police reports, so the totals are far more complete than police figures alone. Busy highways and industrial towns push rates up; migrant workers missing from the registered population do too.', src: 'Department of Disease Control, Injury Prevention Division: 3-source road death data, 2024–25' },
   { id: 'rain', grp: 'Climate', name: 'Rainfall', ic: 'drop', pal: PAL.rain, hex: i => RAIN[i] || null, prov: p => p.rain, t: v => (v - 800) / 3200, f: v => comma(v) + ' mm of rain a year', lo: '800 mm', hi: '4,000 mm', better: 'Wetter to the right', desc: 'Average yearly rainfall, 1970–2000 climate normals.', src: 'WorldClim 2.1, 30 arc-second' },
   { id: 'temp', grp: 'Climate', name: 'Temperature', ic: 'therm', pal: PAL.temp, hex: i => TEMP[i] ? TEMP[i] / 10 : null, prov: p => p.temp, t: v => (v - 19) / 10, f: v => v.toFixed(1) + ' °C average', lo: '19 °C', hi: '29 °C', better: 'Warmer to the right', desc: 'Average yearly temperature, 1970–2000 climate normals.', src: 'WorldClim 2.1, 30 arc-second' },
   { id: 'elev', grp: 'Land', name: 'Elevation', ic: 'peak', pal: PAL.elev, hex: i => elev[i], prov: p => p.elevMean, t: v => Math.sqrt(Math.max(0, v) / 2000), f: v => comma(v) + ' m', lo: '0 m', hi: '2,000 m', better: 'Mean height of each hex', desc: 'Average ground height in each hex.', src: 'AWS Terrain Tiles (SRTM-based), zoom 8' },
@@ -630,10 +638,10 @@ ${QUICK.map(id => `<button class="dsk" data-l="${id}">${svg(LBY[id].ic)}<span cl
   markBar();
 }
 function cycleLens(d) { const k = LENS.findIndex(l => l.id === lens); setLens(LENS[(k + d + LENS.length) % LENS.length].id); }
-const LAYN = [['culture', 'Wonders, landmarks & universities', 'star'], ['res', 'Resources', 'gem'], ['energy', 'Power plants & energy', 'bolt'], ['transport', 'Airports, ports & borders', 'plane'], ['industry', 'Industrial estates', 'factory'], ['nature', 'National parks & sanctuaries', 'pine']];
+const LAYN = [['attract', 'Tourist attractions', 'camera'], ['culture', 'Wonders, landmarks & universities', 'star'], ['res', 'Resources', 'gem'], ['energy', 'Power plants & energy', 'bolt'], ['transport', 'Airports, ports & borders', 'plane'], ['industry', 'Industrial estates', 'factory'], ['nature', 'National parks & sanctuaries', 'pine']];
 function buildLayers() {
   const el = $('#layers');
-  const draw = () => { el.innerHTML = `<button class="x" data-close="1" aria-label="Close">${svg('close')}</button><h3>Map layers</h3>` + LAYN.map(([k, n, ic]) => `<label class="tg"><input type="checkbox" data-k="${k}" ${LAY[k] ? 'checked' : ''}>${svg(ic)}<span>${esc(n)}</span><em>${FEAT.filter(f => layOf(f) === k).length}</em></label>`).join('') + `<label class="tg"><input type="checkbox" data-k="labels" ${showLabels ? 'checked' : ''}>${svg('label')}<span>City banners & names</span></label>`; };
+  const draw = () => { el.innerHTML = `<button class="x" data-close="1" aria-label="Close">${svg('close')}</button><h3>Map layers</h3>` + LAYN.map(([k, n, ic]) => `<label class="tg"><input type="checkbox" data-k="${k}" ${LAY[k] ? 'checked' : ''}>${svg(ic)}<span>${esc(n)}</span><em>${k === 'attract' ? ATTR.length : FEAT.filter(f => layOf(f) === k).length}</em></label>`).join('') + `<label class="tg"><input type="checkbox" data-k="labels" ${showLabels ? 'checked' : ''}>${svg('label')}<span>City banners & names</span></label>`; };
   draw();
   el.onchange = e => { const k = e.target.dataset.k; if (k === 'labels') showLabels = e.target.checked; else LAY[k] = e.target.checked; $('#bar [data-lay]').classList.toggle('on', showLabels || Object.values(LAY).some(Boolean)); dirty(); };
   el.onclick = e => { if (e.target.closest('[data-close]')) el.hidden = true; };
@@ -809,6 +817,11 @@ function renderTile(mode, z, tx, ty) {
   strokeSegs(regB, terrainMode ? 'rgba(52,36,22,.7)' : 'rgba(255,255,255,.6)', lw * 1.5);
   strokeSegs(nat, 'rgba(255,214,120,.25)', Math.min(9, 3 + rp * .25));
   strokeSegs(nat, '#e8c06a', Math.min(2.6, 1.1 + rp * .06));
+  // city dioramas sit on top of everything else in the tile
+  if (terrainMode && rp >= 9) {
+    const det = rp < 18 ? 1 : rp < 44 ? 2 : 3;
+    for (const C of CITYD) { const ex = C.n * C.cell * ISC + C.cell * 1.5, ey = C.n * C.cell * ISS; if (C.x + ex < x0 || C.x - ex > x1 || C.y - ey - C.cell * 5.5 > y1 || C.y + ey + C.cell * 1.5 < y0) continue; drawCity(t, C, det); }
+  }
   return c;
 }
 function drawLine(t, c, x0, y0, x1, y1, cont) {
@@ -891,15 +904,139 @@ function buildLC(t, i, x, y, det, C) {
     }
   }
   if (!slots.length) return;
-  const frac = urban ? (det >= 3 ? .55 : det === 2 ? .42 : .28) : .5;
+  const frac = urban ? (det >= 3 ? .38 : det === 2 ? .26 : 0) : .45;
   slots.sort((p, q) => p[2] - q[2]); const use = slots.slice(0, Math.max(1, Math.round(slots.length * frac))).sort((p, q) => p[1] - q[1]);
   const unit = bs * .5 - gap * .5, wat = det >= 2 && rand(i, 9) < (urban ? .45 : .3) ? Math.floor(rand(i, 10) * use.length) : -1;
   use.forEach(([px, py, h], k) => {
     if (k === wat) { watRoof(t, px, py + unit * .4, unit * (urban ? .7 : .8), C); return; }
-    const r2 = rand(i, 130 + k), pT = tall * tall * .42, kind = !urban ? (r2 < .12 ? 1 : 0) : r2 < pT ? 2 : r2 < pT + .22 + tall * .22 ? 1 : 0;
+    const r2 = rand(i, 130 + k), kind = r2 < (urban ? .18 : .1) ? 1 : 0;
     const w = unit * (kind === 2 ? .5 + r2 * .25 : kind === 1 ? .6 + h * .3 : .55 + h * .35), d2 = w * 1.2;
     const hh = kind === 2 ? R * (.2 + Math.pow(rand(i, 140 + k), 1.6) * .5) * (.55 + tall * .65) : kind === 1 ? R * (.08 + rand(i, 140 + k) * .08) : R * (.035 + rand(i, 140 + k) * .025);
     bldg(t, px - d2 * .25, py + unit * .45, w, d2, hh, kind, kind === 2 ? GLASS[k % 3] : BCOL[(k + RN[i]) % 4], C, det, (RN[i] + k * 17) % 1000);
+  });
+}
+
+/* ---------- tourist attractions layer (Wikidata, CC0) ---------- */
+let ATTR = [];
+const ACAT = {
+  temple: ['Temples & shrines', 'stupa', '#e3b062'], heritage: ['History & palaces', 'gate', '#e08a5a'], museum: ['Museums', 'columns', '#b99be6'],
+  coast: ['Beaches & islands', 'umbrella', '#56c6dc'], nature: ['Waterfalls, caves & peaks', 'peak', '#86cf6c'], city: ['Parks, zoos & shopping', 'bag', '#f2a8c8'],
+};
+function buildAttr(D) {
+  ATTR = (D.attr || []).map((a, k) => ({ name: a[0], th: a[1], cat: a[2], x: a[3], y: a[4], links: a[5], p: PV[a[6]], desc: a[7], wp: a[8], rank: k }));
+  for (const p of PV) p.sights = ATTR.filter(a => a.p === p);
+}
+const attrMinS = a => a.rank < 40 ? 1.1 : a.rank < 130 ? 2.4 : 4.5;
+function attrHtml(a) {
+  const c = ACAT[a.cat];
+  return `<b>${esc(a.name)}</b>${a.th ? `<div class="m">${esc(a.th)}</div>` : ''}<div class="m" style="color:${c[2]}">${esc(c[0])} · ${esc(a.p.name)}</div>${a.desc ? `<div>${esc(a.desc.charAt(0).toUpperCase() + a.desc.slice(1))}</div>` : ''}<div class="m">${a.wp ? 'Wikipedia in ' : 'Listed in '}${a.links} language${a.links === 1 ? '' : 's'}</div>`;
+}
+function sightsHtml(p) {
+  const list = p.sights || []; if (!list.length) return '';
+  return `<div class="sec"><h4>Sights · ${list.length}</h4><div class="sights">${list.slice(0, 8).map(a => { const c = ACAT[a.cat]; const nm = a.wp ? `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(decodeURIComponent(a.wp))}" target="_blank" rel="noopener">${esc(a.name)} ↗</a>` : esc(a.name); return `<div><i style="background:${c[2]}"></i><span><b>${nm}</b><em>${esc(c[0])}${a.desc ? ' · ' + esc(a.desc) : ''}</em></span></div>`; }).join('')}</div><div class="note">Ranked by how many Wikipedia languages cover them. From Wikidata; turn on Tourist attractions under Layers to see them all on the map.</div></div>`;
+}
+
+/* ---------- iso cities: each provincial capital (and a few big towns) as a small isometric diorama ---------- */
+const ISC = .866, ISS = .5;
+let CITYD = [], DIAHEX = null;
+const TOWN_N = { 'Hat Yai': 3, 'Pattaya': 3, 'Si Racha': 2, 'Hua Hin': 2, 'Mae Sot': 2, 'Pak Chong': 2, 'Betong': 2 };
+const crand = (C, k) => { let h = Math.imul(C.seed + 1, 374761393) + Math.imul(k + 7, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+function buildCities() {
+  CITYD = [];
+  for (const p of PV) {
+    const up = p.pop * (p.urban || 25) / 100, big = p.name === 'Bangkok';
+    const vic = !big && p.region === 'Bangkok & Vicinity', C = { x: CX[p.cap.h], y: CY[p.cap.h], n: big ? 6 : up > 900e3 && !vic ? 4 : up > 300e3 ? 3 : 2, cell: R * (big ? .44 : .4), seed: p.cap.h, core: big ? 1 : Math.min(.72, up / 1.8e6), p };
+    p.city = C; CITYD.push(C);
+  }
+  for (const tw of TOWNS) { const n = TOWN_N[tw.name] || 1; CITYD.push({ x: tw.x, y: tw.y, n, cell: R * .32, seed: Math.abs(Math.round(tw.x * 7 + tw.y * 13)) % 9973, core: n >= 3 ? .5 : 0, town: tw.name }); }
+  CITYD.sort((a, b) => a.y - b.y);
+  DIAHEX = new Uint8Array(N);
+  for (const C of CITYD) {
+    const rx = C.n * C.cell * ISC + R * .15, ry = C.n * C.cell * ISS + R * .15;
+    for (let i = 0; i < N; i++) { const dx = Math.abs(CX[i] - C.x), dy = Math.abs(CY[i] - C.y); if (dx < rx + R && dy < ry + R && dx / rx + dy / ry <= 1) DIAHEX[i] = 1; }
+  }
+}
+const shadeC = (c, f) => rgbs(c.map(v => Math.min(255, v * f)));
+function ipoly(t, pts, col) { t.fillStyle = col; t.beginPath(); t.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) t.lineTo(pts[k][0], pts[k][1]); t.closePath(); t.fill(); }
+function isoShadow(t, P, u0, v0, u1, v1, h) { const e = h * .5; ipoly(t, [P(u1, v0), P(u1 + e, v0 + e * .15), P(u1 + e, v1 + e * .15), P(u0 + e * .3, v1 + e * .15), P(u0, v1)], 'rgba(30,34,28,.2)'); }
+function isoBox(t, P, u0, v0, u1, v1, h, col, kind, det) {
+  isoShadow(t, P, u0, v0, u1, v1, h);
+  const a = P(u0, v0, h), b = P(u1, v0, h), c = P(u1, v1, h), d = P(u0, v1, h), b0 = P(u1, v0), c0 = P(u1, v1), d0 = P(u0, v1);
+  if (kind === 'glass') {
+    const g1 = t.createLinearGradient(0, d[1], 0, d0[1]); g1.addColorStop(0, shadeC(col, 1.12)); g1.addColorStop(1, shadeC(col, .72)); ipoly(t, [d0, c0, c, d], g1);
+    const g2 = t.createLinearGradient(0, c[1], 0, c0[1]); g2.addColorStop(0, shadeC(col, .8)); g2.addColorStop(1, shadeC(col, .5)); ipoly(t, [c0, b0, b, c], g2);
+  } else { ipoly(t, [d0, c0, c, d], shadeC(col, .86)); ipoly(t, [c0, b0, b, c], shadeC(col, .64)); }
+  ipoly(t, [a, b, c, d], shadeC(kind === 'glass' ? [196, 206, 214] : col, kind === 'glass' ? 1 : 1.07));
+  if (det >= 2 && h > .35) {
+    t.lineWidth = Math.max(.02, (u1 - u0) * .04) * (P(1, 0)[0] - P(0, 0)[0]);
+    t.strokeStyle = kind === 'glass' ? 'rgba(235,246,255,.38)' : 'rgba(60,50,40,.28)'; t.beginPath();
+    if (kind === 'glass') for (let q = 1; q < 4; q++) { const uu = u0 + (u1 - u0) * q / 4, vv = v0 + (v1 - v0) * q / 4; let p1 = P(uu, v1, .05), p2 = P(uu, v1, h - .05); t.moveTo(p1[0], p1[1]); t.lineTo(p2[0], p2[1]); p1 = P(u1, vv, .05); p2 = P(u1, vv, h - .05); t.moveTo(p1[0], p1[1]); t.lineTo(p2[0], p2[1]); }
+    else for (let z = .22; z < h - .08; z += .2) { let p1 = P(u0 + .04, v1, z), p2 = P(u1 - .04, v1, z); t.moveTo(p1[0], p1[1]); t.lineTo(p2[0], p2[1]); p1 = P(u1, v1 - .04, z); p2 = P(u1, v0 + .04, z); t.moveTo(p1[0], p1[1]); t.lineTo(p2[0], p2[1]); }
+    t.stroke();
+  }
+  if (kind === 'glass' && h > 2.2 && det >= 2) { const m = P((u0 + u1) / 2, (v0 + v1) / 2, h), w = (u1 - u0) * .28; isoBoxNS(t, P, (u0 + u1) / 2 - w, (v0 + v1) / 2 - w, (u0 + u1) / 2 + w, (v0 + v1) / 2 + w, h, h + .16, [150, 156, 164]); t.strokeStyle = 'rgba(60,64,72,.9)'; t.lineWidth = (P(1, 0)[0] - P(0, 0)[0]) * .025; t.beginPath(); t.moveTo(m[0], m[1] - (P(0, 0, .16)[1] - P(0, 0)[1]) * -1); t.lineTo(m[0], P((u0 + u1) / 2, (v0 + v1) / 2, h + .7)[1]); t.stroke(); }
+}
+function isoBoxNS(t, P, u0, v0, u1, v1, z0, z1, col) {
+  ipoly(t, [P(u0, v1, z0), P(u1, v1, z0), P(u1, v1, z1), P(u0, v1, z1)], shadeC(col, .86));
+  ipoly(t, [P(u1, v1, z0), P(u1, v0, z0), P(u1, v0, z1), P(u1, v1, z1)], shadeC(col, .64));
+  ipoly(t, [P(u0, v0, z1), P(u1, v0, z1), P(u1, v1, z1), P(u0, v1, z1)], shadeC(col, 1.06));
+}
+function isoHouse(t, P, u0, v0, u1, v1, h, wall, roof) {
+  isoShadow(t, P, u0, v0, u1, v1, h + .18);
+  const vm = (v0 + v1) / 2, rh = (v1 - v0) * .55;
+  ipoly(t, [P(u0, v1), P(u1, v1), P(u1, v1, h), P(u0, v1, h)], shadeC(wall, .9));
+  ipoly(t, [P(u1, v1), P(u1, v0), P(u1, v0, h), P(u1, v1, h)], shadeC(wall, .66));
+  ipoly(t, [P(u0, v0, h), P(u1, v0, h), P(u1, vm, h + rh), P(u0, vm, h + rh)], shadeC(roof, 1.08));
+  ipoly(t, [P(u1, v0, h), P(u1, v1, h), P(u1, vm, h + rh)], shadeC(wall, .7));
+  ipoly(t, [P(u0, vm, h + rh), P(u1, vm, h + rh), P(u1, v1, h), P(u0, v1, h)], shadeC(roof, .82));
+}
+function isoWat(t, P, u0, v0, u1, v1, det) {
+  const um = (u0 + u1) / 2, vm = (v0 + v1) / 2, w = (u1 - u0);
+  isoBoxNS(t, P, u0, v0, u1, v1, 0, .05, [232, 226, 210]);
+  const a0 = um - w * .3, a1 = um + w * .3, b0 = vm - w * .2, b1 = vm + w * .2;
+  isoHouse(t, P, a0, b0, a1, b1, .22, [240, 234, 220], [184, 54, 40]);
+  isoHouse(t, P, a0 + w * .08, b0 + w * .05, a1 - w * .08, b1 - w * .05, .42, [240, 234, 220], [42, 112, 84]);
+  const tip = P(a1 - w * .06, vm, 1.02), base = P(a1 - w * .06, vm, .62);
+  t.strokeStyle = '#e2b650'; t.lineWidth = w * .05 * (P(1, 0)[0] - P(0, 0)[0]); t.beginPath(); t.moveTo(base[0], base[1]); t.lineTo(tip[0], tip[1]); t.stroke();
+  if (det >= 2) { const cu = u0 + w * .18, cv = v1 - w * .16, b = P(cu, cv), top = P(cu, cv, .95), r = w * .14 * (P(1, 0)[0] - P(0, 0)[0]); t.fillStyle = '#d9a93e'; t.beginPath(); t.moveTo(b[0] - r, b[1]); t.quadraticCurveTo(b[0] - r * .9, b[1] - (b[1] - top[1]) * .45, top[0], top[1]); t.quadraticCurveTo(b[0] + r * .9, b[1] - (b[1] - top[1]) * .45, b[0] + r, b[1]); t.closePath(); t.fill(); t.fillStyle = 'rgba(255,240,190,.45)'; t.beginPath(); t.moveTo(b[0] - r * .55, b[1] - 1e-3); t.quadraticCurveTo(b[0] - r * .5, b[1] - (b[1] - top[1]) * .4, top[0], top[1]); t.lineTo(b[0] - r * .1, b[1]); t.closePath(); t.fill(); }
+}
+const CGLASS = [[84, 140, 198], [112, 166, 214], [86, 146, 158], [70, 118, 176]], CTALL = [[222, 210, 178], [234, 230, 220], [206, 196, 178], [214, 200, 168]], CMID = [[226, 214, 190], [190, 104, 82], [214, 206, 196], [168, 150, 128], [236, 232, 222]];
+const CROOF = [[190, 74, 58], [160, 70, 56], [112, 118, 128], [196, 108, 64]], CWALL = [[240, 232, 214], [232, 222, 200], [222, 228, 232]];
+function drawCity(t, C, det) {
+  const n = C.n, cs = C.cell, h2 = n / 2, k1 = cs;
+  const P = (u, v, z = 0) => [C.x + (u - v) * ISC * k1, C.y + (u + v) * ISS * k1 - z * k1];
+  const gr = t.createRadialGradient(C.x, C.y, 0, C.x, C.y, n * cs * 1.2 + cs);
+  gr.addColorStop(0, 'rgba(196,234,150,.5)'); gr.addColorStop(1, 'rgba(196,234,150,0)'); t.fillStyle = gr; t.beginPath(); t.ellipse(C.x, C.y, n * cs * 1.35 + cs, n * cs * .85 + cs * .6, 0, 0, 7); t.fill();
+  const T = P(-h2, -h2), Rr = P(h2, -h2), B = P(h2, h2), L = P(-h2, h2), rim = cs * .22;
+  ipoly(t, [L, B, [B[0], B[1] + rim], [L[0], L[1] + rim]], rgbs([128, 140, 108]));
+  ipoly(t, [B, Rr, [Rr[0], Rr[1] + rim], [B[0], B[1] + rim]], rgbs([100, 110, 86]));
+  ipoly(t, [T, Rr, B, L], rgbs([214, 210, 196]));
+  const cells = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) cells.push([i, j]);
+  cells.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[0] - b[0]);
+  const watK = n >= 2 ? Math.floor(crand(C, 1) * n * n) : -1;
+  cells.forEach(([i, j]) => {
+    const k = i * n + j, u0 = i - h2 + .09, v0 = j - h2 + .09, u1 = i - h2 + .91, v1 = j - h2 + .91, um = (u0 + u1) / 2, vm = (v0 + v1) / 2;
+    const d = n === 1 ? 1 : Math.max(Math.abs(i + .5 - h2), Math.abs(j + .5 - h2)) / h2, r = crand(C, 10 + k);
+    const pad = col => ipoly(t, [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)], rgbs(col));
+    const tree = (u, v, s) => { const q = P(u, v); roundTree(t, q[0], q[1] - s * .6, s, rgbs, [58, 116, 56], [112, 168, 84], det); };
+    if (k === watK) { pad([168, 196, 132]); isoWat(t, P, u0, v0, u1, v1, det); return; }
+    if (n >= 3 && r < .1) { pad([132, 178, 104]); tree(um - .2, vm - .1, cs * .16); tree(um + .18, vm - .15, cs * .14); tree(um, vm + .2, cs * .17); return; }
+    if (d < (C.core > .9 ? .72 : .5) && C.core > .25) {
+      pad([196, 192, 182]);
+      const tall = (1.1 + crand(C, 30 + k) * 2.6) * (.55 + C.core * .75) * (C.core > .9 && d < .4 ? 1.35 : 1), gl = crand(C, 40 + k) < .68;
+      if (crand(C, 50 + k) < .5) { isoBox(t, P, u0 + .08, v0 + .08, u1 - .08, v1 - .08, tall, gl ? CGLASS[k % 4] : CTALL[k % 4], gl ? 'glass' : 'solid', det); }
+      else { isoBox(t, P, u0 + .04, v0 + .04, um - .02, v1 - .3, tall * .7, CTALL[(k + 1) % 4], 'solid', det); isoBox(t, P, um + .02, v0 + .3, u1 - .04, v1 - .04, tall, gl ? CGLASS[(k + 2) % 4] : CTALL[(k + 2) % 4], gl ? 'glass' : 'solid', det); }
+      return;
+    }
+    if (d < .85 && (C.core > .05 || n >= 3)) {
+      pad([184, 196, 160]);
+      const sub = [[u0, v0, um - .03, vm - .03], [um + .03, v0, u1, vm - .03], [u0, vm + .03, um - .03, v1], [um + .03, vm + .03, u1, v1]];
+      sub.forEach((q, s2) => { const rr2 = crand(C, 60 + k * 4 + s2); if (rr2 < .18) { tree((q[0] + q[2]) / 2, (q[1] + q[3]) / 2, cs * .11); return; } isoBox(t, P, q[0] + .02, q[1] + .02, q[2] - .02, q[3] - .02, .22 + rr2 * .55 + C.core * .3, CMID[(k + s2) % 5], 'solid', det); });
+      return;
+    }
+    pad([160, 192, 118]);
+    const sub = [[u0, v0, um - .05, vm - .05], [um + .05, v0, u1, vm - .05], [u0, vm + .05, um - .05, v1], [um + .05, vm + .05, u1, v1]];
+    sub.forEach((q, s2) => { const rr2 = crand(C, 90 + k * 4 + s2); if (rr2 < .22) { tree((q[0] + q[2]) / 2, (q[1] + q[3]) / 2, cs * .12); return; } isoHouse(t, P, q[0] + .05, q[1] + .08, q[2] - .05, q[3] - .08, .16, CWALL[(k + s2) % 3], CROOF[(k * 3 + s2) % 4]); });
   });
 }
 
@@ -912,6 +1049,7 @@ function deco(t, i, rp, tm) {
   const C = a => rgbs(fo ? foreign(a) : a);
   if (!tm) { if (rl === 2 && rp > 7) peaks(t, x, y, i, rp, true, fo); return; }
   if (rp < 9 || fo) { if (rl === 2 && rp > 7) peaks(t, x, y, i, rp, false, fo); return; }
+  if (DIAHEX && DIAHEX[i] && rp >= 9) return;
   if (TEX.ok) { decoLC(t, i, x, y, rp, C); return; }
   const det = rp < 9 ? 0 : rp < 17 ? 1 : rp < 32 ? 2 : 3, lat = g.lat0 - y / g.ky, el = elev[i];
   if (ty === 10) paddies(t, i, x, y, det, C, el);
@@ -1211,6 +1349,7 @@ function tourTab(p) {
 ${figs('Who visits', 'Thai and foreign visitors', T.v, X.v, VISG, 'visits')}
 ${mk.length ? `<div class="sec"><h4>Hotel guests from abroad · top ${mk.length}</h4><div class="mk">${mk.map(m => `<div><span>${esc(m[0])}</span><i style="width:${(m[1] / mmax * 100).toFixed(1)}%"></i><b>${fmtN(m[1])}</b><em class="${m[1] >= m[2] ? 'up' : 'dn'}">${m[2] ? pctS((m[1] / m[2] - 1) * 100) : 'new'}</em></div>`).join('')}</div><div class="note">Guest arrivals at registered accommodation in 2025, with the change on 2024. Thai guests: ${fmtN(T.guests[0])}.</div></div>` : ''}
 <div class="sec"><h4>Where a tourist’s baht goes · per day</h4><div class="cats2">${SPENDC.map((c, k) => `<div><span>${c[0]}</span><span class="tr"><i style="width:${(T.cat[k] / cmax * 100).toFixed(1)}%;background:${c[1]}"></i><u style="left:${(X.cat[k] / cmax * 100).toFixed(1)}%" title="Thailand ฿${comma(Math.round(X.cat[k]))}"></u></span><b>฿${comma(Math.round(T.cat[k]))}</b></div>`).join('')}</div><div class="note">Overnight tourists, baht per person per day. Gold ticks: Thailand, weighted by visits.</div></div>
+${sightsHtml(p)}
 ${sp.length ? `<div class="sec"><h4>Hotspots · ${sp.length}</h4><div class="spots">${sp.map(s => { const sv = s.v[0] + s.v[1], sr = s.rev[0] + s.rev[1]; return `<button data-spot="${esc(s.name)}"><b>${esc(s.name)}</b><span>${fmtN(sv)} visits · ${bahtM(sr)} spent · ${Math.round(s.rev[1] / sr * 100)}% from foreign visitors${s.mk[0] ? ' · top market ' + esc(s.mk[0][0]) : ''}</span></button>`; }).join('')}</div></div>` : ''}
 <div class="sec note">Ministry of Tourism and Sports, domestic tourism statistics for 2025 (all four quarters). Visits are counted by province, so a trip through three provinces counts three times.</div>`;
 }
@@ -1325,7 +1464,7 @@ function overlay() {
     if (sel) { order.splice(order.indexOf(sel), 1); order.unshift(sel); }
     for (const p of order) {
       const on = p === sel, rich = on || s >= 2.2, yl = on || s >= 6;
-      const X = sx(CX[p.cap.h]), Y = sy(CY[p.cap.h]) - 12; if (X < -120 || X > VW + 120 || Y < 30 || Y > VH + 40) continue;
+      const below = lens === 'terrain' && s >= 1.75 && p.city, X = sx(CX[p.cap.h]), Y = below ? sy(p.city.y + p.city.n * p.city.cell * ISS + p.city.cell * .3) + 14 : sy(CY[p.cap.h]) - 12; if (X < -120 || X > VW + 120 || Y < 30 || Y > VH + 40) continue;
       const name = p.name === 'Phra Nakhon Si Ayutthaya' ? 'Ayutthaya' : p.name;
       ctx.font = '600 12.5px "Clash Display", "Helvetica Neue", Arial, sans-serif'; LS('.5px'); const nw = ctx.measureText(name).width; LS('0px');
       ctx.font = '600 10px "JetBrains Mono", ui-monospace, monospace'; const pt = fmtN(p.pop), pw = ctx.measureText(pt).width + 12;
@@ -1392,6 +1531,22 @@ function overlay() {
     const sc = (r * 1.25) / 24; ctx.translate(-12 * sc, -12 * sc); ctx.scale(sc, sc);
     ctx.fillStyle = f.k === 'rubber' ? '#f4f1e6' : big ? '#ffe7a6' : RING[f.t]; ctx.fill(p2(glyOf(f))); ctx.restore();
     hits.push({ kind: 'feat', f, x0: X - r, y0: Y - r, x1: X + r, y1: Y + r });
+  }
+  // tourist attractions: rounded badges by category, names once zoomed in
+  if (LAY.attract) {
+    const tour = LBY[lens].grp === 'Tourism', named = s >= 5.5;
+    ctx.font = '600 11px "Barlow Semi Condensed", sans-serif';
+    for (const a of ATTR) {
+      if (s < attrMinS(a) * (tour ? .6 : 1)) continue;
+      const X = sx(a.x), Y = sy(a.y); if (X < -20 || X > VW + 20 || Y < 40 || Y > VH + 20) continue;
+      const c = ACAT[a.cat], r = a.rank < 40 ? 9.5 : 8, tw = named ? ctx.measureText(a.name).width + 10 : 0, b = [X - r, Y - r, X + r + tw, Y + r];
+      if (!free(b)) continue; boxes.push(b);
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; rr(ctx, X - r + 1, Y - r + 2, r * 2, r * 2, 5); ctx.fill();
+      ctx.fillStyle = '#16202b'; rr(ctx, X - r, Y - r, r * 2, r * 2, 5); ctx.fill(); ctx.strokeStyle = c[2]; ctx.lineWidth = 1.7; ctx.stroke();
+      ctx.save(); const sc = (r * 1.3) / 24; ctx.translate(X - 12 * sc, Y - 12 * sc); ctx.scale(sc, sc); ctx.fillStyle = c[2]; ctx.fill(p2(c[1])); ctx.restore();
+      if (named) { ctx.textAlign = 'left'; ctx.font = '600 11px "Barlow Semi Condensed", sans-serif'; halo(a.name, X + r + 4, Y + .5, '#fff4e6', 'rgba(10,14,20,.85)', 3); ctx.textAlign = 'center'; }
+      hits.push({ kind: 'attr', a, x0: X - r, y0: Y - r, x1: X + r + tw, y1: Y + r });
+    }
   }
   for (const B of banners) {
     const { p, bx, by, w, h, pw, name, pt, gt, gw, ys, yw, tg, tw, X, bot } = B, on = p === sel;
@@ -1512,7 +1667,7 @@ function hover(x, y) {
   const h = hitAt(x, y);
   if (h) {
     cv.style.cursor = 'pointer';
-    const html = h.kind === 'spot' ? spotHtml(h.sp) : h.kind === 'feat' ? featHtml(h.f) : h.kind === 'dist' ? distHtml(h.d) : `<b>${esc(h.p.name)}</b> <span class="th m">${esc(h.p.thai)}</span><div class="m">${esc(h.p.region)} · ${comma(h.p.pop)} people</div><div class="m">Click for the province view</div>`;
+    const html = h.kind === 'attr' ? attrHtml(h.a) : h.kind === 'spot' ? spotHtml(h.sp) : h.kind === 'feat' ? featHtml(h.f) : h.kind === 'dist' ? distHtml(h.d) : `<b>${esc(h.p.name)}</b> <span class="th m">${esc(h.p.thai)}</span><div class="m">${esc(h.p.region)} · ${comma(h.p.pop)} people</div><div class="m">Click for the province view</div>`;
     showTip(html, x, y); if (hoverHex !== -1) { hoverHex = -1; dirty(); }
     const hp = h.kind === 'prov' ? h.p : null; if (hp !== hoverProv) { hoverProv = hp; dirty(); } return;
   }
@@ -1520,10 +1675,11 @@ function hover(x, y) {
   const i = hexAt(wx(x), wy(y)); if (i !== hoverHex) { hoverHex = i; dirty(); }
   if (i >= 0) showTip(hexInfo(i, true), x, y); else hideTip();
 }
-function distHtml(d) { return `<b>${esc(d.name)}</b> <span class="th m">${esc(d.thai)}</span><div class="m">District of ${esc(d.pv.name)}</div><div>${comma(d.pop)} people · ${comma(d.dens)}/km²</div><div class="m">${d.old}% aged 65+ · ${d.flood == null ? '–' : Math.round(d.flood) + '%'} flood-exposed</div>`; }
+function distHtml(d) { return `<b>${esc(d.name)}</b> <span class="th m">${esc(d.thai)}</span><div class="m">District of ${esc(d.pv.name)}</div><div>${comma(d.pop)} people · ${comma(d.dens)}/km²</div><div class="m">${d.old}% aged 65+ · ${Math.round(d.urban)}% urban</div>`; }
 function click(x, y, type) {
   const h = hitAt(x, y);
   if (h && h.kind === 'prov') { select(h.p, true); return; }
+  if (h && h.kind === 'attr') { ptab = 'tourism'; select(h.a.p, false); if (type !== 'mouse') showTip(attrHtml(h.a), x, y); return; }
   if (h && h.kind === 'spot') { ptab = 'tourism'; select(PV.find(q => q.key === h.sp.p), false); if (type !== 'mouse') showTip(spotHtml(h.sp), x, y); return; }
   if (h && h.kind === 'dist') { pickDist(h.d.j, false); if (type !== 'mouse') showTip(distHtml(h.d), x, y); return; }
   if (h && h.kind === 'feat') { if (type !== 'mouse') showTip(featHtml(h.f), x, y); if (h.f.p) select(PV.find(q => q.key === h.f.p), false); return; }
@@ -1635,8 +1791,9 @@ function advisorsFor(p) {
     ['factory', 'Work', `${comma(p.lfs.emp)} people work (late-2024 survey). ${Math.round(p.agriSh)}% farm or fish (#${rank(q => q.agriSh)}), ${Math.round(p.factSh)}% are craft workers or machine operators and ${Math.round(p.proSh)}% managers, professionals or technicians. ${Math.round(p.selfSh)}% work for themselves or unpaid for family, and ${Math.round(p.higher)}% of adults finished higher education.`],
     ['camera', 'Tourism', `${fmtN(p.vis)} visits in 2025 (${pctS((p.vis / (p.t25.v24[0] + p.t25.v24[1]) - 1) * 100)} on 2024) spent ${bahtM(p.rec)}, #${p.rk_tour} in Thailand. Foreign visitors paid ${Math.round(p.forSh)}% of it${p.t25.mk[0] ? ` and ${p.t25.mk[0][0]} sent the most hotel guests from abroad` : ''}. Visitors stayed ${p.los.toFixed(1)} days on average; hotels ran ${Math.round(p.occ)}% full.`],
     ['tree', 'Land', `${Math.round(p.forest)}% tree cover and ${Math.round(p.farm)}% cropland by satellite; ${p.prot}% sits inside parks or sanctuaries (#${rank(q => q.prot)}). Highest ground ≈ ${comma(p.elevMax)} m.${c.park ? ` ${c.park} large protected area${c.park > 1 ? 's' : ''} on the map.` : ''}`],
-    ['wave', 'Climate & risk', `About ${comma(p.rain)} mm of rain a year (#${rank(q => q.rain)} wettest) and ${p.temp} °C on average. A 1-in-100-year flood would put ${Math.round(p.flood)}% of residents under more than 30 cm of water (modelled; #${rank(q => q.flood)}).`],
-    ['cross', 'Services & links', `${Math.round(p.hacc)}% live within 30 minutes of a hospital (#${rank(q => q.hacc)} best). ${[c.airport ? c.airport + ' airport' + (c.airport > 1 ? 's' : '') : '', c.port ? c.port + ' port' + (c.port > 1 ? 's' : '') : '', c.border ? c.border + ' border crossing' + (c.border > 1 ? 's' : '') : '', mw ? fmtN(mw) + ' MW of large power plants' : '', c.industry ? c.industry + ' industrial estate' + (c.industry > 1 ? 's' : '') : ''].filter(Boolean).join(' · ') || 'No major airport, port or power plant on the map.'}`]
+    ['wave', 'Climate', `About ${comma(p.rain)} mm of rain a year (#${rank(q => q.rain)} wettest) and ${p.temp} °C on average.`],
+    ['car', 'Road safety', `${comma(p.rd25)} people died on its roads in 2025 (${comma(p.rd24)} in 2024): ${p.rdr.toFixed(1)} a year per 100,000 people, #${rank(q => q.rdr)} highest of 77 (Thailand ${NATX.road.rate}). ${Math.round(p.rdMoto)}% of victims whose vehicle is recorded were on motorcycles.`],
+    ['cross', 'Services & links', `${comma(p.docs)} doctors, one for every ${comma(p.ppd)} people: #${rank(q => q.doc10k)} of 77 for doctors per person (Thailand 1 per ${comma(NATX.doc.ppd)}). ${p.docPriv >= 1 ? Math.round(p.docPriv) + '% of them work in private hospitals.' : 'None work in private hospitals.'} ${[c.airport ? c.airport + ' airport' + (c.airport > 1 ? 's' : '') : '', c.port ? c.port + ' port' + (c.port > 1 ? 's' : '') : '', c.border ? c.border + ' border crossing' + (c.border > 1 ? 's' : '') : '', mw ? fmtN(mw) + ' MW of large power plants' : '', c.industry ? c.industry + ' industrial estate' + (c.industry > 1 ? 's' : '') : ''].filter(Boolean).join(' · ') || 'No major airport, port or power plant on the map.'}`]
   ];
   return items;
 }
@@ -1677,14 +1834,14 @@ ${feats.length ? `<div class="sec"><h4>On the map · ${feats.length}</h4><div cl
 <div class="box"><small>UNDER 15</small><b>${p.kid.toFixed(1)}%</b><em>Thailand ${NAT.kid.toFixed(1)}%</em></div>
 <div class="box"><small>URBAN</small><b>${Math.round(p.urban)}%</b><em>median province ${Math.round(NAT.med_urban)}%</em></div></div></div>
 <div class="sec"><h4>Generations · by age and sex</h4>${pyramid(p)}<div class="note">Bars: this province. Gold ticks: Thailand. 2023 projections by the US Census Bureau with NSO.</div></div>
-<div class="sec"><div class="boxes"><div class="box"><small>HOSPITAL ≤ 30 MIN</small><b>${Math.round(p.hacc)}%</b><em>of residents · OSM hospitals</em></div><div class="box"><small>FLOOD-EXPOSED</small><b>${Math.round(p.flood)}%</b><em>1-in-100-year, modelled</em></div></div></div>`;
+<div class="sec"><div class="boxes"><div class="box"><small>DOCTORS / 10,000</small><b>${p.doc10k.toFixed(1)}</b><em>1 per ${comma(p.ppd)} people · Thailand 1 per ${comma(NATX.doc.ppd)}</em></div><div class="box"><small>ROAD DEATHS / 100,000</small><b>${p.rdr.toFixed(1)}</b><em>a year, 2024–25 · Thailand ${NATX.road.rate}</em></div></div></div>`;
   } else if (ptab === 'work') { body = workTab(p);
   } else if (ptab === 'tourism') { body = tourTab(p);
   } else if (ptab === 'districts') {
-    const cols = [['name', 'District'], ['pop', 'People'], ['dens', '/km²'], ['old', '65+'], ['flood', 'Flood'], ['hacc', 'Hosp.']];
+    const cols = [['name', 'District'], ['pop', 'People'], ['dens', '/km²'], ['old', '65+'], ['kid', '<15'], ['urban', 'Urban']];
     const rows = p.dists.map(j => DST[j]).sort((a, b) => { const x = a[dsort], y = b[dsort]; const c = typeof x === 'string' ? x.localeCompare(y) : (x ?? -1) - (y ?? -1); return ddir < 0 ? -c : c; });
     body = `<div class="sec"><p class="note" style="margin:0 0 8px">${p.dists.length} districts. Tap one to outline it on the map. Populations follow 2023 projections scaled to the 2024 registered total.</p>
-<div class="scroll"><table class="dt"><thead><tr>${cols.map(([k, n]) => `<th data-s="${k}">${n}${dsort === k ? (ddir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(d => `<tr data-d="${d.j}" class="${d.j === selDist ? 'on' : ''}"><td>${esc(d.name)}<small class="th">${esc(d.thai)}</small></td><td>${fmtN(d.pop)}</td><td>${comma(d.dens)}</td><td>${d.old.toFixed(0)}%</td><td>${d.flood == null ? '–' : Math.round(d.flood) + '%'}</td><td>${d.hacc == null ? '–' : Math.round(d.hacc) + '%'}</td></tr>`).join('')}</tbody></table></div></div>`;
+<div class="scroll"><table class="dt"><thead><tr>${cols.map(([k, n]) => `<th data-s="${k}">${n}${dsort === k ? (ddir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(d => `<tr data-d="${d.j}" class="${d.j === selDist ? 'on' : ''}"><td>${esc(d.name)}<small class="th">${esc(d.thai)}</small></td><td>${fmtN(d.pop)}</td><td>${comma(d.dens)}</td><td>${d.old.toFixed(0)}%</td><td>${d.kid.toFixed(0)}%</td><td>${Math.round(d.urban)}%</td></tr>`).join('')}</tbody></table></div></div>`;
   } else {
     body = `<div class="sec">${advHtml(advisorsFor(p))}<p class="note">Advisors read only the numbers on this map; ranks are out of 77 provinces.</p></div>`;
   }
@@ -1718,7 +1875,7 @@ function searchAll(s) {
   return out.slice(0, 10);
 }
 function suggest() {
-  const names = [...recent, 'Bangkok', 'Chiang Mai', 'Phuket', 'Historic City of Ayutthaya', 'Doi Inthanon', 'Pattaya', 'Flood exposure'].filter((x, k, a) => a.indexOf(x) === k).slice(0, 8);
+  const names = [...recent, 'Bangkok', 'Chiang Mai', 'Phuket', 'Historic City of Ayutthaya', 'Doi Inthanon', 'Pattaya', 'Road deaths'].filter((x, k, a) => a.indexOf(x) === k).slice(0, 8);
   rlist = names.map(n => searchAll(n).find(r => r.n === n) || searchAll(n)[0]).filter(Boolean); ri = -1; showRes2(recent.length ? 'Recent and suggested' : 'Try');
 }
 function showRes2(hdr) { res.style.display = rlist.length ? 'block' : 'none'; res.innerHTML = (hdr ? `<div class="hdr">${esc(hdr)}</div>` : '') + rlist.map((r, k) => `<button data-k="${k}" class="${k === ri ? 'on' : ''}"><span>${esc(r.n)} ${r.sub ? `<span class="th" style="color:var(--mut)">${esc(r.sub)}</span>` : ''}</span><small>${esc(r.t)}</small></button>`).join(''); }
@@ -1744,14 +1901,17 @@ $('#aboutBtn').onclick = () => { openModal(`<p class="mono" style="color:var(--m
 <li>Population: DOPA registered population, December 2024. District splits and ages: 2023 projections by the US Census Bureau with NSO (HDX COD-PS), scaled to DOPA province totals; hex population spread with WorldPop 2020.</li>
 <li>Gross provincial product 2012–2024: NESDC. Per person uses NESDC’s own population estimate (NSO Statistical Yearbook 2025, Table 10.14).</li>
 <li>Tourism 2025: Ministry of Tourism and Sports, domestic tourism statistics by province for all four quarters: visits, spending, length of stay, hotel rooms and occupancy, and hotel guests by nationality, with 2024 for comparison.</li>
+<li>Tourist attractions: Wikidata (CC0), 380 temples, historic sites, museums, beaches, islands, waterfalls and city sights, ranked by how many Wikipedia languages cover them.</li>
 <li>Work and education: NSO Labour Force Survey, October to December 2024, provincial tables (occupation, work status, labour force and education of adults 15+).</li>
-<li>Urban share, hospital access and flood exposure: HeiGIT risk-assessment and accessibility indicators (HDX), built on OpenStreetMap, GHSL and global flood models. Treat them as modelled estimates.</li>
+<li>Road deaths: Department of Disease Control open data, 3-source road deaths 2024 and 2025 (death certificates, insurance claims and police reports matched), counted by the province where the crash or death happened.</li>
+<li>Doctors: Ministry of Public Health, Health Resources Report 2025, Table 11, all sectors. 198 doctors in ministry headquarters are left out of the provinces.</li>
+<li>Urban share: HeiGIT indicators (HDX), built on OpenStreetMap and GHSL. A modelled estimate.</li>
 <li>Protected areas: UNEP-WCMC WDPCA (HDX). Power plants ≥ 200 MW: WRI Global Power Plant Database (data to 2021). Airports with scheduled flights: OurAirports.</li>
 <li>Borders: HDX COD-AB districts, apisit/thailand.json provinces, Natural Earth neighbours, rivers, railways and roads. Capitals and towns: GeoNames.</li>
 <li>Wonders: Thailand’s nine UNESCO World Heritage sites, including Wat Phra Mahathat Woramahawihan, Nakhon Si Thammarat (inscribed July 2026), plus Doi Inthanon. Resources mark well-known provincial specialties on a representative hex. Border crossings, industrial estates and offshore gas fields are placed approximately.</li></ul>
 <p class="note">Registered population misses many migrant workers, which flatters output per person in industrial provinces. A 10 km hex is never just one thing.</p><p><a href="/">&larr; More work by Wutcharin Thatan</a></p>`); $('#tourAgain').onclick = () => { closeModal(); intro(true); }; };
 let lsort = 'g24', ldir = -1;
-const LCOLS = [['name', 'Province'], ['region', 'Region'], ['pop', 'Population', v => comma(v)], ['g24', 'GPP 2024', bahtM], ['pc', 'Per person', bahtK], ['cagr', 'Growth/yr', pctS], ['vis', 'Visits', fmtN], ['rec', 'Tourism ฿', bahtM], ['forSh', 'Foreign ฿', v => Math.round(v) + '%'], ['agriSh', 'Farm jobs', v => Math.round(v) + '%'], ['higher', 'Higher ed.', v => Math.round(v) + '%'], ['medAge', 'Median age', v => v.toFixed(1)], ['old', '65+', v => v.toFixed(1) + '%'], ['urban', 'Urban', v => Math.round(v) + '%'], ['flood', 'Flood', v => Math.round(v) + '%'], ['hacc', 'Hosp. 30m', v => Math.round(v) + '%'], ['rain', 'Rain mm', v => comma(v)], ['forest', 'Trees', v => Math.round(v) + '%'], ['prot', 'Protected', v => Math.round(v) + '%']];
+const LCOLS = [['name', 'Province'], ['region', 'Region'], ['pop', 'Population', v => comma(v)], ['g24', 'GPP 2024', bahtM], ['pc', 'Per person', bahtK], ['cagr', 'Growth/yr', pctS], ['vis', 'Visits', fmtN], ['rec', 'Tourism ฿', bahtM], ['forSh', 'Foreign ฿', v => Math.round(v) + '%'], ['agriSh', 'Farm jobs', v => Math.round(v) + '%'], ['higher', 'Higher ed.', v => Math.round(v) + '%'], ['medAge', 'Median age', v => v.toFixed(1)], ['old', '65+', v => v.toFixed(1) + '%'], ['urban', 'Urban', v => Math.round(v) + '%'], ['rdr', 'Road deaths', v => v.toFixed(1)], ['doc10k', 'Doctors', v => v.toFixed(1)], ['rain', 'Rain mm', v => comma(v)], ['forest', 'Trees', v => Math.round(v) + '%'], ['prot', 'Protected', v => Math.round(v) + '%']];
 function ledger() {
   const rows = [...PV].sort((a, b) => { const c = typeof a[lsort] === 'string' ? a[lsort].localeCompare(b[lsort]) : a[lsort] - b[lsort]; return ldir < 0 ? -c : c; });
   openModal(`<h3>Province ledger</h3><p style="margin:4px 0 10px">All 77 provinces, ${LCOLS.length - 2} measures. Click a heading to sort, a row to open it on the map.</p><div class="scroll"><table><thead><tr>${LCOLS.map(c => `<th data-s="${c[0]}">${c[1]}${lsort === c[0] ? (ldir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(p => `<tr data-p="${p.id}">${LCOLS.map(c => c[0] === 'name' ? `<td>${esc(p.name)}</td>` : c[0] === 'region' ? `<td><span style="color:${p.color}">●</span> ${esc(p.region)}</td>` : `<td>${c[2](p[c[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`, true);
@@ -1768,8 +1928,9 @@ function nationalAdvisors() {
   const fast = by(p => p.cagr, 3), slow = by(p => p.cagr, 2, true);
   const old = by(p => p.medAge, 3), young = by(p => p.medAge, 3, true);
   const tour = by(p => p.rec, 5), t5 = tour.reduce((a, p) => a + p.rec, 0);
-  const wet = by(p => p.rain, 2), dry = by(p => p.rain, 2, true), fl = by(p => p.flood, 4);
-  const acc = by(p => p.hacc, 3, true);
+  const wet = by(p => p.rain, 2), dry = by(p => p.rain, 2, true);
+  const rdH = by(p => p.rdr, 3), rdL = by(p => p.rdr, 3, true), docL = by(p => p.doc10k, 3, true);
+  const bkk = PV.find(p => p.key === 'bangkok');
   const mwBy = {}; for (const f of FEAT) if (f.mw) mwBy[f.k] = (mwBy[f.k] || 0) + f.mw; const mwT = Object.values(mwBy).reduce((a, b) => a + b, 0);
   const parks = FEAT.filter(f => f.t === 'park').sort((a, b) => b.area - a.area).slice(0, 2);
   let tc = 0, pr = 0, n = 0; for (let i = 0; i < N; i++) if (isThai(i) && isLand(i)) { tc += F5[i * 5]; pr += PROT[i]; n++; }
@@ -1780,20 +1941,21 @@ function nationalAdvisors() {
     ['camera', 'Tourism', `${fmtN(NAT.vis)} visits spent ${bahtM(NAT.rec)} in 2025, ${Math.round(NAT.forSh)}% of it from foreign visitors. ${names(tour)} took ${(t5 / NAT.rec * 100).toFixed(0)}%. Among hotel guests from abroad ${NATX.mk[0][0]} still led with ${fmtN(NATX.mk[0][1])} (${pctS((NATX.mk[0][1] / NATX.mk[0][2] - 1) * 100)} on 2024), ahead of ${NATX.mk[1][0]} and ${NATX.mk[2][0]}.`],
     ['factory', 'Work', `${fmtN(NATX.emp)} people worked in late 2024 and ${Math.round(NAT.agriSh)}% of them farm or fish, from ${by(p => p.agriSh, 2).map(p => `${p.name} ${Math.round(p.agriSh)}%`).join(' and ')} down to ${by(p => p.agriSh, 2, true).map(p => `${p.name} ${Math.round(p.agriSh)}%`).join(' and ')}. ${Math.round(NAT.selfSh)}% work for themselves or unpaid for family. Most adults with higher education: ${by(p => p.higher, 3).map(p => `${p.name} ${Math.round(p.higher)}%`).join(', ')}.`],
     ['tree', 'Land', `${Math.round(tc / n)}% of the land is under trees by satellite (plantations included) and ${Math.round(pr / n)}% is in designated parks or sanctuaries. Largest: ${parks.map(f => `${f.name} (${comma(f.area)} km²)`).join(', ')}.`],
-    ['wave', 'Climate & risk', `Wettest: ${wet.map(p => `${p.name} ≈ ${comma(p.rain)} mm`).join(', ')}; driest: ${dry.map(p => `${p.name} ≈ ${comma(p.rain)} mm`).join(', ')}. Most flood-exposed by share of residents: ${fl.map(p => `${p.name} ${Math.round(p.flood)}%`).join(', ')} (modelled).`],
+    ['wave', 'Climate', `Wettest: ${wet.map(p => `${p.name} ≈ ${comma(p.rain)} mm`).join(', ')}; driest: ${dry.map(p => `${p.name} ≈ ${comma(p.rain)} mm`).join(', ')}.`],
     ['bolt', 'Energy', `Large plants on the map total ${fmtN(mwT)} MW: gas ${Math.round((mwBy.gas || 0) / mwT * 100)}%, coal ${Math.round((mwBy.coal || 0) / mwT * 100)}%, hydro ${Math.round((mwBy.dam || 0) / mwT * 100)}%. Gas also comes from the Erawan and Bongkot fields in the Gulf.`],
-    ['cross', 'Services', `Fewest residents within 30 minutes of a hospital: ${acc.map(p => `${p.name} ${Math.round(p.hacc)}%`).join(', ')}.`]
+    ['car', 'Road safety', `${comma(NATX.road.d25)} people died on Thai roads in 2025 and ${comma(NATX.road.d24)} in 2024, about ${NATX.road.rate} a year per 100,000. Deadliest: ${rdH.map(p => `${p.name} ${p.rdr.toFixed(0)}`).join(', ')}; safest: ${rdL.map(p => `${p.name} ${p.rdr.toFixed(0)}`).join(', ')}. ${Math.round(NATX.road.moto)}% of victims whose vehicle is recorded rode motorcycles.`],
+    ['cross', 'Doctors', `${comma(NATX.doc.n)} doctors, one for every ${comma(NATX.doc.ppd)} people. Bangkok holds ${Math.round(bkk.docs / NATX.doc.n * 100)}% of them with ${Math.round(bkk.pop / NAT.pop * 100)}% of residents. Fewest per person: ${docL.map(p => `${p.name} 1 per ${comma(p.ppd)}`).join(', ')}.`]
   ];
 }
 $('#advBtn').onclick = () => openModal(`<h3>Advisors · the state of the kingdom</h3><p style="margin:4px 0 10px">Briefings drawn only from the numbers on this map. Open any province for its own advisors.</p>${advHtml(nationalAdvisors())}`);
 
 const EXM = {
-  prov: [['pop', 'Population', fmtN, 1], ['dens', 'People per km²', comma, 1], ['g24', 'GPP 2024 (฿)', bahtM, 1], ['pc', 'GPP per person', bahtK, 1], ['out', 'Output per km²', bahtM, 1], ['cagr', 'Growth 2019–24, %/yr', pctS, 0], ['tourPc', 'Visitor spending per resident', bahtK, 1], ['vis', 'Visits 2025', fmtN, 1], ['medAge', 'Median age', v => v.toFixed(1), 0], ['old', 'Aged 65+ (%)', pct1, 0], ['kid', 'Under 15 (%)', pct1, 0], ['urban', 'Urban (%)', pct1, 0], ['hacc', 'Hospital within 30 min (%)', pct1, 0], ['flood', 'Flood-exposed (%)', pct1, 0], ['rain', 'Rainfall (mm)', comma, 0], ['temp', 'Temperature (°C)', v => v.toFixed(1), 0], ['forest', 'Tree cover (%)', pct1, 0], ['farm', 'Cropland (%)', pct1, 0], ['built', 'Built-up (%)', pct1, 0], ['prot', 'Protected (%)', pct1, 0], ['agriSh', 'Farm & fishery jobs (%)', pct1, 0], ['factSh', 'Craft & machine jobs (%)', pct1, 0], ['proSh', 'Managers, professionals, technicians (%)', pct1, 0], ['selfSh', 'Own-account & family workers (%)', pct1, 0], ['urate', 'Unemployment (%)', pct1, 0], ['higher', 'Adults with higher education (%)', pct1, 0], ['forSh', 'Foreign share of visitor spending (%)', pct1, 0], ['los', 'Average stay (days)', v => v.toFixed(2), 0], ['spend', 'Visitor spend per day (฿)', comma, 0], ['occ', 'Hotel occupancy (%)', pct1, 0], ['elevMax', 'Highest point (m)', comma, 0], ['area', 'Area (km²)', comma, 1]],
-  dist: [['pop', 'Population', fmtN, 1], ['dens', 'People per km²', comma, 1], ['area', 'Area (km²)', comma, 1], ['old', 'Aged 65+ (%)', pct1, 0], ['kid', 'Under 15 (%)', pct1, 0], ['urban', 'Urban (%)', pct1, 0], ['flood', 'Flood-exposed (%)', pct1, 0], ['hacc', 'Hospital within 30 min (%)', pct1, 0]]
+  prov: [['pop', 'Population', fmtN, 1], ['dens', 'People per km²', comma, 1], ['g24', 'GPP 2024 (฿)', bahtM, 1], ['pc', 'GPP per person', bahtK, 1], ['out', 'Output per km²', bahtM, 1], ['cagr', 'Growth 2019–24, %/yr', pctS, 0], ['tourPc', 'Visitor spending per resident', bahtK, 1], ['vis', 'Visits 2025', fmtN, 1], ['medAge', 'Median age', v => v.toFixed(1), 0], ['old', 'Aged 65+ (%)', pct1, 0], ['kid', 'Under 15 (%)', pct1, 0], ['urban', 'Urban (%)', pct1, 0], ['doc10k', 'Doctors per 10,000', v => v.toFixed(1), 1], ['rdr', 'Road deaths per 100,000', v => v.toFixed(1), 0], ['rain', 'Rainfall (mm)', comma, 0], ['temp', 'Temperature (°C)', v => v.toFixed(1), 0], ['forest', 'Tree cover (%)', pct1, 0], ['farm', 'Cropland (%)', pct1, 0], ['built', 'Built-up (%)', pct1, 0], ['prot', 'Protected (%)', pct1, 0], ['agriSh', 'Farm & fishery jobs (%)', pct1, 0], ['factSh', 'Craft & machine jobs (%)', pct1, 0], ['proSh', 'Managers, professionals, technicians (%)', pct1, 0], ['selfSh', 'Own-account & family workers (%)', pct1, 0], ['urate', 'Unemployment (%)', pct1, 0], ['higher', 'Adults with higher education (%)', pct1, 0], ['forSh', 'Foreign share of visitor spending (%)', pct1, 0], ['los', 'Average stay (days)', v => v.toFixed(2), 0], ['spend', 'Visitor spend per day (฿)', comma, 0], ['occ', 'Hotel occupancy (%)', pct1, 0], ['elevMax', 'Highest point (m)', comma, 0], ['area', 'Area (km²)', comma, 1]],
+  dist: [['pop', 'Population', fmtN, 1], ['dens', 'People per km²', comma, 1], ['area', 'Area (km²)', comma, 1], ['old', 'Aged 65+ (%)', pct1, 0], ['kid', 'Under 15 (%)', pct1, 0], ['urban', 'Urban (%)', pct1, 0]]
 };
-const EX2LENS = { agriSh: 'farmjob', factSh: 'factory', proSh: 'pro', selfSh: 'self', urate: 'unemp', higher: 'higher', forSh: 'foreign', los: 'stay', occ: 'hotel', dens: 'pop', pc: 'income', out: 'econ', cagr: 'growth', tourPc: 'tour', old: 'old', kid: 'kid', medAge: 'age', urban: 'urban', hacc: 'hosp', flood: 'flood', rain: 'rain', temp: 'temp', prot: 'prot', forest: 'tree', farm: 'farm', built: 'built' };
+const EX2LENS = { agriSh: 'farmjob', factSh: 'factory', proSh: 'pro', selfSh: 'self', urate: 'unemp', higher: 'higher', forSh: 'foreign', los: 'stay', occ: 'hotel', dens: 'pop', pc: 'income', out: 'econ', cagr: 'growth', tourPc: 'tour', old: 'old', kid: 'kid', medAge: 'age', urban: 'urban', doc10k: 'doc', rdr: 'road', rain: 'rain', temp: 'temp', prot: 'prot', forest: 'tree', farm: 'farm', built: 'built' };
 const ex = { lvl: 'prov', x: 'pc', y: 'medAge' };
-const EXP = [['Farms vs degrees', 'prov', 'higher', 'agriSh'], ['Do foreigners stay longer?', 'prov', 'forSh', 'los'], ['Are richer provinces younger?', 'prov', 'pc', 'medAge'], ['Tourism vs output', 'prov', 'tourPc', 'pc'], ['Rain and trees', 'prov', 'rain', 'forest'], ['Cities are younger', 'dist', 'urban', 'old'], ['Crowded and flooded?', 'dist', 'dens', 'flood'], ['Far from hospitals', 'dist', 'dens', 'hacc']];
+const EXP = [['Farms vs degrees', 'prov', 'higher', 'agriSh'], ['Do foreigners stay longer?', 'prov', 'forSh', 'los'], ['Are richer provinces younger?', 'prov', 'pc', 'medAge'], ['Tourism vs output', 'prov', 'tourPc', 'pc'], ['Rain and trees', 'prov', 'rain', 'forest'], ['Cities are younger', 'dist', 'urban', 'old'], ['Richer means more doctors', 'prov', 'pc', 'doc10k'], ['Richer, deadlier roads?', 'prov', 'pc', 'rdr']];
 function explorer() {
   const M = EXM[ex.lvl]; if (!M.find(m => m[0] === ex.x)) ex.x = M[1][0]; if (!M.find(m => m[0] === ex.y)) ex.y = M[3][0];
   const opt = sel => M.map(m => `<option value="${m[0]}" ${m[0] === sel ? 'selected' : ''}>${esc(m[1])}</option>`).join('');
@@ -1845,7 +2007,7 @@ function intro(force) {
   const fine = matchMedia('(pointer:fine)').matches, el = $('#intro');
   el.innerHTML = `<button class="x" aria-label="Close">${svg('close')}</button><p class="eyebrow">Data story · 77 provinces · 928 districts</p><h3 id="introT">Thailand, as a <em>strategy map</em></h3><p style="margin:0">The real kingdom on 6,000 hexes: 77 provinces, 928 districts and ${LENS.length} lenses of real data.</p><ol>
 <li><span>${svg('city')}</span><div><b>${fine ? 'Click' : 'Tap'} a city banner</b> or any hex to open its province. ${fine ? 'Click' : 'Tap'} inside it again for a district.</div></li>
-<li><span>${svg('eye')}</span><div><b>Lenses</b> repaint the board: income, ageing, floods, rainfall and more. ${fine ? 'Click' : 'Tap'} the legend’s bars to show only one range.</div></li>
+<li><span>${svg('eye')}</span><div><b>Lenses</b> repaint the board: income, ageing, road deaths, rainfall and more. ${fine ? 'Click' : 'Tap'} the legend’s bars to show only one range.</div></li>
 <li><span>${svg('advisor')}</span><div><b>Advisors</b> sum up the country; <b>Explorer</b> plots any two measures against each other.</div></li></ol>
 ${fine ? '<p class="note" style="margin:-4px 0 10px">Keys: <kbd>/</kbd> search · <kbd>[</kbd> <kbd>]</kbd> lenses · <kbd>←</kbd> <kbd>→</kbd> provinces · <kbd>0</kbd> whole country</p>' : ''}
 <div class="acts"><button class="btn" data-go="start">Start exploring</button><button class="btn alt" data-go="bkk">Show me Bangkok</button><button class="btn alt" data-go="lens">Try the income lens</button></div>`;

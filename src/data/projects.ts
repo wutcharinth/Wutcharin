@@ -53,7 +53,7 @@ export const projects: Project[] = [
         navTitle: 'Thailand strategy map',
         role: 'Data Storyteller',
         badge: 'Data Story',
-        desc: "The real Thailand drawn as a 4X strategy board: 6,000 hexes painted from satellite land cover, 77 provinces and 928 districts. 29 lenses of public data, from income, jobs and tourism to floods, rainfall and ageing, with advisors and a scatter explorer.",
+        desc: "The real Thailand drawn as a 4X strategy board: 6,000 hexes painted from satellite land cover, 77 provinces and 928 districts. 29 lenses of public data, from income, jobs and tourism to road deaths, doctors, rainfall and ageing, with tourist attractions, city dioramas, advisors and a scatter explorer.",
         tagline: "Thailand, as a strategy map",
         tags: ['Open Data', 'Geospatial', 'Canvas', 'Python'],
         link: '/thaiciv/',
