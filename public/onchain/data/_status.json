@@ -1,6 +1,6 @@
 {
- "refreshed_at_utc": "2026-12-07 03:55",
- "bangkok_date": "2026-12-07",
+ "refreshed_at_utc": "2026-12-08 03:52",
+ "bangkok_date": "2026-12-08",
  "copied": [
   "agent_signal.json",
   "btc_daily.json",
@@ -20,8 +20,7 @@
   "sol_daily.json",
   "strategy_equity.json",
   "strategy_stats.json",
-  "strategy_trades.json",
-  "decision_log.json (+1 row)"
+  "strategy_trades.json"
  ],
  "skipped": []
 }
