@@ -1,7 +1,23 @@
 {
-  "updated_at_utc": "2026-12-08T03:52:33Z",
-  "count": 4,
+  "updated_at_utc": "2026-12-09T03:53:29Z",
+  "count": 5,
   "memos": [
+    {
+      "issue": 5,
+      "date": "2026-12-09",
+      "url": "/onchain/memo/2026-12-09/",
+      "json_url": "/onchain/data/memos/2026-12-09.json",
+      "title": "FOMC Decision Day: $47.2k BTC Holds as Fear Hits 5",
+      "subtitle": "Bitcoin steadies at $47,174 and Fear & Greed sinks to 5 ahead of today's Dec 9 FOMC rate decision, keeping Macro Pressure at -5/5 and S2 on WAIT.",
+      "regime": "Capitulation",
+      "macro_pressure": "HEADWIND",
+      "action": "WAIT",
+      "btc_price": 47174,
+      "fng_value": 5,
+      "generator": "antigravity",
+      "model": "Gemini Pro (Neon)",
+      "reading_minutes": 8
+    },
     {
       "issue": 4,
       "date": "2026-12-08",
