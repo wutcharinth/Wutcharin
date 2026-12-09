@@ -1,7 +1,23 @@
 {
-  "updated_at_utc": "2026-12-09T03:53:29Z",
-  "count": 5,
+  "updated_at_utc": "2026-12-09T17:58:36Z",
+  "count": 6,
   "memos": [
+    {
+      "issue": 6,
+      "date": "2026-12-10",
+      "url": "/onchain/memo/2026-12-10/",
+      "json_url": "/onchain/data/memos/2026-12-10.json",
+      "title": "Capitulation Watch: BTC at $50,839 as Macro Rates & Technicals Compress",
+      "subtitle": "Macro pressure reads HEADWIND (US 10Y at 4.96%), cycle regime stays in Capitulation (day 28), and the S2 rule holds WAIT.",
+      "regime": "Capitulation",
+      "macro_pressure": "HEADWIND",
+      "action": "WAIT",
+      "btc_price": 50839,
+      "fng_value": 5,
+      "generator": "rules",
+      "model": "rules-engine",
+      "reading_minutes": 3
+    },
     {
       "issue": 5,
       "date": "2026-12-09",
