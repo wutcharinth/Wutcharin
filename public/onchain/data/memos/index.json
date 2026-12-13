@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-12T19:43:55Z",
+  "updated_at_utc": "2026-12-13T03:53:23Z",
   "count": 9,
   "memos": [
     {
@@ -7,16 +7,16 @@
       "date": "2026-12-13",
       "url": "/onchain/memo/2026-12-13/",
       "json_url": "/onchain/data/memos/2026-12-13.json",
-      "title": "Capitulation Watch: BTC at $47,725 as Macro Rates & Technicals Compress",
-      "subtitle": "Macro pressure reads HEADWIND (US 10Y at 4.88%), cycle regime stays in Capitulation (day 31), and the S2 rule holds WAIT.",
+      "title": "Day 32 Capitulation: $48k BTC Lifts Above 30 RSI as S2 Holds WAIT",
+      "subtitle": "NY Fed T-bill reserve purchases and a 7.18% difficulty cut steady crypto near $48,004, yet >80% January Fed hike odds and a 20.6 Flow Axis keep S2 on WAIT.",
       "regime": "Capitulation",
       "macro_pressure": "HEADWIND",
       "action": "WAIT",
-      "btc_price": 47725,
+      "btc_price": 48004,
       "fng_value": 7,
-      "generator": "rules",
-      "model": "rules-engine",
-      "reading_minutes": 3
+      "generator": "antigravity",
+      "model": "Gemini Pro (Neon)",
+      "reading_minutes": 9
     },
     {
       "issue": 8,
