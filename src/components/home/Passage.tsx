@@ -31,6 +31,25 @@ const heroBeat = 2.52;
 const impactBeats = [6.69, 7.83, 8.98];
 const principleBeat = 12.75;
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
+const ease = (v: number) => {
+    const t = clamp(v);
+    return t * t * (3 - 2 * t);
+};
+const ramp = (t: number, from: number, to: number) => ease((t - from) / (to - from));
+const sceneCuts = [impactCut, principlesCut];
+
+// Fade one line out before the next becomes legible, avoiding overlapping words.
+function paintBeats(panels: NodeListOf<HTMLElement>, cuts: number[], time: number, half: number) {
+    panels.forEach((panel, i) => {
+        const enter = cuts[i - 1];
+        const exit = cuts[i];
+        const inAlpha = enter === undefined ? 1 : ramp(time, enter, enter + half);
+        const outAlpha = exit === undefined ? 1 : 1 - ramp(time, exit - half, exit);
+        const opacity = Math.min(inAlpha, outAlpha);
+        panel.style.opacity = String(opacity);
+        panel.style.translate = '0 ' + (8 * (1 - inAlpha) - 8 * (1 - outAlpha)) + 'px';
+    });
+}
 
 // Scroll and real-time playback share the same piecewise camera timing.
 function mapCue(value: number, from: 0 | 1) {
@@ -72,7 +91,7 @@ export default function Passage() {
         const metricPanels = screen.querySelectorAll<HTMLElement>('[data-impact-beat]');
         const principlePanels = screen.querySelectorAll<HTMLElement>('[data-principle-beat]');
         const portrait = window.matchMedia('(max-aspect-ratio: 4/5)');
-        let frame = 0, desired = 0, active = -1, span = 1;
+        let frame = 0, decodedFrame = 0, desired = 0, active = -1, span = 1;
         let start = 0;
 
         function paint(time: number) {
@@ -82,9 +101,10 @@ export default function Passage() {
                 setCurrent(id);
             }
             const alpha = [
-                1 - clamp((time - impactCut + .48) / .48),
-                Math.min(clamp((time - impactCut) / .55), 1 - clamp((time - principlesCut + .48) / .48)),
-                clamp((time - principlesCut) / .65),
+                1 - ramp(time, impactCut - .58, impactCut - .04),
+                Math.min(ramp(time, impactCut + .02, impactCut + .52),
+                    1 - ramp(time, principlesCut - .48, principlesCut - .04)),
+                ramp(time, principlesCut + .02, principlesCut + .57),
             ];
             copy.forEach((s, i) => {
                 const opacity = fixed ? Number(i === id) : alpha[i];
@@ -92,17 +112,34 @@ export default function Passage() {
                 s.style.translate = fixed ? 'none' : '0 ' + (1 - opacity) * (i < id || (i === id && time > 7) || i === 0 ? -16 : 16) + 'px';
             });
             // The typography follows the same film time in either scroll direction.
-            const heroBlend = clamp((time - heroBeat + .13) / .26);
-            heroLines.forEach((el, i) => { el.style.opacity = String(i === 0 ? 1 - heroBlend : heroBlend); });
-            const metric = impactBeats.filter(cut => time >= cut).length;
-            const principle = Number(time >= principleBeat);
-            metricPanels.forEach((el, i) => { el.hidden = i !== metric; });
-            principlePanels.forEach((el, i) => { el.hidden = i !== principle; });
+            paintBeats(heroLines, [heroBeat], time, .24);
+            paintBeats(metricPanels, impactBeats, time, .16);
+            paintBeats(principlePanels, [principleBeat], time, .24);
             const x = portrait.matches ? 70 : 56;
             const focus = fixed ? [x, 51, 58][id]
-                : x + (51 - x) * clamp((time - impactCut + .18) / .55) + 7 * clamp((time - principlesCut) / 1.5);
+                : x + (51 - x) * ramp(time, impactCut - .25, impactCut + .42) + 7 * ramp(time, principlesCut - .25, principlesCut + .55);
             screen.style.setProperty('--focus', focus + '%');
         }
+
+        function paintCut(time: number) {
+            // Keep the dip on the displayed frame rather than the scroll seek target.
+            const gap = Math.min(...sceneCuts.map(cut => Math.abs(cut - time)));
+            const shade = .94 * (1 - ramp(gap, .05, .36));
+            screen.style.setProperty('--cut-shade', String(shade));
+        }
+        const hasFrameCallback = typeof video.requestVideoFrameCallback === 'function';
+        function observeDecodedFrame() {
+            decodedFrame = video.requestVideoFrameCallback((_, meta) => {
+                paintCut(meta.mediaTime);
+                observeDecodedFrame();
+            });
+        }
+        function onSeeked() {
+            if (!hasFrameCallback) paintCut(video.currentTime);
+            seek();
+        }
+        if (!fixed && hasFrameCallback) observeDecodedFrame();
+        else paintCut(0);
 
         function seek() {
             // Let the decoder finish a pending seek, then go to the latest scroll position.
@@ -128,8 +165,9 @@ export default function Passage() {
             desired = Math.min(last, video.currentTime);
             paint(desired);
             // Leave enough reading time at the existing cuts without changing the source.
-            const rate = desired >= impactCut ? .5 : 1;
+            const rate = Math.round((1 - .5 * ramp(desired, impactCut - .52, impactCut + .12)) * 20) / 20;
             if (video.playbackRate !== rate) video.playbackRate = rate;
+            if (!hasFrameCallback) paintCut(desired);
             scrollTo(start + span * mapCue(desired, 1), { immediate: true });
             frame = requestAnimationFrame(playback);
         }
@@ -167,7 +205,7 @@ export default function Passage() {
         video.addEventListener('loadedmetadata', seek);
         video.addEventListener('canplay', startAutoplay);
         if (video.readyState >= 3) startAutoplay();
-        video.addEventListener('seeked', seek);
+        video.addEventListener('seeked', onSeeked);
         video.addEventListener('play', play);
         video.addEventListener('pause', pause);
         window.addEventListener('scroll', sync, { passive: true });
@@ -179,10 +217,11 @@ export default function Passage() {
         document.addEventListener('visibilitychange', onVisibility);
         return () => {
             cancelAnimationFrame(frame);
+            if (decodedFrame) video.cancelVideoFrameCallback(decodedFrame);
             resize.disconnect();
             video.removeEventListener('loadedmetadata', seek);
             video.removeEventListener('canplay', startAutoplay);
-            video.removeEventListener('seeked', seek);
+            video.removeEventListener('seeked', onSeeked);
             video.removeEventListener('play', play);
             video.removeEventListener('pause', pause);
             window.removeEventListener('scroll', sync);
@@ -207,6 +246,7 @@ export default function Passage() {
                 <video ref={player} hidden={fixed} src={fixed ? undefined : film} poster={hero}
                     muted playsInline preload="auto" aria-hidden="true" onError={() => setFailed(true)} />
                 {fixed && <img src={scenes[current].still} alt="" />}
+                <div className="passage-cut" aria-hidden="true" />
                 <div className="passage-shade" />
                 <header>
                     <button className="passage-brand" onClick={() => jump('top')} aria-label="Back to start">WT.</button>
@@ -231,9 +271,9 @@ export default function Passage() {
                 </section>
                 <section aria-label="Impact">
                     <div className="passage-meta">Impact · Finance operations</div>
-                    {!fixed && <div aria-hidden="true">
+                    {!fixed && <div className="passage-beats" aria-hidden="true">
                         {impactMetrics.map(({ value, label }, i) => (
-                            <h2 key={label} data-impact-beat={i} hidden={i !== 0}><b>{value}</b><br /><em>{label}</em></h2>
+                            <h2 key={label} data-impact-beat={i}><b>{value}</b><br /><em>{label}</em></h2>
                         ))}
                     </div>}
                     <ul className={fixed ? 'passage-static-metrics' : 'sr-only'}>
@@ -244,12 +284,12 @@ export default function Passage() {
                 </section>
                 <section aria-label="Principles">
                     <div className="passage-meta">Principles · Human judgment</div>
-                    {!fixed && <div aria-hidden="true">
+                    {!fixed && <div className="passage-beats" aria-hidden="true">
                         <div data-principle-beat="0">
                             <h2>Automate the routine.<br /><em>Keep human judgment.</em></h2>
                             <p>Matched payments clear. Exceptions go to a person with the evidence.</p>
                         </div>
-                        <div data-principle-beat="1" hidden>
+                        <div data-principle-beat="1">
                             <h2>Build in safeguards.<br /><em>Test every release.</em></h2>
                             <p>Set clear limits, flag exceptions, and test agents before and after release.</p>
                         </div>
