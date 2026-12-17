@@ -11,9 +11,10 @@ import { openConsole, isMac } from './console/consoleBus';
  * Home chrome. At the top of the page the bar sits spacious and transparent;
  * once scrolled it contracts into a centered floating console capsule with a
  * shared-element active indicator. The left chapter rail gives live spatial
- * orientation from 1280px up with a continuous vertical scroll thread.
+ * orientation from 1380px up with a continuous vertical scroll thread.
  */
 const NAV = CHAPTERS.filter((c) => c.id !== 'top' && c.id !== 'principle');
+const labels: Partial<Record<typeof CHAPTERS[number]['id'], string>> = { proof: 'Impact', work: 'Projects', path: 'Career', contact: 'Contact' };
 
 export default function Header() {
     const [scrolled, setScrolled] = useState(false);
@@ -53,7 +54,7 @@ export default function Header() {
                     className={`mx-auto flex items-center justify-between gap-4 transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] ${
                         scrolled
                             ? 'h-12 max-w-4xl rounded-full border border-hairline-strong bg-veil px-4 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-md md:px-5'
-                            : 'h-16 max-w-7xl rounded-none border border-transparent bg-transparent px-6 md:px-10'
+                            : 'h-16 md:h-20 max-w-7xl rounded-none border border-transparent bg-transparent px-6 md:px-10'
                     }`}
                 >
                     <a
@@ -82,8 +83,8 @@ export default function Header() {
                                                 scrollTo(`#${c.id}`);
                                             }}
                                             aria-current={on ? 'location' : undefined}
-                                            className={`relative inline-flex items-center rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-tight transition-colors ${
-                                                on ? 'text-text-strong' : 'text-text-mute hover:text-text-strong'
+                                            className={`relative inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                                                on ? 'text-text-strong' : 'text-text hover:text-text-strong'
                                             }`}
                                         >
                                             {on && (
@@ -94,7 +95,7 @@ export default function Header() {
                                                     transition={{ type: 'spring', stiffness: 380, damping: 34 }}
                                                 />
                                             )}
-                                            <span className="relative">{c.id === 'contact' ? 'Contact' : c.name}</span>
+                                            <span className="relative">{labels[c.id] ?? c.name}</span>
                                         </a>
                                     </li>
                                 );
@@ -111,7 +112,7 @@ export default function Header() {
                             aria-label="Open console: search projects and sections"
                         >
                             <Search className="h-3.5 w-3.5 lg:hidden" aria-hidden="true" />
-                            <span className="hidden lg:inline">Console</span>
+                            <span className="hidden lg:inline">Search</span>
                             <kbd className="rounded-full border border-hairline px-2 py-0.5 font-mono text-[10px] tracking-normal text-text">
                                 {mac ? '⌘K' : 'Ctrl K'}
                             </kbd>
@@ -129,8 +130,8 @@ export default function Header() {
                 </div>
             </motion.header>
 
-            {/* Chapter rail: spatial orientation from 1280px laptops up. */}
-            <nav aria-label="Chapters" className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 min-[1280px]:block min-[1440px]:left-6">
+            {/* Chapter rail: spatial orientation from 1380px laptops up. */}
+            <nav aria-label="Chapters" className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 min-[1380px]:block min-[1440px]:left-6">
                 <div className="relative pl-3">
                     {/* Continuous vertical progress hairline behind the chapter markers. */}
                     <span aria-hidden="true" className="absolute bottom-2 left-0 top-2 w-px bg-hairline">

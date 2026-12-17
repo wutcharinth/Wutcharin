@@ -3,10 +3,11 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motio
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { gsap, ScrollTrigger, ScrambleText, usePrefersReducedMotion, RevealOnScroll } from '../../lib/motion';
-import { projects, type Project } from '../../data/projects';
+import { eloFocus, projects, type Project } from '../../data/projects';
 import { sceneBus } from '../../scene/sceneBus';
 import { detectTier, simsAllowed } from '../../scene/tier';
 import ChapterLabel from './ChapterLabel';
+import EloFocusPreview from './work/EloFocusPreview';
 import Poster from './work/Poster';
 import SimStage from './work/sims';
 import { preloadSims } from './work/sims/loaders';
@@ -21,8 +22,8 @@ const SpecimenCanvas = lazy(loadSpecimens);
 
 /**
  * Chapter 03: Work.
- *   Theatre: four products, each with a preloaded live 3D simulation. Tighter
- *            pinning (310vh) paired with named interactive tabs and arrow keys.
+ *   Theatre: featured products with dashboard previews or 3D simulations,
+ *            paired with named interactive tabs and arrow keys.
  *   Index:   everything else, filterable, with an editorial column header,
  *            pointer + keyboard-accessible 3D specimen preview, and enriched
  *            mobile rows showing one-line summaries and stack tags.
@@ -93,9 +94,9 @@ function PlateCopy({ project, index }: { project: Project; index: number }) {
                     {project.badge ?? (isExternal(project) ? new URL(project.link).hostname.replace(/^www\./, '') : project.role)}
                 </span>
             </div>
-            <h3 className="mt-3.5 text-4xl leading-[0.92] tracking-[-0.02em] text-text-strong md:text-5xl xl:text-6xl">{project.title}</h3>
+            <h3 className="mt-3.5 text-4xl leading-[0.92] tracking-[-0.02em] text-text-strong md:text-5xl xl:text-[3.4rem]">{project.title}</h3>
             {project.tagline && <p className="mt-3.5 font-serif text-xl italic text-text md:text-2xl">{project.tagline}</p>}
-            <p className="mt-3.5 max-w-md text-sm font-light leading-relaxed text-text-mute md:text-base">{project.desc}</p>
+            <p className="mt-3.5 max-w-md text-pretty text-[15px] leading-relaxed text-text-mute xl:text-base">{project.desc}</p>
 
             {/* Technical stack tags as restrained monochrome hairlines. */}
             {project.tags.length > 0 && (
@@ -116,7 +117,7 @@ function PlateCopy({ project, index }: { project: Project; index: number }) {
                     project={project}
                     className={`group inline-flex items-center gap-2 rounded-full border border-hairline-strong px-5 py-2.5 text-sm text-text-strong transition-colors hover:bg-text-strong hover:text-bg ${focusRing}`}
                 >
-                    {isExternal(project) ? 'Visit live' : isStatic(project) ? 'Open the live map' : 'Open case study'}
+                    {isExternal(project) ? `Visit ${project.title}` : isStatic(project) ? 'Open the live map' : 'Open case study'}
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 </ProjectLink>
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-text-mute">{project.role}</span>
@@ -128,6 +129,7 @@ function PlateCopy({ project, index }: { project: Project; index: number }) {
 /** A product's live simulation, or its poster where 3D cannot run. */
 function Stage({ project, index, running, compact }: { project: Project; index: number; running: boolean; compact: boolean }) {
     const allowed = useMemo(() => simsAllowed(), []);
+    if (project.id === eloFocus.id) return <EloFocusPreview />;
     const poster = (
         <div className="flex h-full w-full items-center">
             <div className="w-full">
@@ -159,8 +161,8 @@ function StageSlot({ project, index }: { project: Project; index: number }) {
         return () => io.disconnect();
     }, []);
     return (
-        <div ref={ref} className="h-[460px] w-full">
-            {visible ? <Stage project={project} index={index} running compact /> : <StageLoading />}
+        <div ref={ref} className={project.id === eloFocus.id ? 'w-full' : 'h-[460px] w-full'}>
+            {visible || project.id === eloFocus.id ? <Stage project={project} index={index} running compact /> : <StageLoading />}
         </div>
     );
 }
@@ -173,7 +175,7 @@ function Theatre() {
     const scrollTo = useScrollTo();
     const n = featured.length;
 
-    // Preload all 4 simulation chunks well before the user reaches #work.
+    // Preload simulation chunks well before the user reaches #work.
     useEffect(() => {
         const el = sectionRef.current;
         if (!el || !simsAllowed()) return;
@@ -223,14 +225,17 @@ function Theatre() {
         scrollTo(top + (section.offsetHeight - window.innerHeight) * (clamped / (n - 1)) + 2);
     };
 
-    const onKey = (e: KeyboardEvent) => {
-        if ((e.target as HTMLElement).closest('button, a, input')) return;
+    const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+        const tab = (e.target as HTMLElement).closest<HTMLButtonElement>('[role="tab"]');
+        if (!tab) return;
+        const tabs = e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+        const current = Array.from(tabs).indexOf(tab);
         if (e.key === 'ArrowRight') {
             e.preventDefault();
-            goTo(active + 1);
+            tabs[(current + 1) % n].focus();
         } else if (e.key === 'ArrowLeft') {
             e.preventDefault();
-            goTo(active - 1);
+            tabs[(current + n - 1) % n].focus();
         }
     };
 
@@ -244,21 +249,20 @@ function Theatre() {
             aria-roledescription="carousel"
             className="relative"
             style={{ height: `${n * 72 + 22}vh` }}
-            onKeyDown={onKey}
         >
             <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
                 <div className="relative mx-auto flex w-full max-w-6xl items-end justify-between gap-6 px-10 pt-20">
                     <Heading />
                     <p className="hidden max-w-xs pb-2 text-right text-sm font-light leading-relaxed text-text-mute lg:block">
-                        {COUNT_WORD[n] ?? n} flagship builds running live.
+                        {COUNT_WORD[n] ?? n} selected projects.
                         <br />
-                        Pick any tab below, then interact with the stage.
+                        Scroll or choose a project below.
                     </p>
                 </div>
 
                 <div className="relative mx-auto grid min-h-0 w-full max-w-6xl flex-1 grid-cols-12 items-center gap-10 px-10 py-5">
                     {/* The copy changes smoothly in place as the stage changes. */}
-                    <div className="relative col-span-4 h-full">
+                    <div className="relative col-span-5 h-full">
                         {featured.map((p, i) => (
                             <div
                                 key={p.id}
@@ -266,6 +270,7 @@ function Theatre() {
                                 aria-roledescription="slide"
                                 aria-label={`${i + 1} of ${n}`}
                                 aria-hidden={i !== active}
+                                inert={i !== active}
                                 className="absolute inset-0 flex flex-col justify-center transition-[opacity,transform] duration-700 [transition-timing-function:var(--ease-out-expo)]"
                                 style={{
                                     opacity: i === active ? 1 : 0,
@@ -278,7 +283,7 @@ function Theatre() {
                             </div>
                         ))}
                     </div>
-                    <div className="col-span-8 h-full max-h-[600px] min-h-[360px]">
+                    <div className="col-span-7 h-full max-h-[600px] min-h-[360px]">
                         <motion.div
                             key={project.id}
                             className="h-full w-full"
@@ -297,6 +302,7 @@ function Theatre() {
                         className="grid flex-1 gap-4"
                         style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}
                         role="tablist"
+                        onKeyDown={onKey}
                         aria-label="Case studies"
                     >
                         {featured.map((p, i) => {
@@ -307,6 +313,7 @@ function Theatre() {
                                     type="button"
                                     role="tab"
                                     aria-selected={on}
+                                    tabIndex={on ? 0 : -1}
                                     onClick={() => goTo(i)}
                                     data-cursor="view"
                                     className="group text-left"
@@ -318,7 +325,7 @@ function Theatre() {
                                         />
                                     </span>
                                     <span className="mt-2.5 flex items-baseline gap-2">
-                                        <span className="font-mono text-[10px] tabular-nums text-text-mute">
+                                        <span className="hidden font-mono text-[10px] tabular-nums text-text-mute xl:inline">
                                             0{i + 1}
                                         </span>
                                         <span
@@ -326,7 +333,7 @@ function Theatre() {
                                                 on ? 'text-text-strong' : 'text-text-mute group-hover:text-text'
                                             }`}
                                         >
-                                            {p.title}
+                                            {p.navTitle ?? p.title}
                                         </span>
                                     </span>
                                 </button>
@@ -372,13 +379,13 @@ function Stack() {
         return () => st.kill();
     }, [reduced]);
     return (
-        <section ref={ref} id="work" aria-label="Selected work" className="relative px-6 py-chapter md:px-10">
+        <section ref={ref} id="work" aria-label="Selected work" className="relative px-6 pb-chapter pt-24 md:px-10">
             <div className="mx-auto max-w-6xl">
                 <Heading />
-                <div className="mt-14 space-y-20">
+                <div className="mt-10 space-y-20">
                     {featured.map((p, i) => (
                         <RevealOnScroll key={p.id}>
-                            <div data-reveal-child className="space-y-6">
+                            <div data-reveal-child className="grid items-center gap-6 lg:grid-cols-[2fr_3fr] lg:gap-12">
                                 <PlateCopy project={p} index={i} />
                                 <StageSlot project={p} index={i} />
                             </div>
@@ -629,11 +636,16 @@ function Index() {
     );
 }
 
+// A pinned stage must fit the longest case study without clipping its link.
+function fitsTheatre() {
+    return typeof window !== 'undefined' && window.innerWidth >= 1024 && window.innerHeight >= 800;
+}
+
 export default function Work() {
     const reduced = usePrefersReducedMotion();
-    const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 1024);
+    const [wide, setWide] = useState(fitsTheatre);
     useEffect(() => {
-        const onResize = () => setWide(window.innerWidth >= 1024);
+        const onResize = () => setWide(fitsTheatre());
         window.addEventListener('resize', onResize);
         return () => window.removeEventListener('resize', onResize);
     }, []);

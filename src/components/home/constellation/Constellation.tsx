@@ -760,7 +760,7 @@ export default function Constellation({ running }: { running: boolean }) {
                             aria-checked={domainFilter === null}
                             onClick={() => handleDomainChange(null)}
                             data-cursor=""
-                            className={`rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                            className={`rounded-full border px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors xl:px-2.5 xl:tracking-[0.16em] ${
                                 domainFilter === null
                                     ? 'border-signal/50 bg-signal/10 text-text-strong'
                                     : 'border-hairline bg-veil text-text-mute hover:border-hairline-strong hover:text-text-strong'
@@ -778,7 +778,7 @@ export default function Constellation({ running }: { running: boolean }) {
                                     aria-checked={on}
                                     onClick={() => handleDomainChange(on ? null : d.id)}
                                     data-cursor=""
-                                    className={`rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                                    className={`rounded-full border px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors xl:px-2.5 xl:tracking-[0.16em] ${
                                         on
                                             ? 'border-signal/50 bg-signal/10 text-text-strong'
                                             : 'border-hairline bg-veil text-text-mute hover:border-hairline-strong hover:text-text-strong'

@@ -1,7 +1,7 @@
 import {
     Activity, ShieldCheck, SquareKanban, StarHalf, Database,
     FileText, ScanText, Code, Receipt, TrendingUp, Briefcase, Brain,
-    Sparkles, Heart, Inbox, Bot, BookCheck, Plane, Hexagon, type LucideIcon,
+    Sparkles, Heart, Inbox, Bot, BookCheck, Plane, Hexagon, GraduationCap, type LucideIcon,
 } from 'lucide-react';
 import type { FormationId } from '../scene/formations';
 
@@ -42,18 +42,34 @@ export type Project = {
     cta?: string;
 };
 
+export const eloFocus: Project = {
+    id: 'elofocus',
+    featured: 1,
+    title: 'EloFocus',
+    role: 'Creator & Developer',
+    badge: 'Education',
+    tagline: 'GMAT practice in Thai and English',
+    desc: 'Learners practice in 5, 10 or 20 minutes. Solving a fresh problem without hints unlocks a follow-up seven days later to check what they remember.',
+    tags: ['React', 'TypeScript', 'Cloudflare D1'],
+    link: 'https://elofocus.com/',
+    icon: GraduationCap,
+    accent: '#087862',
+    tier: 'lab',
+};
+
 export const projects: Project[] = [
+    eloFocus,
     // --- Interactive lecture insights & data stories ---
     {
         id: 'thaiciv',
-        featured: 1,
+        featured: 2,
         formation: 'lattice',
         poster: '/work/thaiciv.webp',
         title: 'Thailand Strategy Map',
-        navTitle: 'Thailand strategy map',
+        navTitle: 'Thailand map',
         role: 'Data Storyteller',
         badge: 'Data Story',
-        desc: "The real Thailand drawn as a 4X strategy board: 6,000 hexes painted from satellite land cover, 77 provinces and 928 districts. 29 lenses of public data, from income, jobs and tourism to road deaths, doctors, rainfall and ageing, with tourist attractions, city dioramas, advisors and a scatter explorer.",
+        desc: "Explore 928 districts on a map built from satellite imagery. Switch between 29 views of public data to compare income, jobs, tourism and healthcare across Thailand.",
         tagline: "Thailand, as a strategy map",
         tags: ['Open Data', 'Geospatial', 'Canvas', 'Python'],
         link: '/thaiciv/',
@@ -241,12 +257,12 @@ export const projects: Project[] = [
     },
     {
         id: 'nava-airlines',
-        featured: 2,
+        featured: 3,
         formation: 'route',
         title: 'NAVA Airlines',
         role: 'Creator & Architect',
         badge: 'Aviation · Web',
-        desc: "A Bangkok Suvarnabhumi smart-hybrid airline platform built from a decade in airline planning and AI-driven web engineering. Interactive 3D route network, A320neo and A321LR booking flow, seat maps, PromptPay checkout and Orbit loyalty across 17 live routes.",
+        desc: "I drew on a decade in airline planning to design 17 routes from Bangkok. Explore the 3D network, choose a seat and try the PromptPay checkout flow.",
         tagline: "Smart-hybrid airline from BKK SAT-1",
         tags: ['React', 'Cloudflare Workers', '3D Route Network', 'Aviation'],
         link: 'https://nava-airlines.wutcharin-th.workers.dev/',
@@ -269,7 +285,7 @@ export const projects: Project[] = [
     },
     {
         id: 'jongtoh',
-        featured: 4,
+        featured: 5,
         title: 'Jongtoh',
         role: 'Founder & Builder',
         desc: "An AI host for Thai restaurants, bars, cafés and live venues. It takes bookings and answers questions on LINE OA. Messenger and IG come next.",
@@ -282,7 +298,7 @@ export const projects: Project[] = [
     },
     {
         id: 'klikr',
-        featured: 5,
+        featured: 6,
         title: 'Klikr',
         role: 'Full Stack Developer',
         desc: "Live quizzes and interactive slides for any audience, scored in real time.",
@@ -295,7 +311,7 @@ export const projects: Project[] = [
     },
     {
         id: 'splitbill-ai',
-        featured: 3,
+        featured: 4,
         title: 'SplitBill AI',
         role: 'Creator & Developer',
         desc: "Photograph a receipt. Gemini reads each item and the app splits the bill.",

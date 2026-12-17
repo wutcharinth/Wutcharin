@@ -82,8 +82,9 @@ export default function CustomCursor() {
             ringPos.y += (pos.y - ringPos.y) * 0.2;
             xSet(ringPos.x);
             ySet(ringPos.y);
-            xPill(ringPos.x);
-            yPill(ringPos.y);
+            // Leave the link text readable and keep the dot on the click target.
+            xPill(Math.max(50, Math.min(window.innerWidth - 50, ringPos.x)));
+            yPill(ringPos.y + (ringPos.y < 62 ? 48 : -48));
         };
         gsap.ticker.add(tick);
 
@@ -96,7 +97,7 @@ export default function CustomCursor() {
                 label.textContent = verb;
                 gsap.to(pill, { opacity: 1, scale: 1, duration: 0.28, ease: 'power3.out' });
                 gsap.to(ring, { opacity: 0, scale: 0.7, duration: 0.2, ease: 'power2.out' });
-                gsap.to(dot, { scale: 0, duration: 0.16 });
+                gsap.to(dot, { scale: 1, duration: 0.16 });
             } else if (hover) {
                 gsap.to(pill, { opacity: 0, scale: 0.85, duration: 0.2, ease: 'power2.out' });
                 gsap.to(ring, {
@@ -160,7 +161,7 @@ export default function CustomCursor() {
         };
         const onEnterWindow = () => {
             if (!visible) return;
-            if (activeVerb) gsap.to(pill, { opacity: 1, duration: 0.2 });
+            if (activeVerb) gsap.to([pill, dot], { opacity: 1, duration: 0.2 });
             else gsap.to([ring, dot], { opacity: 1, duration: 0.2 });
         };
 
@@ -203,7 +204,7 @@ export default function CustomCursor() {
             <div
                 ref={pillRef}
                 className="pointer-events-none fixed left-0 top-0 z-[9999] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-hairline-strong bg-text-strong px-3 py-1.5 text-bg opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.32)]"
-                style={{ willChange: 'transform, opacity', transform: 'translate(-50%, -50%) scale(0.85)' }}
+                style={{ willChange: 'transform, opacity', transform: 'scale(0.85)' }}
                 aria-hidden="true"
             >
                 <span ref={labelRef} className="whitespace-nowrap font-mono text-[9px] font-medium uppercase leading-none tracking-[0.24em]" />
