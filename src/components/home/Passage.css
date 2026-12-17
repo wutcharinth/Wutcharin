@@ -27,7 +27,7 @@
     background: linear-gradient(90deg,#100f0de6,#15120fa6 36%,#15120f70 46%,transparent 62%),
                 linear-gradient(0deg,#090807b0,transparent 25%,transparent 75%,#17161285);
 }
-.passage :is(header,footer) {
+.passage header {
     position: absolute;
     display: flex;
     align-items: center;
@@ -36,7 +36,6 @@
     right: var(--mx);
 }
 .passage header { top: max(5svh,env(safe-area-inset-top)); }
-.passage footer { bottom: max(5svh,env(safe-area-inset-bottom)); gap: 2em; }
 .passage :is(button,a) {
     cursor: pointer;
     color: inherit;
@@ -49,21 +48,9 @@
 }
 .passage :is(button,a):hover { text-decoration: underline; text-underline-offset: 6px; }
 .passage button.passage-brand { font: 600 27px 'Clash Display'; letter-spacing: -.07em; }
-.passage-menu, .passage nav { display: flex; align-items: center; gap: 2vw; }
+.passage-menu { display: flex; align-items: center; gap: 2vw; }
 .passage-menu a { font-weight: 500; }
-.passage nav { gap: 3.8vw; }
-.passage nav button { opacity: .82; position: relative; }
-.passage nav button[aria-current] { opacity: 1; }
-.passage nav button[aria-current]::before {
-    content: '';
-    position: absolute;
-    left: -12px;
-    background: currentColor;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-}
-.passage-meta, .passage nav, .passage footer {
+.passage-meta {
     font: 400 clamp(11px,.87vw,15px) 'JetBrains Mono', monospace;
     letter-spacing: .09em;
     text-transform: uppercase;
@@ -97,19 +84,10 @@
     text-wrap: balance;
 }
 .passage section:first-of-type p { max-width: 27em; }
-.passage-track { height: 1px; background: #fff5; flex: 1; }
-.passage-track::before {
-    content: '';
-    display: block;
-    height: 1px;
-    background: #fff;
-    transform-origin: left;
-    transform: scaleX(var(--progress, .012));
-}
 @media (max-aspect-ratio: 6/5) {
     .passage section { width: 54vw; }
     .passage button.passage-brand { font-size: 22px; }
-    .passage-meta, .passage nav, .passage footer { font-size: 10px; }
+    .passage-meta { font-size: 10px; }
     .passage :is(h1,h2) { font-size: 9.35vw; }
     .passage-shade {
         background: linear-gradient(90deg,#100f0dd9,#15120f87 44%,transparent 72%),
@@ -119,22 +97,19 @@
 @media (max-aspect-ratio: 4/5), (max-width: 640px) and (orientation: portrait) {
     .passage-stage { --mx: 6.5vw; }
     .passage header { top: max(2.3svh,env(safe-area-inset-top)); }
-    .passage nav { gap: 5.5vw; font-size: clamp(9px,2.5vw,12px); }
-    .passage-menu a, .passage footer span, .passage section:first-of-type br { display: none; }
+    .passage-menu a, .passage section:first-of-type br { display: none; }
     .passage section { width: 87vw; top: auto; transform: none; bottom: 14svh; }
     .passage :is(h1,h2) { font-size: min(15.6vw,9svh); margin: 2.5svh 0; }
     .passage h1 em { margin-left: 10vw; }
     .passage section:last-of-type h2 { font-size: 8.5vw; line-height: 1.09; }
     .passage p { font-size: clamp(14px,3.95vw,19px); max-width: 24em; line-height: 1.38; }
     .passage-shade { background: linear-gradient(#0c0b09a3, transparent 20%,#14100809 30%,#14100886 52%,#0b0908ed 95%); }
-    .passage-meta, .passage footer { font-size: clamp(9px,2.32vw,11px); gap: 10px; }
-    .passage footer { bottom: max(3.5svh,env(safe-area-inset-bottom)); }
+    .passage-meta { font-size: clamp(9px,2.32vw,11px); gap: 10px; }
 }
 @media (max-width: 800px) and (orientation: landscape), (max-height: 500px) {
     .passage header { top: 2svh; }
-    .passage footer { bottom: 1.3svh; }
     .passage button.passage-brand { font-size: 21px; }
-    .passage-meta, .passage nav, .passage footer { font-size: 9px; }
+    .passage-meta { font-size: 9px; }
     .passage p { font-size: 13px; }
     .passage :is(h1,h2) { font-size: 13svh; margin: 3svh 0; }
     .passage-menu a { font-size: 14px; }

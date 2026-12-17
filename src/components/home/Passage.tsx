@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Menu, Pause, Play } from 'lucide-react';
+import { ArrowUpRight, Menu } from 'lucide-react';
 import film from '../../assets/passage/passage.mp4';
 import hero from '../../assets/passage/hero.jpg';
 import impact from '../../assets/passage/impact.jpg';
@@ -40,14 +40,17 @@ export default function Passage() {
     const player = useRef<HTMLVideoElement>(null);
     const scrollTo = useScrollTo();
     const [current, setCurrent] = useState(0);
-    const [playing, setPlaying] = useState(false);
+    const autoplayAttempted = useRef(false);
     const [failed, setFailed] = useState(false);
     const [stills, setStills] = useState(() => window.matchMedia(reducedMotion).matches);
     const fixed = stills || failed;
 
     useEffect(() => {
         const mq = window.matchMedia(reducedMotion);
-        const change = () => setStills(mq.matches);
+        const change = () => {
+            if (mq.matches) player.current?.pause();
+            setStills(mq.matches);
+        };
         mq.addEventListener('change', change);
         return () => mq.removeEventListener('change', change);
     }, []);
@@ -79,7 +82,6 @@ export default function Passage() {
             const focus = fixed ? [x, 51, 58][id]
                 : x + (51 - x) * clamp((time - impactCut + .18) / .55) + 7 * clamp((time - principlesCut) / 1.5);
             screen.style.setProperty('--focus', focus + '%');
-            screen.style.setProperty('--progress', String(Math.max(.012, time / last)));
         }
 
         function seek() {
@@ -110,20 +112,38 @@ export default function Passage() {
         }
         function play() {
             cancelAnimationFrame(frame);
-            setPlaying(true);
             playback();
         }
         function pause() {
             cancelAnimationFrame(frame);
-            setPlaying(false);
             if (video.ended) scrollTo(start + span, { immediate: true });
             sync();
         }
-        function stop() { video.pause(); }
+        function stop() {
+            autoplayAttempted.current = true;
+            video.pause();
+        }
+        function onKey(event: KeyboardEvent) {
+            if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) stop();
+        }
+        function onVisibility() {
+            if (document.hidden && !video.paused) stop();
+        }
+        function startAutoplay() {
+            if (autoplayAttempted.current || fixed || document.hidden) return;
+            autoplayAttempted.current = true;
+            if (window.scrollY > start + 4 || (location.hash && location.hash !== '#top')) return;
+            video.play().catch(error => {
+                // If autoplay is blocked, the poster and scroll scrubbing remain usable.
+                if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') setFailed(true);
+            });
+        }
         const resize = new ResizeObserver(measure);
         resize.observe(container);
         measure();
         video.addEventListener('loadedmetadata', seek);
+        video.addEventListener('canplay', startAutoplay);
+        if (video.readyState >= 3) startAutoplay();
         video.addEventListener('seeked', seek);
         video.addEventListener('play', play);
         video.addEventListener('pause', pause);
@@ -131,11 +151,14 @@ export default function Passage() {
         window.addEventListener('resize', measure);
         window.addEventListener('wheel', stop, { passive: true });
         window.addEventListener('touchmove', stop, { passive: true });
-        window.addEventListener('keydown', stop);
+        window.addEventListener('keydown', onKey);
+        window.addEventListener('pointerdown', stop, { passive: true });
+        document.addEventListener('visibilitychange', onVisibility);
         return () => {
             cancelAnimationFrame(frame);
             resize.disconnect();
             video.removeEventListener('loadedmetadata', seek);
+            video.removeEventListener('canplay', startAutoplay);
             video.removeEventListener('seeked', seek);
             video.removeEventListener('play', play);
             video.removeEventListener('pause', pause);
@@ -143,7 +166,9 @@ export default function Passage() {
             window.removeEventListener('resize', measure);
             window.removeEventListener('wheel', stop);
             window.removeEventListener('touchmove', stop);
-            window.removeEventListener('keydown', stop);
+            window.removeEventListener('keydown', onKey);
+            window.removeEventListener('pointerdown', stop);
+            document.removeEventListener('visibilitychange', onVisibility);
         };
     }, [scrollTo, fixed]);
 
@@ -151,15 +176,6 @@ export default function Passage() {
         player.current?.pause();
         scrollTo('#' + id, { immediate: fixed });
     }
-    function togglePlayback() {
-        const video = player.current!;
-        if (!video.paused) return video.pause();
-        if (video.currentTime >= last - .05) video.currentTime = 0;
-        video.play().catch(error => {
-            if (error.name !== 'AbortError') setFailed(true);
-        });
-    }
-
     return (
         <div className="passage" id="top" ref={root}>
             {scenes.slice(1).map(s => <span key={s.id} id={s.id} aria-hidden="true"
@@ -171,10 +187,6 @@ export default function Passage() {
                 <div className="passage-shade" />
                 <header>
                     <button className="passage-brand" onClick={() => jump('top')} aria-label="Back to start">WT.</button>
-                    <nav aria-label="Film sections">
-                        {scenes.map((s, i) => <button key={s.id} aria-current={current === i ? 'location' : undefined}
-                            onClick={() => jump(s.id)}>{s.title}</button>)}
-                    </nav>
                     <div className="passage-menu">
                         <a href={RESUME} target="_blank" rel="noopener">Résumé <ArrowUpRight size={17} /></a>
                         <button aria-label="Search projects, career and contact" onClick={() => { player.current?.pause(); openConsole(); }}>
@@ -197,19 +209,6 @@ export default function Passage() {
                     <h2>Automate the routine.<br /><em>Keep human judgment.</em></h2>
                     <p>When a payment matches, let it clear. When it doesn’t, show a person what changed and let them decide.</p>
                 </section>
-                <footer>
-                    <button onClick={() => jump(scenes[current + 1]?.id ?? 'work')}>
-                        {['Explore impact', 'Principles', 'View projects'][current]} <ArrowDown size={15} />
-                    </button>
-                    <div className="passage-track" />
-                    <span>0{current + 1} / 03</span>
-                    {!fixed && <button onClick={togglePlayback}>
-                        {playing ? <><Pause size={14} /> Pause</> : <><Play size={14} /> Play film</>}
-                    </button>}
-                    {!failed && <button onClick={() => { player.current?.pause(); setPlaying(false); setStills(!stills); }}>
-                        {stills ? 'Use motion' : 'Stills'}
-                    </button>}
-                </footer>
             </div>
         </div>
     );
