@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowDown, ArrowUpRight, Download } from 'lucide-react';
-import { MagneticButton } from '../../lib/motion';
+import { MagneticButton, usePrefersReducedMotion } from '../../lib/motion';
 import { detectTier, heroReelRequested, heroVariant, simsAllowed } from '../../scene/tier';
 import { sceneBus } from '../../scene/sceneBus';
 import { useTheme } from '../../lib/theme';
@@ -17,6 +17,11 @@ import { useScrollTo } from './useScrollTo';
 
 const Constellation = lazy(() => import('./constellation/Constellation'));
 
+// Keep the existing hero until the original MP4 is included in the build.
+const trefoil = import.meta.glob<string>('/src/assets/trefoil.mp4', {
+    eager: true, query: '?url', import: 'default',
+})['/src/assets/trefoil.mp4'];
+
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
@@ -26,17 +31,42 @@ export default function Arrival() {
     const tier = useMemo(() => detectTier(), []);
     const sceneOff = tier === null;
     const reel = useMemo(() => heroReelRequested(), []);
-    const agents = useMemo(() => heroVariant() === 'agents' && simsAllowed(), []);
+    const reduced = usePrefersReducedMotion();
+    const [failed, setFailed] = useState(false);
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const filmEnabled = useMemo(() => {
+        if (!trefoil || typeof window === 'undefined') return false;
+        const params = new URLSearchParams(window.location.search);
+        return !params.has('hero') && params.get('tier') !== 'off';
+    }, []);
+    const showFilm = filmEnabled && !failed && !reduced;
+    const canShowAgents = useMemo(() => heroVariant() === 'agents' && simsAllowed(), []);
+    const agents = canShowAgents && !showFilm && !reduced;
+    const hasStage = agents || showFilm;
     const stageRef = useRef<HTMLDivElement>(null);
     const [stageOn, setStageOn] = useState(false);
 
     useEffect(() => {
         const el = stageRef.current;
-        if (!agents || !el) return;
+        if (!hasStage || !el) return;
         const io = new IntersectionObserver(([e]) => setStageOn(e.isIntersecting), { threshold: 0.05 });
         io.observe(el);
         return () => io.disconnect();
-    }, [agents]);
+    }, [hasStage]);
+
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video || !showFilm) return;
+        if (!stageOn) {
+            video.pause();
+            return;
+        }
+        let active = true;
+        video.play().catch(() => {
+            if (active) setFailed(true);
+        });
+        return () => { active = false; };
+    }, [showFilm, stageOn]);
 
     const time = useBangkokTime();
 
@@ -81,8 +111,8 @@ export default function Arrival() {
         >
             {reel && <HeroReel />}
 
-            {/* Fig. 00: interactive agent constellation beside the name on desktop, above on phones. */}
-            {agents && (
+            {/* Beside the name on desktop, above it on phones. */}
+            {hasStage && (
                 <motion.div
                     ref={stageRef}
                     style={{ opacity: fade }}
@@ -94,13 +124,24 @@ export default function Arrival() {
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.35, duration: 0.85, ease }}
                     >
-                        <Suspense fallback={null}>
-                            <Constellation running={stageOn} />
-                        </Suspense>
+                        {showFilm ? (
+                            <video
+                                ref={videoRef}
+                                src={trefoil}
+                                muted loop playsInline preload="metadata"
+                                aria-hidden="true"
+                                className="pointer-events-none h-full w-full object-contain"
+                                onError={() => setFailed(true)}
+                            />
+                        ) : (
+                            <Suspense fallback={null}>
+                                <Constellation running={stageOn} />
+                            </Suspense>
+                        )}
                     </motion.div>
-                    <p className="sr-only">
+                    {agents && <p className="sr-only">
                         An interactive constellation of {AGENT_COUNT} AI agents across {DOMAINS.map((d) => d.name).join(', ')}.
-                    </p>
+                    </p>}
                 </motion.div>
             )}
 
@@ -112,7 +153,7 @@ export default function Arrival() {
 
             <motion.div
                 style={{ y: lift, opacity: fade }}
-                className={`pointer-events-none relative z-30 mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 content-end gap-5 pb-24 md:grid-cols-12 md:content-center md:pb-28 md:pt-24 ${agents ? 'pt-[calc(4.5rem+clamp(172px,35svh,370px))]' : 'pt-20'}`}
+                className={`pointer-events-none relative z-30 mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 content-end gap-5 pb-24 md:grid-cols-12 md:content-center md:pb-28 md:pt-24 ${hasStage ? 'pt-[calc(4.5rem+clamp(172px,35svh,370px))]' : 'pt-20'}`}
             >
                 <div className="pointer-events-auto md:col-span-6">
                     <motion.p
@@ -188,7 +229,7 @@ export default function Arrival() {
                 </div>
 
                 {/* Without the live field, the portrait is a black and white plate. */}
-                {sceneOff && !reel && (
+                {sceneOff && !reel && !showFilm && (
                     <motion.figure
                         initial={{ opacity: 0, scale: 0.98 }}
                         animate={{ opacity: 1, scale: 1 }}
