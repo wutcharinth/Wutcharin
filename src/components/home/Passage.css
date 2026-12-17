@@ -137,3 +137,18 @@
 .passage-hero-lines { display: grid; }
 .passage-hero-lines p { grid-area: 1 / 1; }
 .passage-hero-lines [data-hero-beat="1"] { opacity: 0; }
+
+/* The dip is driven by decoded video time; captions can scrub independently. */
+.passage-cut {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: #080808;
+    opacity: var(--cut-shade, 0);
+}
+.passage-beats { display: grid; }
+.passage-beats > * { grid-area: 1 / 1; }
+.passage-beats :is([data-impact-beat], [data-principle-beat]):not([data-impact-beat="0"], [data-principle-beat="0"]) {
+    opacity: 0;
+}
