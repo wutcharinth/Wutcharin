@@ -114,3 +114,26 @@
     .passage :is(h1,h2) { font-size: 13svh; margin: 3svh 0; }
     .passage-menu a { font-size: 14px; }
 }
+
+.passage [hidden] { display: none; }
+.passage-static-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 3vh, 26px);
+    max-width: 34rem;
+    margin: 2.5vh 0 0;
+    font-size: clamp(14px, 2vw, 20px);
+}
+.passage-static-metrics strong {
+    display: block;
+    font-size: clamp(24px, min(5vw, 8vh), 58px);
+    line-height: 1.1;
+}
+.passage section:last-of-type .passage-static-principles h2 {
+    font-size: clamp(17px, min(3vw, 5vh), 36px);
+    margin: 1.5vh 0 .5vh;
+}
+
+.passage-hero-lines { display: grid; }
+.passage-hero-lines p { grid-area: 1 / 1; }
+.passage-hero-lines [data-hero-beat="1"] { opacity: 0; }
