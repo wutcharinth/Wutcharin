@@ -10,16 +10,26 @@ import { HOURS_PER_YEAR } from './automation';
 import { RESUME } from './contact';
 import './Passage.css';
 
+const impactMetrics = [
+    { value: HOURS_PER_YEAR.toLocaleString('en-US') + '+', label: 'hours saved a year' },
+    { value: '20+', label: 'AI agents in production' },
+    { value: '12', label: 'analytics engineers' },
+    { value: '20', label: 'years across three industries' },
+];
+
 const scenes = [
     { id: 'top', title: 'Hero', still: hero, progress: 0 },
-    { id: 'proof', title: 'Impact', still: impact, progress: .47 },
-    { id: 'principle', title: 'Principles', still: principles, progress: 1 },
+    { id: 'proof', title: 'Impact', still: impact, progress: .375 },
+    { id: 'principle', title: 'Principles', still: principles, progress: .73 },
 ];
 const last = 359 / 24;
 // Scene cuts in the supplied film, measured at 24 fps.
 const impactCut = 128 / 24;
 const principlesCut = 247 / 24;
 const cues = [[0, 0], [.22, 3.7], [.34, impactCut], [.47, 7.25], [.68, principlesCut], [.84, 12.7], [1, last]];
+const heroBeat = 2.52;
+const impactBeats = [6.69, 7.83, 8.98];
+const principleBeat = 12.75;
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 // Scroll and real-time playback share the same piecewise camera timing.
@@ -58,6 +68,9 @@ export default function Passage() {
     useEffect(() => {
         const container = root.current!, screen = stage.current!, video = player.current!;
         const copy = screen.querySelectorAll('section');
+        const heroLines = screen.querySelectorAll<HTMLElement>('[data-hero-beat]');
+        const metricPanels = screen.querySelectorAll<HTMLElement>('[data-impact-beat]');
+        const principlePanels = screen.querySelectorAll<HTMLElement>('[data-principle-beat]');
         const portrait = window.matchMedia('(max-aspect-ratio: 4/5)');
         let frame = 0, desired = 0, active = -1, span = 1;
         let start = 0;
@@ -78,6 +91,13 @@ export default function Passage() {
                 s.style.opacity = String(opacity);
                 s.style.translate = fixed ? 'none' : '0 ' + (1 - opacity) * (i < id || (i === id && time > 7) || i === 0 ? -16 : 16) + 'px';
             });
+            // The typography follows the same film time in either scroll direction.
+            const heroBlend = clamp((time - heroBeat + .13) / .26);
+            heroLines.forEach((el, i) => { el.style.opacity = String(i === 0 ? 1 - heroBlend : heroBlend); });
+            const metric = impactBeats.filter(cut => time >= cut).length;
+            const principle = Number(time >= principleBeat);
+            metricPanels.forEach((el, i) => { el.hidden = i !== metric; });
+            principlePanels.forEach((el, i) => { el.hidden = i !== principle; });
             const x = portrait.matches ? 70 : 56;
             const focus = fixed ? [x, 51, 58][id]
                 : x + (51 - x) * clamp((time - impactCut + .18) / .55) + 7 * clamp((time - principlesCut) / 1.5);
@@ -107,6 +127,9 @@ export default function Passage() {
             if (video.paused) return;
             desired = Math.min(last, video.currentTime);
             paint(desired);
+            // Leave enough reading time at the existing cuts without changing the source.
+            const rate = desired >= impactCut ? .5 : 1;
+            if (video.playbackRate !== rate) video.playbackRate = rate;
             scrollTo(start + span * mapCue(desired, 1), { immediate: true });
             frame = requestAnimationFrame(playback);
         }
@@ -197,17 +220,46 @@ export default function Passage() {
                 <section>
                     <div className="passage-meta">Associate Director · Agoda</div>
                     <h1>Wutcharin <em>Thatan</em></h1>
-                    <p>I lead FinTech Data &amp; Automation at Agoda. <br />We build tools that give finance teams time back.</p>
+                    {fixed ? <p>I lead FinTech Data &amp; Automation at Agoda. We build tools that give finance teams time back.</p>
+                        : <>
+                            <div className="passage-hero-lines" aria-hidden="true">
+                                <p data-hero-beat="0">I lead FinTech Data &amp; Automation at Agoda.</p>
+                                <p data-hero-beat="1">We build tools that give finance teams time back.</p>
+                            </div>
+                            <p className="sr-only">I lead FinTech Data &amp; Automation at Agoda. We build tools that give finance teams time back.</p>
+                        </>}
                 </section>
-                <section>
+                <section aria-label="Impact">
                     <div className="passage-meta">Impact · Finance operations</div>
-                    <h2><b>{HOURS_PER_YEAR.toLocaleString('en-US')}+</b><br /><em>hours saved a year</em></h2>
-                    <p>We automated the calculations behind collection risk and cashback estimates.</p>
+                    {!fixed && <div aria-hidden="true">
+                        {impactMetrics.map(({ value, label }, i) => (
+                            <h2 key={label} data-impact-beat={i} hidden={i !== 0}><b>{value}</b><br /><em>{label}</em></h2>
+                        ))}
+                    </div>}
+                    <ul className={fixed ? 'passage-static-metrics' : 'sr-only'}>
+                        {impactMetrics.map(({ value, label }) => (
+                            <li key={label}><strong>{value}</strong> {label}</li>
+                        ))}
+                    </ul>
                 </section>
-                <section>
+                <section aria-label="Principles">
                     <div className="passage-meta">Principles · Human judgment</div>
-                    <h2>Automate the routine.<br /><em>Keep human judgment.</em></h2>
-                    <p>When a payment matches, let it clear. When it doesn’t, show a person what changed and let them decide.</p>
+                    {!fixed && <div aria-hidden="true">
+                        <div data-principle-beat="0">
+                            <h2>Automate the routine.<br /><em>Keep human judgment.</em></h2>
+                            <p>Matched payments clear. Exceptions go to a person with the evidence.</p>
+                        </div>
+                        <div data-principle-beat="1" hidden>
+                            <h2>Build in safeguards.<br /><em>Test every release.</em></h2>
+                            <p>Set clear limits, flag exceptions, and test agents before and after release.</p>
+                        </div>
+                    </div>}
+                    <div className={fixed ? 'passage-static-principles' : 'sr-only'}>
+                        <h2>Automate the routine. Keep human judgment.</h2>
+                        <p>Matched payments clear. Exceptions go to a person with the evidence.</p>
+                        <h2>Build in safeguards. Test every release.</h2>
+                        <p>Set clear limits, flag exceptions, and test agents before and after release.</p>
+                    </div>
                 </section>
             </div>
         </div>
