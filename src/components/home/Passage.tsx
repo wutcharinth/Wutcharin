@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Menu, Pause, Play } from 'lucide-react';
 import film from '../../assets/passage/passage.mp4';
-import hero from '../../assets/passage/hero.webp';
-import impact from '../../assets/passage/impact.webp';
-import principles from '../../assets/passage/principles.webp';
+import hero from '../../assets/passage/hero.jpg';
+import impact from '../../assets/passage/impact.jpg';
+import principles from '../../assets/passage/principles.jpg';
 import { openConsole } from '../console/consoleBus';
 import { useScrollTo } from './useScrollTo';
 import { HOURS_PER_YEAR } from './automation';
@@ -16,7 +16,10 @@ const scenes = [
     { id: 'principle', title: 'Principles', still: principles, progress: 1 },
 ];
 const last = 359 / 24;
-const cues = [[0, 0], [.18, 2.2], [.29, 3.65], [.47, 6.35], [.66, 9.8], [.82, 12.15], [1, last]];
+// Scene cuts in the supplied film, measured at 24 fps.
+const impactCut = 128 / 24;
+const principlesCut = 247 / 24;
+const cues = [[0, 0], [.22, 3.7], [.34, impactCut], [.47, 7.25], [.68, principlesCut], [.84, 12.7], [1, last]];
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 // Scroll and real-time playback share the same piecewise camera timing.
@@ -57,15 +60,15 @@ export default function Passage() {
         let start = 0;
 
         function paint(time: number) {
-            const id = time < 3.55 ? 0 : time < 9.93 ? 1 : 2;
+            const id = time < impactCut ? 0 : time < principlesCut ? 1 : 2;
             if (id !== active) {
                 active = id;
                 setCurrent(id);
             }
             const alpha = [
-                1 - clamp((time - 2.29) / .55),
-                Math.min(clamp((time - 3.48) / .75), 1 - clamp((time - 9.2) / .7)),
-                clamp((time - 10.05) / .83),
+                1 - clamp((time - impactCut + .48) / .48),
+                Math.min(clamp((time - impactCut) / .55), 1 - clamp((time - principlesCut + .48) / .48)),
+                clamp((time - principlesCut) / .65),
             ];
             copy.forEach((s, i) => {
                 const opacity = fixed ? Number(i === id) : alpha[i];
@@ -74,7 +77,7 @@ export default function Passage() {
             });
             const x = portrait.matches ? 70 : 56;
             const focus = fixed ? [x, 51, 58][id]
-                : x + (51 - x) * clamp((time - 2.3) / 1.43) + 7 * clamp((time - 9.5) / 2.4);
+                : x + (51 - x) * clamp((time - impactCut + .18) / .55) + 7 * clamp((time - principlesCut) / 1.5);
             screen.style.setProperty('--focus', focus + '%');
             screen.style.setProperty('--progress', String(Math.max(.012, time / last)));
         }
