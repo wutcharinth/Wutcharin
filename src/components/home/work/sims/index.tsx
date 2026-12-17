@@ -8,12 +8,12 @@ import { SIM_COMPONENTS } from './loaders';
  * screen), so this module is safe to import from the main bundle.
  */
 
-export default function SimStage({ id, running, compact, fallback }: SimProps & { id: string; fallback: ReactNode }) {
+export default function SimStage({ id, fallback, ...props }: SimProps & { id: string; fallback: ReactNode }) {
     const Sim = (SIM_COMPONENTS as Record<string, ComponentType<SimProps> | undefined>)[id];
     if (!Sim) return <>{fallback}</>;
     return (
         <Suspense fallback={fallback}>
-            <Sim running={running} compact={compact} />
+            <Sim {...props} />
         </Suspense>
     );
 }

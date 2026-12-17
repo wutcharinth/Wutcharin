@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 import { gsap } from '../../lib/motion';
 
 /**
- * Per-letter kinetic text: each char animates in from below once `ready` is
- * true, then reacts to cursor proximity with cached geometry and gsap.quickTo.
+ * Per-letter kinetic text: each char animates in from below,
+ * then reacts to cursor proximity with cached geometry and gsap.quickTo.
  * Pointer tracking automatically pauses via IntersectionObserver once scrolled
  * out of view so it incurs zero CPU overhead on the rest of the page.
  */
@@ -11,17 +11,13 @@ export default function KineticWord({
     text,
     className = '',
     delay = 0,
-    ready = true,
 }: {
     text: string;
     className?: string;
     delay?: number;
-    ready?: boolean;
 }) {
     const ref = useRef<HTMLSpanElement | null>(null);
-    const enteredRef = useRef(false);
 
-    // Entrance choreography: waits for `ready` (synced with BootLoader).
     useEffect(() => {
         const el = ref.current;
         if (!el) return;
@@ -29,16 +25,9 @@ export default function KineticWord({
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             gsap.set(letters, { yPercent: 0, opacity: 1, rotate: 0 });
-            enteredRef.current = true;
             return;
         }
 
-        if (!ready) {
-            gsap.set(letters, { yPercent: 115, opacity: 0 });
-            return;
-        }
-
-        enteredRef.current = true;
         const tween = gsap.fromTo(
             letters,
             { yPercent: 115, opacity: 0, rotate: () => gsap.utils.random(-8, 8) },
@@ -55,7 +44,7 @@ export default function KineticWord({
         return () => {
             tween.kill();
         };
-    }, [delay, ready, text]);
+    }, [delay, text]);
 
     // Viewport-gated proximity physics with cached centers + gsap.quickTo.
     useEffect(() => {
@@ -92,7 +81,6 @@ export default function KineticWord({
         const radius = 190;
 
         const onMove = (e: MouseEvent) => {
-            if (!enteredRef.current) return;
             for (const s of setters) {
                 const dx = e.clientX - s.cx;
                 const dy = e.clientY - s.cy;

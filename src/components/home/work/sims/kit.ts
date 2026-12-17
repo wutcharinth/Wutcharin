@@ -54,6 +54,8 @@ export const PaletteContext = createContext<Palette>(DARK);
 export const usePalette = () => useContext(PaletteContext);
 
 export type SimProps = {
+    /** Only simulations with a non-WebGL version mount in this mode. */
+    still?: boolean;
     /** The frame loop runs only while the simulation is on screen. */
     running: boolean;
     /** Phone layout: fewer objects, larger touch targets. */

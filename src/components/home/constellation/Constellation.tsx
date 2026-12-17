@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, type ThreeEvent } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import * as THREE from 'three';
 import { useTheme } from '../../../lib/theme';
 import { DARK, LIGHT, PaletteContext, usePalette } from '../work/sims/kit';
@@ -592,7 +592,13 @@ function Network({
 
 export default function Constellation({ running }: { running: boolean }) {
     const light = useTheme() === 'light';
-    const [compact] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+    const [compact, setCompact] = useState(() => window.innerWidth < 768);
+    useEffect(() => {
+        const media = window.matchMedia('(max-width: 767px)');
+        const resize = () => setCompact(media.matches);
+        media.addEventListener('change', resize);
+        return () => media.removeEventListener('change', resize);
+    }, []);
     const [domainFilter, setDomainFilter] = useState<string | null>(null);
     const [hovered, setHovered] = useState<number | null>(null);
     const [pinned, setPinned] = useState<number | null>(null);
@@ -609,7 +615,7 @@ export default function Constellation({ running }: { running: boolean }) {
 
     useEffect(() => {
         if (!running || hovered !== null || pinned !== null) return;
-        const id = window.setInterval(() => setAuto((a) => a + 1), 3200);
+        const id = window.setInterval(() => setAuto((a) => a + 1), 5500);
         return () => window.clearInterval(id);
     }, [running, hovered, pinned]);
 
@@ -623,12 +629,19 @@ export default function Constellation({ running }: { running: boolean }) {
     const active =
         hovered ??
         pinned ??
-        eligible[(auto * (domainFilter ? 1 : 7)) % Math.max(1, eligible.length)] ??
+        eligible[auto % eligible.length] ??
         AGENTS[0];
     const activeNode = NODES[active];
 
+    const move = (amount: number) => {
+        const index = (eligible.indexOf(active) + amount + eligible.length) % eligible.length;
+        setHovered(null);
+        setAuto(index);
+        setPinned(eligible[index]);
+    };
+
     const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-        if ((e.target as HTMLElement).closest('button, a')) return;
+        if ((e.target as HTMLElement).closest('button, a, select')) return;
         dragState.current.dragging = true;
         dragState.current.moved = 0;
         lastPointer.current = { x: e.clientX, y: e.clientY };
@@ -683,122 +696,95 @@ export default function Constellation({ running }: { running: boolean }) {
             onPointerCancel={onPointerUp}
             onPointerLeave={onPointerUp}
         >
-            <Canvas
-                frameloop={running ? 'always' : 'never'}
-                dpr={[1, 2]}
-                gl={{
-                    antialias: true,
-                    alpha: true,
-                    toneMapping: THREE.ACESFilmicToneMapping,
-                    toneMappingExposure: light ? 1.04 : 1.18,
-                }}
-                camera={{ fov: 38, position: [0, 0.08, 5.75], near: 0.1, far: 40 }}
-                style={{ touchAction: 'pan-y', overflow: 'visible' }}
-                onPointerMissed={() => {
-                    if (dragState.current.moved <= 6) setPinned(null);
-                }}
-                aria-hidden="true"
-            >
-                <PaletteContext.Provider value={light ? LIGHT : DARK}>
-                    <Exposure light={light} />
-                    <hemisphereLight args={[light ? '#ffffff' : '#dce2ec', light ? '#cfcfd4' : '#0c0c10', light ? 1.15 : 0.75]} />
-                    <directionalLight position={[4, 6, 5]} intensity={light ? 1.35 : 2.1} color="#ffffff" />
-                    <directionalLight position={[-5, -3, -4]} intensity={light ? 0.5 : 0.9} color="#dbe4f0" />
-                    <Network
-                        active={active}
-                        domainFilter={domainFilter}
-                        onHover={setHovered}
-                        onSelect={(i) => setPinned((cur) => (cur === i ? null : i))}
-                        onSelectDomain={handleDomainChange}
-                        stepDrag={stepDrag}
-                        wasDragged={wasDragged}
-                        light={light}
-                        compact={compact}
-                    />
-                </PaletteContext.Provider>
-            </Canvas>
+            <div className="absolute inset-x-0 top-0 bottom-11 md:bottom-36">
+                <svg aria-hidden="true" viewBox="-200 -200 400 400" className="pointer-events-none absolute inset-0 mx-auto h-full w-full text-text-mute">
+                    <circle r="192" fill="none" stroke="currentColor" opacity=".16" strokeWidth=".6" />
+                    {Array.from({ length: 120 }, (_, i) => (
+                        <path key={i} d={i % 6 ? 'M0 -191v3' : 'M0 -191v9'} transform={`rotate(${i * 3})`}
+                            stroke="currentColor" strokeWidth=".8" opacity={i % 6 ? .25 : .7} />
+                    ))}
+                    <circle cy="-192" r="3.5" fill="var(--color-signal)"
+                        transform={`rotate(${(activeNode.agentOrdinal - 1) * 360 / AGENT_COUNT})`} />
+                </svg>
+                <Canvas
+                    frameloop={running ? 'always' : 'never'}
+                    dpr={[1, 2]}
+                    gl={{
+                        antialias: true,
+                        alpha: true,
+                        toneMapping: THREE.ACESFilmicToneMapping,
+                        toneMappingExposure: light ? 1.04 : 1.18,
+                    }}
+                    camera={{ fov: 38, position: [0, 0.08, 5.9], near: 0.1, far: 40 }}
+                    style={{ touchAction: 'pan-y', overflow: 'visible' }}
+                    onPointerMissed={() => {
+                        if (dragState.current.moved <= 6) setPinned(null);
+                    }}
+                    aria-hidden="true"
+                >
+                    <PaletteContext.Provider value={light ? LIGHT : DARK}>
+                        <Exposure light={light} />
+                        <hemisphereLight args={[light ? '#ffffff' : '#dce2ec', light ? '#cfcfd4' : '#0c0c10', light ? 1.15 : 0.75]} />
+                        <directionalLight position={[4, 6, 5]} intensity={light ? 1.35 : 2.1} color="#ffffff" />
+                        <directionalLight position={[-5, -3, -4]} intensity={light ? 0.5 : 0.9} color="#dbe4f0" />
+                        <Network
+                            active={active}
+                            domainFilter={domainFilter}
+                            onHover={setHovered}
+                            onSelect={(i) => setPinned((cur) => (cur === i ? null : i))}
+                            onSelectDomain={handleDomainChange}
+                            stepDrag={stepDrag}
+                            wasDragged={wasDragged}
+                            light={light}
+                            compact={compact}
+                        />
+                    </PaletteContext.Provider>
+                </Canvas>
+            </div>
 
-            {/* Anchored Fig. 00 Telemetry HUD on desktop */}
-            {!compact && activeNode && (
-                <div className="pointer-events-none absolute inset-x-0 bottom-2 z-30 flex flex-col items-end gap-2.5 px-2">
-                    <div className="pointer-events-auto w-full max-w-sm rounded-lg border border-hairline bg-veil px-4 py-3 backdrop-blur-sm transition-colors hover:border-hairline-strong">
-                        <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-text-mute">
-                            <span className="flex items-center gap-2">
-                                <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-                                {activeNode.domain}
-                            </span>
-                            <span className="tabular-nums">
-                                {String(activeNode.agentOrdinal).padStart(2, '0')} / {String(AGENT_COUNT).padStart(2, '0')} · DRAG 3D
-                            </span>
-                        </div>
-                        <div className="mt-1.5 flex items-baseline justify-between gap-3">
-                            <p className="font-display text-base font-medium tracking-[-0.01em] text-text-strong">
-                                {activeNode.name}
-                            </p>
+            <div data-cursor="" className="absolute inset-x-5 bottom-0 z-30 mx-auto max-w-md md:inset-x-0 md:border-t md:border-hairline-strong md:pt-3">
+                <div className="flex items-center justify-between gap-1">
+                    <div className="min-w-0">
+                        <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-text-mute md:text-[10px]">
+                            AI agents · {String(activeNode.agentOrdinal).padStart(2, '0')} / {AGENT_COUNT}
+                        </p>
+                        <div className="flex items-center gap-2 text-text-strong">
+                            <span className="truncate font-display text-sm font-medium md:text-lg">{activeNode.name}</span>
                             {activeNode.link && (
-                                <Link
-                                    to={activeNode.link}
-                                    data-cursor="open"
-                                    className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.2em] text-signal transition-opacity hover:opacity-75"
-                                >
-                                    Try demo
-                                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                                <Link to={activeNode.link} aria-label={`Try ${activeNode.name} demo`} className="rounded-full p-1 hover:bg-panel-strong">
+                                    <ArrowUpRight size={16} aria-hidden="true" />
                                 </Link>
                             )}
                         </div>
-                        <p className="mt-1 text-xs font-light leading-relaxed text-text-mute">{activeNode.summary}</p>
                     </div>
-
-                    <div
-                        className="pointer-events-auto flex flex-wrap justify-end gap-1.5"
-                        role="radiogroup"
-                        aria-label="Filter agent domains"
-                    >
-                        <button
-                            type="button"
-                            role="radio"
-                            aria-checked={domainFilter === null}
-                            onClick={() => handleDomainChange(null)}
-                            data-cursor=""
-                            className={`rounded-full border px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors xl:px-2.5 xl:tracking-[0.16em] ${
-                                domainFilter === null
-                                    ? 'border-signal/50 bg-signal/10 text-text-strong'
-                                    : 'border-hairline bg-veil text-text-mute hover:border-hairline-strong hover:text-text-strong'
-                            }`}
-                        >
-                            All {AGENT_COUNT}
+                    <div className="flex shrink-0 items-center gap-1">
+                        <button type="button" aria-label="Previous agent" onClick={() => move(-1)} className="grid size-9 place-items-center rounded-full hover:bg-panel-strong">
+                            <ChevronLeft size={17} />
                         </button>
-                        {DOMAINS.map((d) => {
-                            const on = domainFilter === d.id;
-                            return (
-                                <button
-                                    key={d.id}
-                                    type="button"
-                                    role="radio"
-                                    aria-checked={on}
-                                    onClick={() => handleDomainChange(on ? null : d.id)}
-                                    data-cursor=""
-                                    className={`rounded-full border px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors xl:px-2.5 xl:tracking-[0.16em] ${
-                                        on
-                                            ? 'border-signal/50 bg-signal/10 text-text-strong'
-                                            : 'border-hairline bg-veil text-text-mute hover:border-hairline-strong hover:text-text-strong'
-                                    }`}
-                                >
-                                    {d.name}
-                                </button>
-                            );
-                        })}
+                        <button type="button" aria-label={pinned === null ? 'Pause agent tour' : 'Resume agent tour'}
+                            onClick={() => {
+                                setAuto(Math.max(0, eligible.indexOf(active)));
+                                setPinned(pinned === null ? active : null);
+                            }}
+                            className="grid size-9 place-items-center rounded-full border border-hairline-strong text-text-strong hover:bg-panel-strong">
+                            {pinned === null ? <Pause size={13} fill="currentColor" /> : <Play size={13} fill="currentColor" />}
+                        </button>
+                        <button type="button" aria-label="Next agent" onClick={() => move(1)} className="grid size-9 place-items-center rounded-full hover:bg-panel-strong">
+                            <ChevronRight size={17} />
+                        </button>
                     </div>
                 </div>
-            )}
-
-            {/* Mobile top caption */}
-            {compact && activeNode && (
-                <p className="pointer-events-none absolute inset-x-0 top-1 text-center" aria-hidden="true">
-                    <span className="text-[11px] font-medium text-text-strong">{activeNode.name}</span>
-                    <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.18em] text-text-mute">{activeNode.domain}</span>
-                </p>
-            )}
+                <p className="mt-1 hidden min-h-10 text-sm leading-5 text-text-mute md:block">{activeNode.summary}</p>
+                <div className="mt-1 hidden items-center justify-between gap-1 md:flex" role="group" aria-label="Filter agents">
+                    {[{ id: null, name: 'All' }, ...DOMAINS].map((d) => (
+                        <button key={d.id ?? 'all'} type="button" aria-pressed={domainFilter === d.id}
+                            onClick={() => handleDomainChange(domainFilter === d.id ? null : d.id)}
+                            className="min-h-8 rounded-full px-1.5 text-[11px] text-text-mute hover:text-text-strong aria-pressed:bg-text-strong aria-pressed:text-bg lg:px-3 lg:text-xs">
+                            {d.name}
+                        </button>
+                    ))}
+                </div>
+            </div>
         </div>
     );
 }

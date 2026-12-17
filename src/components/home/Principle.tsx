@@ -190,20 +190,18 @@ export default function Principle() {
                         <Rise
                             className="text-4xl leading-[0.98] tracking-[-0.02em] text-text-strong md:text-5xl lg:text-6xl"
                             parts={[
-                                'Code takes the volume.',
-                                { text: 'People take the', line: true },
+                                'Automate the routine.',
+                                { text: 'Keep human', line: true },
                                 { text: 'judgment', accent: true },
                                 { text: '.', glue: true },
                             ]}
                         />
 
                         <p data-reveal-child className="mt-7 text-base font-light leading-relaxed text-text-mute md:text-lg">
-                            For 20 years I have turned data into decisions for C-level leaders, in aviation, media and travel tech. Today
-                            I build the teams and the AI that do it at scale.
+                            In finance, a matched payment can clear automatically. A mismatch needs evidence and a person who can decide what happens next.
                         </p>
                         <p data-reveal-child className="mt-4 text-base font-light leading-relaxed text-text-mute md:text-lg">
-                            An agent is the small part. The <span className="text-text-strong">system around it</span> is the work: orchestration,
-                            memory, tools, guardrails and tests. That is what keeps an agent reliable in production, not only in a demo.
+                            My team designs the <span className="text-text-strong">handoff</span> as carefully as the automation. We test what each agent can do, where it must stop and what the reviewer needs to see.
                         </p>
                     </RevealOnScroll>
 

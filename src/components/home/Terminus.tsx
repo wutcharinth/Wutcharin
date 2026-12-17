@@ -43,10 +43,10 @@ export default function Terminus() {
                     </div>
                     <Rise
                         className="text-5xl leading-[0.9] tracking-[-0.03em] text-text-strong md:text-7xl lg:text-8xl"
-                        parts={['Let\u2019s build', { text: 'the signal.', accent: true, line: true }]}
+                        parts={['Let’s', { text: 'talk.', accent: true }]}
                     />
                     <p data-reveal-child className="mx-auto mt-8 max-w-xl text-base font-light leading-relaxed text-text-mute md:text-lg">
-                        Tell me what you need built: an AI program, a data team, or a working prototype by Friday.
+                        If you’re building a data team or bringing AI into finance operations, I’d love to hear what you’re working on.
                     </p>
                 </RevealOnScroll>
 

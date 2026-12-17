@@ -54,7 +54,7 @@ export default function Header() {
                     className={`mx-auto flex items-center justify-between gap-4 transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] ${
                         scrolled
                             ? 'h-12 max-w-4xl rounded-full border border-hairline-strong bg-veil px-4 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-md md:px-5'
-                            : 'h-16 md:h-20 max-w-7xl rounded-none border border-transparent bg-transparent px-6 md:px-10'
+                            : 'h-16 md:h-20 max-w-[1232px] rounded-none border border-transparent bg-transparent px-6 md:px-10'
                     }`}
                 >
                     <a
@@ -63,7 +63,7 @@ export default function Header() {
                             e.preventDefault();
                             scrollTo(0);
                         }}
-                        className="group flex items-center gap-1 font-display text-lg font-semibold tracking-tight text-text-strong md:text-xl"
+                        className="group flex items-center font-display text-2xl font-semibold tracking-[-0.06em] text-text-strong"
                         aria-label="Wutcharin Thatan, back to top"
                     >
                         WT<span className="text-signal transition-opacity group-hover:opacity-60">.</span>
@@ -117,6 +117,13 @@ export default function Header() {
                                 {mac ? '⌘K' : 'Ctrl K'}
                             </kbd>
                         </button>
+                        <a
+                            href="#contact"
+                            onClick={(e) => { e.preventDefault(); scrollTo('#contact'); }}
+                            className="inline-flex min-h-9 items-center rounded-full border border-hairline-strong px-4 text-sm text-text-strong transition-colors hover:bg-panel-strong md:hidden"
+                        >
+                            Contact
+                        </a>
                         <ThemeToggle />
                         <button
                             type="button"

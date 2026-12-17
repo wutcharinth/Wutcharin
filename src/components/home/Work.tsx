@@ -1,13 +1,12 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ArrowDown, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { gsap, ScrollTrigger, ScrambleText, usePrefersReducedMotion, RevealOnScroll } from '../../lib/motion';
-import { eloFocus, projects, type Project } from '../../data/projects';
+import { projects, type Project } from '../../data/projects';
 import { sceneBus } from '../../scene/sceneBus';
 import { detectTier, simsAllowed } from '../../scene/tier';
 import ChapterLabel from './ChapterLabel';
-import EloFocusPreview from './work/EloFocusPreview';
 import Poster from './work/Poster';
 import SimStage from './work/sims';
 import { preloadSims } from './work/sims/loaders';
@@ -22,7 +21,7 @@ const SpecimenCanvas = lazy(loadSpecimens);
 
 /**
  * Chapter 03: Work.
- *   Theatre: featured products with dashboard previews or 3D simulations,
+ *   Theatre: featured products with interactive 3D simulations,
  *            paired with named interactive tabs and arrow keys.
  *   Index:   everything else, filterable, with an editorial column header,
  *            pointer + keyboard-accessible 3D specimen preview, and enriched
@@ -34,7 +33,6 @@ const featured = projects
     .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
 const rest = projects.filter((p) => p.featured === undefined);
 
-const COUNT_WORD: Record<number, string> = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six' };
 
 type Filter = 'all' | 'agent' | 'insight' | 'lab';
 const FILTERS: Array<{ id: Filter; label: string }> = [
@@ -72,14 +70,43 @@ function ProjectLink({ project, className, children, ...rest }: { project: Proje
 const focusRing =
     'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-signal/70';
 
-function Heading() {
+function Heading({ stacked = false }: { stacked?: boolean }) {
+    const scrollTo = useScrollTo();
+    const jump = (id: string) => {
+        const target = document.getElementById(id);
+        if (!target) return;
+        target.focus({ preventScroll: true });
+        scrollTo(target.getBoundingClientRect().top + window.scrollY - 88, { immediate: true });
+    };
     return (
-        <div>
-            <ChapterLabel index="03" name="Work" className="mb-5" />
-            <Rise
-                className="text-4xl leading-[0.95] tracking-[-0.02em] text-text-strong md:text-6xl"
-                parts={['Selected', { text: 'work', accent: true }]}
-            />
+        <div className="flex w-full flex-wrap items-end justify-between gap-5">
+            <div>
+                <ChapterLabel index="03" name="Projects" className="mb-4" />
+                <Rise
+                    className="text-4xl leading-[0.95] tracking-[-0.02em] text-text-strong md:text-6xl"
+                    parts={['Selected', { text: 'work', accent: true }]}
+                />
+            </div>
+            <div className="flex flex-wrap items-center gap-4 text-sm text-text">
+                {stacked && (
+                    <label className="relative inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline-strong px-4 focus-within:ring-1">
+                        Jump to project <ChevronDown size={15} aria-hidden="true" />
+                        <select
+                            aria-label="Jump to project"
+                            value=""
+                            onChange={(e) => jump(e.target.value)}
+                            className="absolute inset-0 w-full cursor-pointer opacity-0"
+                        >
+                            <option value="" disabled>Choose a project</option>
+                            {featured.map((p) => <option key={p.id} value={`work-${p.id}`}>{p.title}</option>)}
+                        </select>
+                    </label>
+                )}
+                <button type="button" onClick={() => jump('index')} className="group flex min-h-11 items-center gap-2 hover:text-text-strong">
+                    More projects <span className="font-mono text-xs text-text-mute">{rest.length}</span>
+                    <ArrowDown size={15} className="transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+                </button>
+            </div>
         </div>
     );
 }
@@ -129,7 +156,6 @@ function PlateCopy({ project, index }: { project: Project; index: number }) {
 /** A product's live simulation, or its poster where 3D cannot run. */
 function Stage({ project, index, running, compact }: { project: Project; index: number; running: boolean; compact: boolean }) {
     const allowed = useMemo(() => simsAllowed(), []);
-    if (project.id === eloFocus.id) return <EloFocusPreview />;
     const poster = (
         <div className="flex h-full w-full items-center">
             <div className="w-full">
@@ -137,8 +163,8 @@ function Stage({ project, index, running, compact }: { project: Project; index: 
             </div>
         </div>
     );
-    if (!allowed || !hasSim(project.id)) return poster;
-    return <SimStage id={project.id} running={running} compact={compact} fallback={<StageLoading />} />;
+    if (!hasSim(project.id) || (!allowed && project.id !== 'elofocus')) return poster;
+    return <SimStage id={project.id} still={!allowed} running={running} compact={compact} fallback={<StageLoading />} />;
 }
 
 function StageLoading() {
@@ -149,20 +175,24 @@ function StageLoading() {
     );
 }
 
-/** On phones: mount a simulation only while its plate is on screen. */
+/** Defer the quiz until first view, then preserve its state when scrolling away. */
 function StageSlot({ project, index }: { project: Project; index: number }) {
     const ref = useRef<HTMLDivElement>(null);
     const [visible, setVisible] = useState(false);
+    const [keepQuiz, setKeepQuiz] = useState(false);
     useEffect(() => {
         const el = ref.current;
         if (!el) return;
-        const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.35 });
+        const io = new IntersectionObserver(([e]) => {
+            setVisible(e.isIntersecting);
+            if (e.isIntersecting && project.id === 'elofocus') setKeepQuiz(true);
+        });
         io.observe(el);
         return () => io.disconnect();
-    }, []);
+    }, [project.id]);
     return (
-        <div ref={ref} className={project.id === eloFocus.id ? 'w-full' : 'h-[460px] w-full'}>
-            {visible || project.id === eloFocus.id ? <Stage project={project} index={index} running compact /> : <StageLoading />}
+        <div ref={ref} className="h-[460px] w-full">
+            {visible || keepQuiz ? <Stage project={project} index={index} running={visible} compact /> : <StageLoading />}
         </div>
     );
 }
@@ -222,7 +252,8 @@ function Theatre() {
         const section = sectionRef.current;
         if (!section) return;
         const top = section.getBoundingClientRect().top + window.scrollY;
-        scrollTo(top + (section.offsetHeight - window.innerHeight) * (clamped / (n - 1)) + 2);
+        // A direct tab choice should never mount the simulations in between.
+        scrollTo(top + (section.offsetHeight - window.innerHeight) * (clamped / (n - 1)), { immediate: true });
     };
 
     const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -230,13 +261,11 @@ function Theatre() {
         if (!tab) return;
         const tabs = e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]');
         const current = Array.from(tabs).indexOf(tab);
-        if (e.key === 'ArrowRight') {
-            e.preventDefault();
-            tabs[(current + 1) % n].focus();
-        } else if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            tabs[(current + n - 1) % n].focus();
-        }
+        const destination = { ArrowRight: (current + 1) % n, ArrowLeft: (current + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+        if (destination === undefined) return;
+        e.preventDefault();
+        tabs[destination].focus({ preventScroll: true });
+        goTo(destination);
     };
 
     const project = featured[active];
@@ -251,13 +280,8 @@ function Theatre() {
             style={{ height: `${n * 72 + 22}vh` }}
         >
             <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
-                <div className="relative mx-auto flex w-full max-w-6xl items-end justify-between gap-6 px-10 pt-20">
+                <div className="relative mx-auto flex w-full max-w-6xl px-10 pt-20">
                     <Heading />
-                    <p className="hidden max-w-xs pb-2 text-right text-sm font-light leading-relaxed text-text-mute lg:block">
-                        {COUNT_WORD[n] ?? n} selected projects.
-                        <br />
-                        Scroll or choose a project below.
-                    </p>
                 </div>
 
                 <div className="relative mx-auto grid min-h-0 w-full max-w-6xl flex-1 grid-cols-12 items-center gap-10 px-10 py-5">
@@ -316,12 +340,12 @@ function Theatre() {
                                     tabIndex={on ? 0 : -1}
                                     onClick={() => goTo(i)}
                                     data-cursor="view"
-                                    className="group text-left"
+                                    className="group min-h-11 text-left"
                                 >
                                     <span className="relative block h-px w-full bg-hairline-strong">
                                         <span
                                             className="absolute inset-0 origin-left bg-signal transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)]"
-                                            style={{ transform: `scaleX(${i <= active ? 1 : 0})` }}
+                                            style={{ transform: `scaleX(${on ? 1 : 0})` }}
                                         />
                                     </span>
                                     <span className="mt-2.5 flex items-baseline gap-2">
@@ -330,7 +354,7 @@ function Theatre() {
                                         </span>
                                         <span
                                             className={`truncate font-display text-sm font-medium tracking-[-0.01em] transition-colors ${
-                                                on ? 'text-text-strong' : 'text-text-mute group-hover:text-text'
+                                                on ? 'text-text-strong' : 'text-text-mute group-hover:text-text-strong'
                                             }`}
                                         >
                                             {p.navTitle ?? p.title}
@@ -381,11 +405,11 @@ function Stack() {
     return (
         <section ref={ref} id="work" aria-label="Selected work" className="relative px-6 pb-chapter pt-24 md:px-10">
             <div className="mx-auto max-w-6xl">
-                <Heading />
-                <div className="mt-10 space-y-20">
+                <Heading stacked />
+                <div className="mt-8 space-y-16">
                     {featured.map((p, i) => (
-                        <RevealOnScroll key={p.id}>
-                            <div data-reveal-child className="grid items-center gap-6 lg:grid-cols-[2fr_3fr] lg:gap-12">
+                        <RevealOnScroll key={p.id} y={0}>
+                            <div data-reveal-child id={`work-${p.id}`} tabIndex={-1} className="grid items-center gap-6 border-t border-hairline pt-6 lg:grid-cols-[2fr_3fr] lg:gap-12">
                                 <PlateCopy project={p} index={i} />
                                 <StageSlot project={p} index={i} />
                             </div>
@@ -521,7 +545,7 @@ function Index() {
     const sorted = [...visible].sort((a, b) => order[a.tier] - order[b.tier]);
 
     return (
-        <section ref={sectionRef} id="index" aria-label="Project index" className="relative px-6 pb-chapter md:px-10">
+        <section ref={sectionRef} id="index" tabIndex={-1} aria-label="Project index" className="relative px-6 pb-chapter md:px-10">
             <div
                 className="mx-auto max-w-6xl"
                 onMouseMove={(e) => {
@@ -532,9 +556,9 @@ function Index() {
             >
                 <div className="flex flex-wrap items-end justify-between gap-6 border-b border-hairline pb-6">
                     <div>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-signal">Index</p>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-signal">Project index</p>
                         <p className="mt-2 max-w-md text-sm font-light text-text-mute">
-                            Agent demos you can run. Data stories. Lab builds, often shipped in days.
+                            Explore AI demos, data stories and experiments.
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Filter projects">

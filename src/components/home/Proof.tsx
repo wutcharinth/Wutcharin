@@ -203,10 +203,10 @@ export default function Proof() {
 
     const heading = (
         <div className="mb-8 md:mb-12">
-            <ChapterLabel index="01" name="Proof" className="mb-5" />
+            <ChapterLabel index="01" name="Impact" className="mb-5" />
             <Rise
                 className="max-w-xl text-3xl leading-[0.98] tracking-[-0.02em] text-text-strong md:text-5xl"
-                parts={['Measured,', { text: 'not claimed', accent: true }, { text: '.', glue: true }]}
+                parts={['Impact in', { text: 'numbers', accent: true }]}
             />
         </div>
     );

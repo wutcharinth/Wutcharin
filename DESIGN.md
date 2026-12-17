@@ -229,11 +229,13 @@ One fixed layer between the particle field and the page (`home/Atmosphere.tsx`).
 
 ### Product Simulations (Work chapter)
 
-The four featured products (Pidngod, SplitBill AI, Jongtoh, Klikr) each have a small, playable 3D simulation of what the product does (`home/work/sims/`). Black and white only: objects are solids in the fill tone with hairline outlines in ink, paper is the lightest surface, and light (an emissive glow, a spotlight cone) marks what just happened. Every simulation is driven by real buttons in its DOM controls, so it works by tap, keyboard and screen reader; the canvas is decoration. Data is honest: Pidngod runs the product's real check engine on its 18 sample documents, and simulations with scripted content say so in their label. Desktop pins the chapter with one stage beside the copy; phones mount each simulation only while it is on screen. The particle field rests while the simulations play (one canvas drawing at a time), and reduced-motion or no-WebGL visitors get the static posters.
+The six featured products share a monochrome 3D frame (`home/work/sims/`). Light marks the active object or most recent action. DOM controls support touch and keyboard interaction. EloFocus uses a short sample exercise in Thai and English. Each correct answer advances the marker on a contour map. With reduced motion or without WebGL, the exercise uses a still map and the other projects use posters.
+
+A pinned stage on large screens pairs project copy with a simulation and named tabs. Use the arrow keys, Home or End to move between tabs. Shorter screens and phones stack the projects and offer a project picker. Only visible simulations animate. Both layouts include a shortcut to the project index.
 
 ### Hero Constellation (Fig. 00)
 
-The hero's figure is the team's agents as a slowly turning 3D constellation (`home/constellation/Constellation.tsx`): four domain hubs, the agents around each (the roster lives in `home/agents.ts`, split like the Proof chapter's agent mix), threads between them, and light travelling the threads like traffic. Pointing at a node names it; left alone, it names one agent after another. Light on the dark stage, ink on paper. The particle field rests in the hero, so the constellation is the only motion behind the name; `?hero=portrait` brings back the particle portrait and `?hero=reel` the film. Phones get a shorter band above the name that fades out behind it, with the active agent named at the top.
+The constellation (`home/constellation/Constellation.tsx`) groups the agents in `home/agents.ts` around four domain hubs. A graduated dial tracks the featured agent. Visitors can inspect nodes, pause the tour or step through agents. Larger screens show domain filters and a summary of each agent. Phones place the dial and playback controls above the name. The portrait and film variants are available via `?hero=portrait` and `?hero=reel`.
 
 ### Rise Headings
 

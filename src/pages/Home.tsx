@@ -7,7 +7,6 @@ import Principle from '../components/home/Principle';
 import Work from '../components/home/Work';
 import FlightLog from '../components/home/FlightLog';
 import Terminus from '../components/home/Terminus';
-import BootLoader from '../components/home/BootLoader';
 import Atmosphere from '../components/home/Atmosphere';
 import Interlude from '../components/home/Interlude';
 import { heroScene } from '../components/home/scenes';
@@ -51,7 +50,6 @@ const Home = () => {
                 title="Associate Director, FinTech Data & Automation"
                 description="Wutcharin Thatan leads FinTech Data & Automation at Agoda: a 12-person Analytics Engineering team, 15,000+ hours automated a year and 20+ AI agents in production."
             />
-            <BootLoader />
             <Atmosphere />
             <Header />
 

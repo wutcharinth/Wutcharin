@@ -9,7 +9,6 @@ import KineticWord from './KineticWord';
 import HeroReel from './HeroReel';
 import { heroScene } from './scenes';
 import { AGENT_COUNT, DOMAINS } from './agents';
-import { useBootReady } from './bootBus';
 import { useBangkokTime } from './useBangkokTime';
 import { eloFocus } from '../../data/projects';
 import { HOURS_PER_YEAR } from './automation';
@@ -21,12 +20,9 @@ const Constellation = lazy(() => import('./constellation/Constellation'));
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
- * Chapter 00: Arrival. Synchronized with BootLoader so the wordmark rises
- * directly out of the lifting curtain while the interactive agent constellation
- * resolves beside it. Screen one carries the complete executive claim.
+ * Chapter 00: show the introduction immediately while the constellation loads.
  */
 export default function Arrival() {
-    const bootReady = useBootReady();
     const tier = useMemo(() => detectTier(), []);
     const sceneOff = tier === null;
     const reel = useMemo(() => heroReelRequested(), []);
@@ -43,7 +39,6 @@ export default function Arrival() {
     }, [agents]);
 
     const time = useBangkokTime();
-    const [touch] = useState(() => window.matchMedia('(hover: none)').matches);
 
     const scrollTo = useScrollTo();
 
@@ -62,7 +57,7 @@ export default function Arrival() {
     }, [theme, sceneOff]);
 
     useEffect(() => {
-        if (sceneOff || !bootReady) return;
+        if (sceneOff) return;
         const atTop = () => window.scrollY < window.innerHeight * 0.5;
         const t = window.setTimeout(() => atTop() && sceneBus.apply(heroScene()), 650);
         let r = 0;
@@ -76,7 +71,7 @@ export default function Arrival() {
             window.clearTimeout(r);
             window.removeEventListener('resize', onResize);
         };
-    }, [sceneOff, bootReady]);
+    }, [sceneOff]);
 
     return (
         <section
@@ -91,13 +86,13 @@ export default function Arrival() {
                 <motion.div
                     ref={stageRef}
                     style={{ opacity: fade }}
-                    className="absolute inset-x-0 top-16 z-10 h-[clamp(170px,36svh,380px)] [mask-image:linear-gradient(to_bottom,#000_58%,transparent_96%)] md:inset-x-auto md:right-[4vw] md:top-[49%] md:z-20 md:h-[74svh] md:w-[44vw] md:max-w-[780px] md:-translate-y-1/2 md:[mask-image:none]"
+                    className="absolute inset-x-0 top-16 z-20 h-[clamp(172px,35svh,370px)] md:inset-x-auto md:right-[max(2.5vw,calc(50%-38rem))] md:top-1/2 md:h-[min(74svh,calc(44vw+9rem),49rem)] md:w-[44vw] md:max-w-[35rem] md:-translate-y-1/2"
                 >
                     <motion.div
                         className="h-full w-full"
                         initial={{ opacity: 0 }}
-                        animate={bootReady ? { opacity: 1 } : { opacity: 0 }}
-                        transition={{ delay: 0.35, duration: 1.2, ease }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.35, duration: 0.85, ease }}
                     >
                         <Suspense fallback={null}>
                             <Constellation running={stageOn} />
@@ -117,12 +112,12 @@ export default function Arrival() {
 
             <motion.div
                 style={{ y: lift, opacity: fade }}
-                className={`pointer-events-none relative z-30 mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 content-end gap-5 pb-24 md:grid-cols-12 md:content-center md:pb-28 md:pt-24 ${agents ? 'pt-[calc(3.5rem+clamp(170px,34svh,380px))]' : 'pt-20'}`}
+                className={`pointer-events-none relative z-30 mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 content-end gap-5 pb-24 md:grid-cols-12 md:content-center md:pb-28 md:pt-24 ${agents ? 'pt-[calc(4.5rem+clamp(172px,35svh,370px))]' : 'pt-20'}`}
             >
-                <div className="pointer-events-auto md:col-span-7">
+                <div className="pointer-events-auto md:col-span-6">
                     <motion.p
                         initial={{ opacity: 0, y: -6 }}
-                        animate={bootReady ? { opacity: 1, y: 0 } : { opacity: 0, y: -6 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, ease }}
                         className="mb-5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-text md:mb-7 md:text-xs"
                     >
@@ -134,19 +129,19 @@ export default function Arrival() {
                         Agoda
                     </motion.p>
 
-                    <h1 aria-label="Wutcharin Thatan" className="text-[clamp(3rem,16vw,7rem)] leading-[0.9] tracking-[-0.03em] md:text-[clamp(4rem,8.8vw,8rem)]">
+                    <h1 aria-label="Wutcharin Thatan" className="text-[clamp(3rem,16vw,7rem)] leading-[0.9] tracking-[-0.025em] md:text-[clamp(4rem,8.8vw,7.35rem)]">
                         <span className="block">
-                            <KineticWord text="Wutcharin" className="text-text-strong" delay={0.04} ready={bootReady} />
+                            <KineticWord text="Wutcharin" className="text-text-strong" delay={0.04} />
                         </span>
                         <span className="flex items-center gap-[0.22em] font-serif text-[1.12em] font-normal italic leading-[0.96] tracking-[-0.025em]">
                             <span aria-hidden="true" className="h-px w-[0.9em] bg-hairline-strong" />
-                            <KineticWord text="Thatan" className="text-text" delay={0.16} ready={bootReady} />
+                            <KineticWord text="Thatan" className="text-text" delay={0.16} />
                         </span>
                     </h1>
 
                     <motion.div
                         initial={{ opacity: 0, y: 12 }}
-                        animate={bootReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.32, duration: 0.75, ease }}
                         className="mt-6 md:mt-8"
                     >
@@ -154,13 +149,13 @@ export default function Arrival() {
                             FinTech Data &amp; Automation
                         </p>
                         <p className="mt-2 max-w-[26em] text-pretty text-[15px] leading-relaxed text-text-mute md:max-w-[min(42vw,26em)] lg:text-lg">
-                            I lead a team of 12 engineers. Our AI agents and automation save <strong className="font-medium text-text-strong">{HOURS_PER_YEAR.toLocaleString('en-US')}+&nbsp;hours</strong> of manual work a year.
+                            My team of 12 engineers uses AI and automation to save <strong className="font-medium text-text-strong">{HOURS_PER_YEAR.toLocaleString('en-US')}+&nbsp;hours</strong> of manual finance work a year.
                         </p>
                     </motion.div>
 
                     <motion.div
                         initial={{ opacity: 0, y: 8 }}
-                        animate={bootReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.45, duration: 0.7, ease }}
                         className="mt-6 flex flex-wrap items-center gap-2 min-[360px]:gap-3 md:mt-8"
                     >
@@ -196,7 +191,7 @@ export default function Arrival() {
                 {sceneOff && !reel && (
                     <motion.figure
                         initial={{ opacity: 0, scale: 0.98 }}
-                        animate={bootReady ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.98 }}
+                        animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: 0.25, duration: 1.0, ease }}
                         className="pointer-events-auto relative order-first mx-auto w-[min(22svh,14rem)] md:order-none md:col-span-5 md:w-full md:max-w-md"
                     >
@@ -215,62 +210,16 @@ export default function Arrival() {
                 )}
             </motion.div>
 
-            {/* Right margin figure caption mirroring the left chapter rail. */}
-            {tier && (
-                <motion.div
-                    aria-hidden="true"
-                    style={{ opacity: fade }}
-                    className="pointer-events-none absolute right-5 top-1/2 z-30 hidden -translate-y-1/2 xl:block [@media(max-height:739px)]:hidden"
-                >
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        animate={bootReady ? { opacity: 1 } : { opacity: 0 }}
-                        transition={{ delay: 1.0, duration: 1.0 }}
-                        className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.24em] text-text-mute [writing-mode:vertical-rl]"
-                    >
-                        {agents ? (
-                            <>
-                                <span className="text-text">Fig. 00 · Agents</span>
-                                <span className="h-8 w-px bg-hairline-strong" />
-                                <span>
-                                    <span className="tabular-nums">{AGENT_COUNT}+</span> live · {DOMAINS.length} domains
-                                </span>
-                                {!touch && (
-                                    <>
-                                        <span className="h-8 w-px bg-hairline-strong" />
-                                        <span>Click a node or domain</span>
-                                    </>
-                                )}
-                            </>
-                        ) : (
-                            <>
-                                <span className="text-text">Fig. 00 · Portrait</span>
-                                <span className="h-8 w-px bg-hairline-strong" />
-                                <span>
-                                    <span className="tabular-nums">{(tier.texSize * tier.texSize).toLocaleString('en-US')}</span> live particles
-                                </span>
-                                {!touch && (
-                                    <>
-                                        <span className="h-8 w-px bg-hairline-strong" />
-                                        <span>Move your cursor</span>
-                                    </>
-                                )}
-                            </>
-                        )}
-                    </motion.p>
-                </motion.div>
-            )}
-
             <motion.div
                 initial={{ opacity: 0 }}
-                animate={bootReady ? { opacity: 1 } : { opacity: 0 }}
+                animate={{ opacity: 1 }}
                 transition={{ delay: 0.6, duration: 0.7 }}
                 className="absolute inset-x-0 bottom-0 z-30 px-6 md:px-10"
             >
                 <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 border-t border-hairline-strong">
                     <a href={eloFocus.link} target="_blank" rel="noopener noreferrer" data-cursor="open"
                         className="group flex min-h-12 items-center gap-3 text-text-strong">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-text-mute md:text-[11px]">Latest project</span>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-mute md:text-[11px]">Latest project</span>
                         <span className="font-display text-lg font-medium">{eloFocus.title}</span>
                         <span className="hidden text-sm text-text-mute lg:inline">{eloFocus.tagline}</span>
                         <ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
