@@ -26,6 +26,10 @@ const last = 359 / 24;
 // Scene cuts in the supplied film, measured at 24 fps.
 const impactCut = 128 / 24;
 const principlesCut = 247 / 24;
+// The delivered media has twice as many frames after the first cut, allowing
+// a slower camera move at 24 fps without halving the browser playback rate.
+const mediaTime = (t: number) => t <= impactCut ? t : impactCut + 2 * (t - impactCut);
+const cueTime = (t: number) => t <= impactCut ? t : impactCut + (t - impactCut) / 2;
 const cues = [[0, 0], [.22, 3.7], [.34, impactCut], [.47, 7.25], [.68, principlesCut], [.84, 12.7], [1, last]];
 const heroBeat = 2.52;
 const impactBeats = [6.69, 7.83, 8.98];
@@ -130,12 +134,12 @@ export default function Passage() {
         const hasFrameCallback = typeof video.requestVideoFrameCallback === 'function';
         function observeDecodedFrame() {
             decodedFrame = video.requestVideoFrameCallback((_, meta) => {
-                paintCut(meta.mediaTime);
+                paintCut(cueTime(meta.mediaTime));
                 observeDecodedFrame();
             });
         }
         function onSeeked() {
-            if (!hasFrameCallback) paintCut(video.currentTime);
+            if (!hasFrameCallback) paintCut(cueTime(video.currentTime));
             seek();
         }
         if (!fixed && hasFrameCallback) observeDecodedFrame();
@@ -144,7 +148,8 @@ export default function Passage() {
         function seek() {
             // Let the decoder finish a pending seek, then go to the latest scroll position.
             if (fixed || !video.paused || video.seeking || video.readyState < 1) return;
-            if (Math.abs(video.currentTime - desired) > .019) video.currentTime = desired;
+            const target = mediaTime(desired);
+            if (Math.abs(video.currentTime - target) > .019) video.currentTime = target;
         }
         function sync() {
             if (!video.paused) return;
@@ -162,11 +167,8 @@ export default function Passage() {
         }
         function playback() {
             if (video.paused) return;
-            desired = Math.min(last, video.currentTime);
+            desired = Math.min(last, cueTime(video.currentTime));
             paint(desired);
-            // Leave enough reading time at the existing cuts without changing the source.
-            const rate = Math.round((1 - .5 * ramp(desired, impactCut - .52, impactCut + .12)) * 20) / 20;
-            if (video.playbackRate !== rate) video.playbackRate = rate;
             if (!hasFrameCallback) paintCut(desired);
             scrollTo(start + span * mapCue(desired, 1), { immediate: true });
             frame = requestAnimationFrame(playback);
