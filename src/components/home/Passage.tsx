@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Menu } from 'lucide-react';
 import film from '../../assets/passage/passage.mp4';
 import hero from '../../assets/passage/hero.jpg';
 import impact from '../../assets/passage/impact.jpg';
 import principles from '../../assets/passage/principles.jpg';
-import { openConsole } from '../console/consoleBus';
 import { useScrollTo } from './useScrollTo';
 import { HOURS_PER_YEAR } from './automation';
-import { RESUME } from './contact';
 import './Passage.css';
 
 const impactMetrics = [
@@ -18,9 +15,9 @@ const impactMetrics = [
 ];
 
 const scenes = [
-    { id: 'top', title: 'Hero', still: hero, progress: 0 },
+    { id: 'top', title: 'Overview', still: hero, progress: 0 },
     { id: 'proof', title: 'Impact', still: impact, progress: .375 },
-    { id: 'principle', title: 'Principles', still: principles, progress: .73 },
+    { id: 'principle', title: 'Philosophy', still: principles, progress: .73 },
 ];
 const last = 359 / 24;
 // Scene cuts in the supplied film, measured at 24 fps.
@@ -41,6 +38,8 @@ const ease = (v: number) => {
 };
 const ramp = (t: number, from: number, to: number) => ease((t - from) / (to - from));
 const sceneCuts = [impactCut, principlesCut];
+const exitStart = last - .85;
+const exitProgress = (time: number) => ramp(time, exitStart, last);
 
 // Fade one line out before the next becomes legible, avoiding overlapping words.
 function paintBeats(panels: NodeListOf<HTMLElement>, cuts: number[], time: number, half: number) {
@@ -96,19 +95,39 @@ export default function Passage() {
         const principlePanels = screen.querySelectorAll<HTMLElement>('[data-principle-beat]');
         const portrait = window.matchMedia('(max-aspect-ratio: 4/5)');
         let frame = 0, decodedFrame = 0, desired = 0, active = -1, span = 1;
-        let start = 0;
+        let start = 0, workStart = 0;
+        let interrupted = false;
+
+        function scrollPosition(time: number) {
+            const handoff = fixed ? 0 : Math.max(0, workStart - start - span);
+            return start + span * mapCue(time, 1) + handoff * exitProgress(time);
+        }
+
+        function positionTime(y: number) {
+            if (fixed || y <= scrollPosition(exitStart)) return mapCue(clamp((y - start) / span), 0);
+            if (y >= scrollPosition(last)) return last;
+            // The final shot keeps moving while its sticky viewport leaves the screen.
+            let low = exitStart, high = last;
+            for (let i = 0; i < 15; i++) {
+                const mid = (low + high) / 2;
+                if (scrollPosition(mid) < y) low = mid;
+                else high = mid;
+            }
+            return (low + high) / 2;
+        }
 
         function paint(time: number) {
             const id = time < impactCut ? 0 : time < principlesCut ? 1 : 2;
             if (id !== active) {
                 active = id;
+                screen.dataset.filmChapter = scenes[id].id;
                 setCurrent(id);
             }
             const alpha = [
                 1 - ramp(time, impactCut - .58, impactCut - .04),
                 Math.min(ramp(time, impactCut + .02, impactCut + .52),
                     1 - ramp(time, principlesCut - .48, principlesCut - .04)),
-                ramp(time, principlesCut + .02, principlesCut + .57),
+                ramp(time, principlesCut + .02, principlesCut + .57) * (1 - ramp(time, exitStart, last - .08)),
             ];
             copy.forEach((s, i) => {
                 const opacity = fixed ? Number(i === id) : alpha[i];
@@ -130,6 +149,7 @@ export default function Passage() {
             const gap = Math.min(...sceneCuts.map(cut => Math.abs(cut - time)));
             const shade = .94 * (1 - ramp(gap, .05, .36));
             screen.style.setProperty('--cut-shade', String(shade));
+            screen.style.setProperty('--exit-shade', String(.92 * exitProgress(time)));
         }
         const hasFrameCallback = typeof video.requestVideoFrameCallback === 'function';
         function observeDecodedFrame() {
@@ -153,7 +173,7 @@ export default function Passage() {
         }
         function sync() {
             if (!video.paused) return;
-            const time = mapCue(clamp((window.scrollY - start) / span), 0);
+            const time = positionTime(window.scrollY);
             if (time === desired && active !== -1) return;
             desired = time;
             paint(time);
@@ -162,6 +182,8 @@ export default function Passage() {
         function measure() {
             start = container.getBoundingClientRect().top + window.scrollY;
             span = Math.max(1, container.offsetHeight - screen.offsetHeight);
+            const work = document.getElementById('work');
+            workStart = work ? work.getBoundingClientRect().top + window.scrollY : start + container.offsetHeight;
             active = -1;
             sync();
         }
@@ -170,7 +192,7 @@ export default function Passage() {
             desired = Math.min(last, cueTime(video.currentTime));
             paint(desired);
             if (!hasFrameCallback) paintCut(desired);
-            scrollTo(start + span * mapCue(desired, 1), { immediate: true });
+            scrollTo(scrollPosition(desired), { immediate: true });
             frame = requestAnimationFrame(playback);
         }
         function play() {
@@ -179,11 +201,12 @@ export default function Passage() {
         }
         function pause() {
             cancelAnimationFrame(frame);
-            if (video.ended) scrollTo(start + span, { immediate: true });
+            if (video.ended && !interrupted) scrollTo(scrollPosition(last), { immediate: true });
             sync();
         }
         function stop() {
             autoplayAttempted.current = true;
+            interrupted = true;
             video.pause();
         }
         function onKey(event: KeyboardEvent) {
@@ -236,10 +259,6 @@ export default function Passage() {
         };
     }, [scrollTo, fixed]);
 
-    function jump(id: string) {
-        player.current?.pause();
-        scrollTo('#' + id, { immediate: fixed });
-    }
     return (
         <div className="passage" id="top" ref={root}>
             {scenes.slice(1).map(s => <span key={s.id} id={s.id} aria-hidden="true"
@@ -250,15 +269,7 @@ export default function Passage() {
                 {fixed && <img src={scenes[current].still} alt="" />}
                 <div className="passage-cut" aria-hidden="true" />
                 <div className="passage-shade" />
-                <header>
-                    <button className="passage-brand" onClick={() => jump('top')} aria-label="Back to start">WT.</button>
-                    <div className="passage-menu">
-                        <a href={RESUME} target="_blank" rel="noopener">Résumé <ArrowUpRight size={17} /></a>
-                        <button aria-label="Search projects, career and contact" onClick={() => { player.current?.pause(); openConsole(); }}>
-                            <Menu size={21} />
-                        </button>
-                    </div>
-                </header>
+                <div className="passage-exit" aria-hidden="true" />
                 <section>
                     <div className="passage-meta">Associate Director · Agoda</div>
                     <h1>Wutcharin <em>Thatan</em></h1>
