@@ -16,7 +16,7 @@ import { openConsole, isMac } from './console/consoleBus';
 const NAV = CHAPTERS.filter((c) => c.id !== 'top' && c.id !== 'principle');
 const labels: Partial<Record<typeof CHAPTERS[number]['id'], string>> = { proof: 'Impact', work: 'Projects', path: 'Career', contact: 'Contact' };
 
-export default function Header() {
+export default function Header({ film = false }: { film?: boolean }) {
     const [scrolled, setScrolled] = useState(false);
     const [mac] = useState(isMac);
     const active = useActiveChapter();
@@ -31,6 +31,9 @@ export default function Header() {
         window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
+
+    // The sticky film has its own navigation until it gives way to Projects.
+    if (film && ['top', 'proof', 'principle'].includes(active)) return null;
 
     return (
         <>

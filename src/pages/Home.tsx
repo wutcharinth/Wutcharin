@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import SEO from '../components/SEO';
+import Passage from '../components/home/Passage';
 import Arrival from '../components/home/Arrival';
 import Proof from '../components/home/Proof';
 import Principle from '../components/home/Principle';
@@ -14,20 +15,20 @@ import { useChapterScene } from '../components/home/useChapterScene';
 import { useScrollTo } from '../components/home/useScrollTo';
 import { ScrollTrigger } from '../lib/motion';
 
-/**
- * Home: six chapters, one particle world that tells the story.
- *   00 Arrival   the team's agents as a constellation; the field rests behind
- *   01 Proof     the field becomes each number
- *   02 Principle the field triages: patterns to code, exceptions to people
- *   03 Work      the field becomes each case study
- *   04 Path      the field draws the career as a flight route
- *   05 Connect   the field converges into the address
- * Each chapter owns its scene; this page only composes them.
- */
-const Home = () => {
+// Preserve existing art-direction links for the alternate particle and reel studies.
+const study = new URLSearchParams(window.location.search).has('hero');
+
+function Study() {
     const topRef = useRef<HTMLDivElement>(null);
-    // Scrolling back up to the top restores the hero's field.
     useChapterScene(topRef, heroScene);
+    return <>
+        <div ref={topRef}><Arrival /></div>
+        <Proof />
+        <Principle />
+    </>;
+}
+
+const Home = () => {
     const scrollTo = useScrollTo();
 
     // Deep links (/#work from a project page or the console) land on the
@@ -51,14 +52,10 @@ const Home = () => {
                 description="Wutcharin Thatan leads FinTech Data & Automation at Agoda: a 12-person Analytics Engineering team, 15,000+ hours automated a year and 20+ AI agents in production."
             />
             <Atmosphere />
-            <Header />
+            <Header film={!study} />
 
             <main id="main-content">
-                <div ref={topRef}>
-                    <Arrival />
-                </div>
-                <Proof />
-                <Principle />
+                {study ? <Study /> : <Passage />}
                 <Work />
                 <Interlude />
                 <FlightLog />

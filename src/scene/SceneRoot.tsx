@@ -26,7 +26,8 @@ export default function SceneRoot() {
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
-        sceneBus.apply(ROUTE_SCENES[pathname] ?? FALLBACK_SCENE);
+        const film = pathname === '/' && !new URLSearchParams(window.location.search).has('hero');
+        sceneBus.apply(film ? { mode: 'hidden' } : ROUTE_SCENES[pathname] ?? FALLBACK_SCENE);
     }, [pathname]);
 
     useEffect(() => {
