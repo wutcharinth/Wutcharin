@@ -8,7 +8,7 @@ import { CHAPTERS, type ChapterId } from './chapters';
  * sections still land on the right chapter. Sections between chapters
  * (the project index) belong to the chapter before them.
  */
-export function useActiveChapter(): ChapterId {
+export function useActiveChapter(film = false): ChapterId {
     const [active, setActive] = useState<ChapterId>('top');
     useEffect(() => {
         let raf = 0;
@@ -19,6 +19,11 @@ export function useActiveChapter(): ChapterId {
             for (const c of CHAPTERS) {
                 const el = document.getElementById(c.id);
                 if (el && el.getBoundingClientRect().top <= mid) current = c.id;
+            }
+            // Film chapter links have stable landing points; the highlight follows the cut itself.
+            if (film && (current === 'top' || current === 'proof' || current === 'principle')) {
+                const chapter = document.querySelector<HTMLElement>('.passage-stage')?.dataset.filmChapter;
+                if (chapter === 'top' || chapter === 'proof' || chapter === 'principle') current = chapter;
             }
             setActive(current);
         };
@@ -33,6 +38,6 @@ export function useActiveChapter(): ChapterId {
             window.removeEventListener('scroll', onScroll);
             window.removeEventListener('resize', onScroll);
         };
-    }, []);
+    }, [film]);
     return active;
 }

@@ -152,3 +152,12 @@
 .passage-beats :is([data-impact-beat], [data-principle-beat]):not([data-impact-beat="0"], [data-principle-beat="0"]) {
     opacity: 0;
 }
+
+.passage-exit {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--color-bg, #080808);
+    opacity: var(--exit-shade, 0);
+}
