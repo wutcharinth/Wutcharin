@@ -1,23 +1,58 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Menu, Pause, Play } from 'lucide-react';
 import film from '../../assets/passage/passage.mp4';
-import hero from '../../assets/passage/hero.webp';
-import impact from '../../assets/passage/impact.webp';
-import principles from '../../assets/passage/principles.webp';
-import { openConsole } from '../console/consoleBus';
+import hero from '../../assets/passage/hero.jpg';
+import impact from '../../assets/passage/impact.jpg';
+import principles from '../../assets/passage/principles.jpg';
 import { useScrollTo } from './useScrollTo';
 import { HOURS_PER_YEAR } from './automation';
-import { RESUME } from './contact';
 import './Passage.css';
 
+const impactMetrics = [
+    { value: HOURS_PER_YEAR.toLocaleString('en-US') + '+', label: 'hours saved a year' },
+    { value: '20+', label: 'AI agents in production' },
+    { value: '12', label: 'analytics engineers' },
+    { value: '20', label: 'years across three industries' },
+];
+
 const scenes = [
-    { id: 'top', title: 'Hero', still: hero, progress: 0 },
-    { id: 'proof', title: 'Impact', still: impact, progress: .47 },
-    { id: 'principle', title: 'Principles', still: principles, progress: 1 },
+    { id: 'top', title: 'Overview', still: hero, progress: 0 },
+    { id: 'proof', title: 'Impact', still: impact, progress: .375 },
+    { id: 'principle', title: 'Philosophy', still: principles, progress: .73 },
 ];
 const last = 359 / 24;
-const cues = [[0, 0], [.18, 2.2], [.29, 3.65], [.47, 6.35], [.66, 9.8], [.82, 12.15], [1, last]];
+// Scene cuts in the supplied film, measured at 24 fps.
+const impactCut = 128 / 24;
+const principlesCut = 247 / 24;
+// The delivered media has twice as many frames after the first cut, allowing
+// a slower camera move at 24 fps without halving the browser playback rate.
+const mediaTime = (t: number) => t <= impactCut ? t : impactCut + 2 * (t - impactCut);
+const cueTime = (t: number) => t <= impactCut ? t : impactCut + (t - impactCut) / 2;
+const cues = [[0, 0], [.22, 3.7], [.34, impactCut], [.47, 7.25], [.68, principlesCut], [.84, 12.7], [1, last]];
+const heroBeat = 2.52;
+const impactBeats = [6.69, 7.83, 8.98];
+const principleBeat = 12.75;
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
+const ease = (v: number) => {
+    const t = clamp(v);
+    return t * t * (3 - 2 * t);
+};
+const ramp = (t: number, from: number, to: number) => ease((t - from) / (to - from));
+const sceneCuts = [impactCut, principlesCut];
+const exitStart = last - .85;
+const exitProgress = (time: number) => ramp(time, exitStart, last);
+
+// Fade one line out before the next becomes legible, avoiding overlapping words.
+function paintBeats(panels: NodeListOf<HTMLElement>, cuts: number[], time: number, half: number) {
+    panels.forEach((panel, i) => {
+        const enter = cuts[i - 1];
+        const exit = cuts[i];
+        const inAlpha = enter === undefined ? 1 : ramp(time, enter, enter + half);
+        const outAlpha = exit === undefined ? 1 : 1 - ramp(time, exit - half, exit);
+        const opacity = Math.min(inAlpha, outAlpha);
+        panel.style.opacity = String(opacity);
+        panel.style.translate = '0 ' + (8 * (1 - inAlpha) - 8 * (1 - outAlpha)) + 'px';
+    });
+}
 
 // Scroll and real-time playback share the same piecewise camera timing.
 function mapCue(value: number, from: 0 | 1) {
@@ -37,14 +72,17 @@ export default function Passage() {
     const player = useRef<HTMLVideoElement>(null);
     const scrollTo = useScrollTo();
     const [current, setCurrent] = useState(0);
-    const [playing, setPlaying] = useState(false);
+    const autoplayAttempted = useRef(false);
     const [failed, setFailed] = useState(false);
     const [stills, setStills] = useState(() => window.matchMedia(reducedMotion).matches);
     const fixed = stills || failed;
 
     useEffect(() => {
         const mq = window.matchMedia(reducedMotion);
-        const change = () => setStills(mq.matches);
+        const change = () => {
+            if (mq.matches) player.current?.pause();
+            setStills(mq.matches);
+        };
         mq.addEventListener('change', change);
         return () => mq.removeEventListener('change', change);
     }, []);
@@ -52,41 +90,90 @@ export default function Passage() {
     useEffect(() => {
         const container = root.current!, screen = stage.current!, video = player.current!;
         const copy = screen.querySelectorAll('section');
+        const heroLines = screen.querySelectorAll<HTMLElement>('[data-hero-beat]');
+        const metricPanels = screen.querySelectorAll<HTMLElement>('[data-impact-beat]');
+        const principlePanels = screen.querySelectorAll<HTMLElement>('[data-principle-beat]');
         const portrait = window.matchMedia('(max-aspect-ratio: 4/5)');
-        let frame = 0, desired = 0, active = -1, span = 1;
-        let start = 0;
+        let frame = 0, decodedFrame = 0, desired = 0, active = -1, span = 1;
+        let start = 0, workStart = 0;
+        let interrupted = false;
+
+        function scrollPosition(time: number) {
+            const handoff = fixed ? 0 : Math.max(0, workStart - start - span);
+            return start + span * mapCue(time, 1) + handoff * exitProgress(time);
+        }
+
+        function positionTime(y: number) {
+            if (fixed || y <= scrollPosition(exitStart)) return mapCue(clamp((y - start) / span), 0);
+            if (y >= scrollPosition(last)) return last;
+            // The final shot keeps moving while its sticky viewport leaves the screen.
+            let low = exitStart, high = last;
+            for (let i = 0; i < 15; i++) {
+                const mid = (low + high) / 2;
+                if (scrollPosition(mid) < y) low = mid;
+                else high = mid;
+            }
+            return (low + high) / 2;
+        }
 
         function paint(time: number) {
-            const id = time < 3.55 ? 0 : time < 9.93 ? 1 : 2;
+            const id = time < impactCut ? 0 : time < principlesCut ? 1 : 2;
             if (id !== active) {
                 active = id;
+                screen.dataset.filmChapter = scenes[id].id;
                 setCurrent(id);
             }
             const alpha = [
-                1 - clamp((time - 2.29) / .55),
-                Math.min(clamp((time - 3.48) / .75), 1 - clamp((time - 9.2) / .7)),
-                clamp((time - 10.05) / .83),
+                1 - ramp(time, impactCut - .58, impactCut - .04),
+                Math.min(ramp(time, impactCut + .02, impactCut + .52),
+                    1 - ramp(time, principlesCut - .48, principlesCut - .04)),
+                ramp(time, principlesCut + .02, principlesCut + .57) * (1 - ramp(time, exitStart, last - .08)),
             ];
             copy.forEach((s, i) => {
                 const opacity = fixed ? Number(i === id) : alpha[i];
                 s.style.opacity = String(opacity);
                 s.style.translate = fixed ? 'none' : '0 ' + (1 - opacity) * (i < id || (i === id && time > 7) || i === 0 ? -16 : 16) + 'px';
             });
+            // The typography follows the same film time in either scroll direction.
+            paintBeats(heroLines, [heroBeat], time, .24);
+            paintBeats(metricPanels, impactBeats, time, .16);
+            paintBeats(principlePanels, [principleBeat], time, .24);
             const x = portrait.matches ? 70 : 56;
             const focus = fixed ? [x, 51, 58][id]
-                : x + (51 - x) * clamp((time - 2.3) / 1.43) + 7 * clamp((time - 9.5) / 2.4);
+                : x + (51 - x) * ramp(time, impactCut - .25, impactCut + .42) + 7 * ramp(time, principlesCut - .25, principlesCut + .55);
             screen.style.setProperty('--focus', focus + '%');
-            screen.style.setProperty('--progress', String(Math.max(.012, time / last)));
         }
+
+        function paintCut(time: number) {
+            // Keep the dip on the displayed frame rather than the scroll seek target.
+            const gap = Math.min(...sceneCuts.map(cut => Math.abs(cut - time)));
+            const shade = .94 * (1 - ramp(gap, .05, .36));
+            screen.style.setProperty('--cut-shade', String(shade));
+            screen.style.setProperty('--exit-shade', String(.92 * exitProgress(time)));
+        }
+        const hasFrameCallback = typeof video.requestVideoFrameCallback === 'function';
+        function observeDecodedFrame() {
+            decodedFrame = video.requestVideoFrameCallback((_, meta) => {
+                paintCut(cueTime(meta.mediaTime));
+                observeDecodedFrame();
+            });
+        }
+        function onSeeked() {
+            if (!hasFrameCallback) paintCut(cueTime(video.currentTime));
+            seek();
+        }
+        if (!fixed && hasFrameCallback) observeDecodedFrame();
+        else paintCut(0);
 
         function seek() {
             // Let the decoder finish a pending seek, then go to the latest scroll position.
             if (fixed || !video.paused || video.seeking || video.readyState < 1) return;
-            if (Math.abs(video.currentTime - desired) > .019) video.currentTime = desired;
+            const target = mediaTime(desired);
+            if (Math.abs(video.currentTime - target) > .019) video.currentTime = target;
         }
         function sync() {
             if (!video.paused) return;
-            const time = mapCue(clamp((window.scrollY - start) / span), 0);
+            const time = positionTime(window.scrollY);
             if (time === desired && active !== -1) return;
             desired = time;
             paint(time);
@@ -95,67 +182,82 @@ export default function Passage() {
         function measure() {
             start = container.getBoundingClientRect().top + window.scrollY;
             span = Math.max(1, container.offsetHeight - screen.offsetHeight);
+            const work = document.getElementById('work');
+            workStart = work ? work.getBoundingClientRect().top + window.scrollY : start + container.offsetHeight;
             active = -1;
             sync();
         }
         function playback() {
             if (video.paused) return;
-            desired = Math.min(last, video.currentTime);
+            desired = Math.min(last, cueTime(video.currentTime));
             paint(desired);
-            scrollTo(start + span * mapCue(desired, 1), { immediate: true });
+            if (!hasFrameCallback) paintCut(desired);
+            scrollTo(scrollPosition(desired), { immediate: true });
             frame = requestAnimationFrame(playback);
         }
         function play() {
             cancelAnimationFrame(frame);
-            setPlaying(true);
             playback();
         }
         function pause() {
             cancelAnimationFrame(frame);
-            setPlaying(false);
-            if (video.ended) scrollTo(start + span, { immediate: true });
+            if (video.ended && !interrupted) scrollTo(scrollPosition(last), { immediate: true });
             sync();
         }
-        function stop() { video.pause(); }
+        function stop() {
+            autoplayAttempted.current = true;
+            interrupted = true;
+            video.pause();
+        }
+        function onKey(event: KeyboardEvent) {
+            if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) stop();
+        }
+        function onVisibility() {
+            if (document.hidden && !video.paused) stop();
+        }
+        function startAutoplay() {
+            if (autoplayAttempted.current || fixed || document.hidden) return;
+            autoplayAttempted.current = true;
+            if (window.scrollY > start + 4 || (location.hash && location.hash !== '#top')) return;
+            video.play().catch(error => {
+                // If autoplay is blocked, the poster and scroll scrubbing remain usable.
+                if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') setFailed(true);
+            });
+        }
         const resize = new ResizeObserver(measure);
         resize.observe(container);
         measure();
         video.addEventListener('loadedmetadata', seek);
-        video.addEventListener('seeked', seek);
+        video.addEventListener('canplay', startAutoplay);
+        if (video.readyState >= 3) startAutoplay();
+        video.addEventListener('seeked', onSeeked);
         video.addEventListener('play', play);
         video.addEventListener('pause', pause);
         window.addEventListener('scroll', sync, { passive: true });
         window.addEventListener('resize', measure);
         window.addEventListener('wheel', stop, { passive: true });
         window.addEventListener('touchmove', stop, { passive: true });
-        window.addEventListener('keydown', stop);
+        window.addEventListener('keydown', onKey);
+        window.addEventListener('pointerdown', stop, { passive: true });
+        document.addEventListener('visibilitychange', onVisibility);
         return () => {
             cancelAnimationFrame(frame);
+            if (decodedFrame) video.cancelVideoFrameCallback(decodedFrame);
             resize.disconnect();
             video.removeEventListener('loadedmetadata', seek);
-            video.removeEventListener('seeked', seek);
+            video.removeEventListener('canplay', startAutoplay);
+            video.removeEventListener('seeked', onSeeked);
             video.removeEventListener('play', play);
             video.removeEventListener('pause', pause);
             window.removeEventListener('scroll', sync);
             window.removeEventListener('resize', measure);
             window.removeEventListener('wheel', stop);
             window.removeEventListener('touchmove', stop);
-            window.removeEventListener('keydown', stop);
+            window.removeEventListener('keydown', onKey);
+            window.removeEventListener('pointerdown', stop);
+            document.removeEventListener('visibilitychange', onVisibility);
         };
     }, [scrollTo, fixed]);
-
-    function jump(id: string) {
-        player.current?.pause();
-        scrollTo('#' + id, { immediate: fixed });
-    }
-    function togglePlayback() {
-        const video = player.current!;
-        if (!video.paused) return video.pause();
-        if (video.currentTime >= last - .05) video.currentTime = 0;
-        video.play().catch(error => {
-            if (error.name !== 'AbortError') setFailed(true);
-        });
-    }
 
     return (
         <div className="passage" id="top" ref={root}>
@@ -165,48 +267,53 @@ export default function Passage() {
                 <video ref={player} hidden={fixed} src={fixed ? undefined : film} poster={hero}
                     muted playsInline preload="auto" aria-hidden="true" onError={() => setFailed(true)} />
                 {fixed && <img src={scenes[current].still} alt="" />}
+                <div className="passage-cut" aria-hidden="true" />
                 <div className="passage-shade" />
-                <header>
-                    <button className="passage-brand" onClick={() => jump('top')} aria-label="Back to start">WT.</button>
-                    <nav aria-label="Film sections">
-                        {scenes.map((s, i) => <button key={s.id} aria-current={current === i ? 'location' : undefined}
-                            onClick={() => jump(s.id)}>{s.title}</button>)}
-                    </nav>
-                    <div className="passage-menu">
-                        <a href={RESUME} target="_blank" rel="noopener">Résumé <ArrowUpRight size={17} /></a>
-                        <button aria-label="Search projects, career and contact" onClick={() => { player.current?.pause(); openConsole(); }}>
-                            <Menu size={21} />
-                        </button>
-                    </div>
-                </header>
+                <div className="passage-exit" aria-hidden="true" />
                 <section>
                     <div className="passage-meta">Associate Director · Agoda</div>
                     <h1>Wutcharin <em>Thatan</em></h1>
-                    <p>I lead FinTech Data &amp; Automation at Agoda. <br />We build tools that give finance teams time back.</p>
+                    {fixed ? <p>I lead FinTech Data &amp; Automation at Agoda. We build tools that give finance teams time back.</p>
+                        : <>
+                            <div className="passage-hero-lines" aria-hidden="true">
+                                <p data-hero-beat="0">I lead FinTech Data &amp; Automation at Agoda.</p>
+                                <p data-hero-beat="1">We build tools that give finance teams time back.</p>
+                            </div>
+                            <p className="sr-only">I lead FinTech Data &amp; Automation at Agoda. We build tools that give finance teams time back.</p>
+                        </>}
                 </section>
-                <section>
+                <section aria-label="Impact">
                     <div className="passage-meta">Impact · Finance operations</div>
-                    <h2><b>{HOURS_PER_YEAR.toLocaleString('en-US')}+</b><br /><em>hours saved a year</em></h2>
-                    <p>We automated the calculations behind collection risk and cashback estimates.</p>
+                    {!fixed && <div className="passage-beats" aria-hidden="true">
+                        {impactMetrics.map(({ value, label }, i) => (
+                            <h2 key={label} data-impact-beat={i}><b>{value}</b><br /><em>{label}</em></h2>
+                        ))}
+                    </div>}
+                    <ul className={fixed ? 'passage-static-metrics' : 'sr-only'}>
+                        {impactMetrics.map(({ value, label }) => (
+                            <li key={label}><strong>{value}</strong> {label}</li>
+                        ))}
+                    </ul>
                 </section>
-                <section>
+                <section aria-label="Principles">
                     <div className="passage-meta">Principles · Human judgment</div>
-                    <h2>Automate the routine.<br /><em>Keep human judgment.</em></h2>
-                    <p>When a payment matches, let it clear. When it doesn’t, show a person what changed and let them decide.</p>
+                    {!fixed && <div className="passage-beats" aria-hidden="true">
+                        <div data-principle-beat="0">
+                            <h2>Automate the routine.<br /><em>Keep human judgment.</em></h2>
+                            <p>Matched payments clear. Exceptions go to a person with the evidence.</p>
+                        </div>
+                        <div data-principle-beat="1">
+                            <h2>Build in safeguards.<br /><em>Test every release.</em></h2>
+                            <p>Set clear limits, flag exceptions, and test agents before and after release.</p>
+                        </div>
+                    </div>}
+                    <div className={fixed ? 'passage-static-principles' : 'sr-only'}>
+                        <h2>Automate the routine. Keep human judgment.</h2>
+                        <p>Matched payments clear. Exceptions go to a person with the evidence.</p>
+                        <h2>Build in safeguards. Test every release.</h2>
+                        <p>Set clear limits, flag exceptions, and test agents before and after release.</p>
+                    </div>
                 </section>
-                <footer>
-                    <button onClick={() => jump(scenes[current + 1]?.id ?? 'work')}>
-                        {['Explore impact', 'Principles', 'View projects'][current]} <ArrowDown size={15} />
-                    </button>
-                    <div className="passage-track" />
-                    <span>0{current + 1} / 03</span>
-                    {!fixed && <button onClick={togglePlayback}>
-                        {playing ? <><Pause size={14} /> Pause</> : <><Play size={14} /> Play film</>}
-                    </button>}
-                    {!failed && <button onClick={() => { player.current?.pause(); setPlaying(false); setStills(!stills); }}>
-                        {stills ? 'Use motion' : 'Stills'}
-                    </button>}
-                </footer>
             </div>
         </div>
     );

@@ -13,13 +13,12 @@ import { openConsole, isMac } from './console/consoleBus';
  * shared-element active indicator. The left chapter rail gives live spatial
  * orientation from 1380px up with a continuous vertical scroll thread.
  */
-const NAV = CHAPTERS.filter((c) => c.id !== 'top');
 const labels: Partial<Record<typeof CHAPTERS[number]['id'], string>> = { proof: 'Impact', work: 'Projects', path: 'Career', contact: 'Contact' };
 
 export default function Header({ film = false }: { film?: boolean }) {
     const [scrolled, setScrolled] = useState(false);
     const [mac] = useState(isMac);
-    const active = useActiveChapter();
+    const active = useActiveChapter(film);
     const scrollTo = useScrollTo();
     const { scrollYProgress } = useScroll();
     const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, mass: 0.2 });
@@ -32,7 +31,15 @@ export default function Header({ film = false }: { film?: boolean }) {
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    const inFilm = film && ['top', 'proof', 'principle'].includes(active);
+    const overFilm = film && (active === 'top' || active === 'proof' || active === 'principle');
+    const compact = film || scrolled;
+    function pauseFilm() {
+        if (overFilm) document.querySelector<HTMLVideoElement>('.passage video')?.pause();
+    }
+    function navigate(target: number | string) {
+        pauseFilm();
+        scrollTo(target);
+    }
 
     return (
         <>
@@ -47,15 +54,15 @@ export default function Header({ film = false }: { film?: boolean }) {
                 initial={{ y: -32, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className={`${film && !scrolled ? 'surface-dark' : ''} fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 [transition-timing-function:var(--ease-out-expo)] ${
-                    scrolled ? 'px-4 pt-3 md:px-6' : 'px-0 pt-0'
-                }`}
-                style={{ paddingTop: scrolled ? 'calc(env(safe-area-inset-top) + 0.75rem)' : 'env(safe-area-inset-top)' }}
+                className={`fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 [transition-timing-function:var(--ease-out-expo)] ${
+                    compact ? 'px-2 sm:px-4 pt-3 md:px-6' : 'px-0 pt-0'
+                } ${overFilm ? 'surface-dark' : ''}`}
+                style={{ paddingTop: compact ? 'calc(env(safe-area-inset-top) + 0.75rem)' : 'env(safe-area-inset-top)' }}
             >
                 <div
-                    className={`mx-auto flex items-center justify-between gap-4 transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] ${
-                        scrolled
-                            ? 'h-12 max-w-4xl rounded-full border border-hairline-strong bg-veil px-4 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-md md:px-5'
+                    className={`mx-auto flex items-center justify-between gap-1.5 md:gap-4 transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] ${
+                        compact
+                            ? 'h-12 max-w-5xl rounded-full border border-hairline-strong bg-veil px-2.5 sm:px-4 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-md md:px-5'
                             : 'h-16 md:h-20 max-w-[1232px] rounded-none border border-transparent bg-transparent px-6 md:px-10'
                     }`}
                 >
@@ -63,28 +70,28 @@ export default function Header({ film = false }: { film?: boolean }) {
                         href="#top"
                         onClick={(e) => {
                             e.preventDefault();
-                            scrollTo(0);
+                            navigate(0);
                         }}
-                        className="group flex items-center font-display text-2xl font-semibold tracking-[-0.06em] text-text-strong"
+                        className="group flex items-center font-display text-lg sm:text-2xl font-semibold tracking-[-0.06em] text-text-strong"
                         aria-label="Wutcharin Thatan, back to top"
                     >
                         WT<span className="text-signal transition-opacity group-hover:opacity-60">.</span>
                     </a>
 
-                    <nav aria-label="Sections" className="hidden md:block">
+                    <nav aria-label="Sections">
                         <ul className="flex items-center gap-0.5">
-                            {NAV.map((c) => {
+                            {CHAPTERS.map((c, index) => {
                                 const on = c.id === active;
                                 return (
-                                    <li key={c.id}>
+                                    <li key={c.id} className={index >= 3 ? 'hidden md:block' : undefined}>
                                         <a
                                             href={`#${c.id}`}
                                             onClick={(e) => {
                                                 e.preventDefault();
-                                                scrollTo(`#${c.id}`);
+                                                navigate(`#${c.id}`);
                                             }}
                                             aria-current={on ? 'location' : undefined}
-                                            className={`relative inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                                            className={`relative inline-flex items-center rounded-full px-1.5 py-2 text-[11px] sm:px-2.5 md:px-3.5 md:py-1.5 md:text-sm font-medium transition-colors ${
                                                 on ? 'text-text-strong' : 'text-text hover:text-text-strong'
                                             }`}
                                         >
@@ -104,10 +111,10 @@ export default function Header({ film = false }: { film?: boolean }) {
                         </ul>
                     </nav>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-0.5 md:gap-2">
                         <button
                             type="button"
-                            onClick={openConsole}
+                            onClick={() => { pauseFilm(); openConsole(); }}
                             data-cursor="open"
                             className="hidden items-center gap-2.5 rounded-full border border-hairline py-1 pl-3 pr-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-text-mute transition-colors hover:border-hairline-strong hover:text-text-strong md:flex lg:pl-3.5"
                             aria-label="Open console: search projects and sections"
@@ -118,17 +125,10 @@ export default function Header({ film = false }: { film?: boolean }) {
                                 {mac ? '⌘K' : 'Ctrl K'}
                             </kbd>
                         </button>
-                        <a
-                            href="#contact"
-                            onClick={(e) => { e.preventDefault(); scrollTo('#contact'); }}
-                            className="inline-flex min-h-9 items-center rounded-full border border-hairline-strong px-4 text-sm text-text-strong transition-colors hover:bg-panel-strong md:hidden"
-                        >
-                            Contact
-                        </a>
                         <ThemeToggle />
                         <button
                             type="button"
-                            onClick={openConsole}
+                            onClick={() => { pauseFilm(); openConsole(); }}
                             className="rounded-full p-2 text-text-strong transition-colors hover:bg-text-strong/10 md:hidden"
                             aria-label="Open menu"
                         >
@@ -139,7 +139,7 @@ export default function Header({ film = false }: { film?: boolean }) {
             </motion.header>
 
             {/* Chapter rail: spatial orientation from 1380px laptops up. */}
-            {!inFilm && <nav aria-label="Chapters" className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 min-[1380px]:block min-[1440px]:left-6">
+            {!overFilm && <nav aria-label="Chapters" className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 min-[1380px]:block min-[1440px]:left-6">
                 <div className="relative pl-3">
                     {/* Continuous vertical progress hairline behind the chapter markers. */}
                     <span aria-hidden="true" className="absolute bottom-2 left-0 top-2 w-px bg-hairline">

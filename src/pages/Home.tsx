@@ -35,12 +35,19 @@ const Home = () => {
     // chapter once pinned sections have measured themselves.
     useEffect(() => {
         const id = window.location.hash.slice(1);
-        if (!id) return;
+        if (!id || id === 'top') return;
         const t = window.setTimeout(() => {
             ScrollTrigger.refresh();
             scrollTo(`#${id}`, { immediate: true });
         }, 350);
-        return () => window.clearTimeout(t);
+        const cancel = () => window.clearTimeout(t);
+        window.addEventListener('pointerdown', cancel, { once: true, passive: true });
+        window.addEventListener('keydown', cancel, { once: true });
+        return () => {
+            cancel();
+            window.removeEventListener('pointerdown', cancel);
+            window.removeEventListener('keydown', cancel);
+        };
     }, [scrollTo]);
 
     return (
