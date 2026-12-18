@@ -1,0 +1,651 @@
+{
+  "date": "2026-12-18",
+  "generated_at_utc": "2026-12-18T10:37:00Z",
+  "title": "Capitulation Watch: BTC at $44,233 as Macro Rates & Technicals Compress",
+  "subtitle": "Macro pressure reads HEADWIND (US 10Y at 4.97%), cycle regime stays in Capitulation (day 37), and the S2 rule holds WAIT.",
+  "takeaways": [
+    "Macro & Rates (HEADWIND): US 10Y at 4.97%, DXY at 106.11, Nasdaq +0.4% (30d), global stables -2.0%.",
+    "Short-Term Technicals: BTC RSI(14) at 30.7, -10.1% vs 20D SMA ($49,892), Death Cross (50D below 200D).",
+    "Medium-Term Cycle: Capitulation (day 37); BTC MVRV 0.90x, -11.2% vs realized price ($49,794).",
+    "AI Agent S2 Rule (WAIT): 0% exposure until daily close > $70,499 or Recovery flag ON."
+  ],
+  "sections": [
+    {
+      "key": "macro",
+      "heading": "Macro, Interest Rates, Fed & Equities",
+      "paragraphs": [
+        "Global macro liquidity currently leans HEADWIND for risk assets. The US 10-year Treasury yield sits at 4.97% (-0.13 pts over 30 days) while the US Dollar Index (DXY) trades at 106.11 (+2.2% over 30 days), reflecting tight financial conditions and cautious interest-rate pricing around Federal Reserve policy expectations. In equities, the Nasdaq Composite closed at 24,420 (+4.7% 7d, +0.4% 30d), alongside the S&P 500 at 7,197 (-2.0% 30d) and Gold at $3,664/oz (-2.1% 30d).",
+        "Through crypto's liquidity pipes, total stablecoin supply across all chains stands at $279.8B (-2.0% over 30 days). Institutional proxy activity shows IBIT at $26.05 (-2.6% 7d, $1.7B last-session dollar volume), MSTR at $58.80 (-8.6% 7d), and a 7-day average Coinbase premium of -0.10% indicating cautious US spot participation. When GEMINI_API_KEY is active, live FOMC / Fed speaker headlines are synthesized directly into this macro block."
+      ]
+    },
+    {
+      "key": "cycle",
+      "heading": "Cycle Position & Medium-Term Regime",
+      "paragraphs": [
+        "On the medium-term Market Map, Bitcoin remains in Capitulation (since Nov 11, 2026, day 37). The Cheap & Fearful axis sits at 96/100 (65+ marks historically compressed valuation and fear), while Money Coming Back reads 25/100 (requiring 50+ to confirm returning capital flows).",
+        "Across prior cycles since 2012, days spent in Capitulation registered a historical 90-day median change of -1.5% (higher 48% of the time) and a 1-year median of +48.2%. In the post-2020 out-of-sample window, the 90-day median has been +1.1% (higher 51% of the time). These base rates frame historical risk asymmetry rather than predicting near-term direction."
+      ]
+    },
+    {
+      "key": "btc",
+      "heading": "Short-Term Technicals & Bitcoin Valuation",
+      "paragraphs": [
+        "For short-term structure, BTC trades at $44,233 (-2.8% 24h, -4.5% 7d, -31.3% 30d), stretched -10.1% from its 20-day SMA ($49,892), -27.0% from its 50-day SMA ($61,462), and -35.1% from its 200-day SMA ($69,116) under a Death Cross (50D below 200D). Daily RSI(14) prints 30.7 (in neutral momentum territory).",
+        "On medium-term valuation, BTC MVRV reads 0.90x, placing spot -11.2% relative to the aggregate realized price of $49,794. Holder cohorts (lagging ~1 week) place short-term holders near $61,827, and long-term holders near $47,395. Tracked exchange wallets saw -198,942 BTC in 7-day net flows (11.82% of supply on exchanges), while miner hashprice sits at $21.27/PH/day with the next difficulty adjustment estimated at +0.2%."
+      ]
+    },
+    {
+      "key": "positioning",
+      "heading": "Market Sentiment & Derivatives Positioning",
+      "paragraphs": [
+        "Market sentiment remains stressed with Crypto Fear & Greed at 10 (Extreme Fear), compared with a 30-day average of 9 and 171 Extreme Fear days across the past year.",
+        "Perpetual positioning on OKX shows 7-day annualized funding at +1.3% (BTC), +1.4% (ETH), and +2.9% (SOL), alongside $2.2B in BTC open interest and an account long/short ratio of 2.16. Options implied volatility (Deribit DVOL) tracks at 67 for BTC and 73 for ETH."
+      ]
+    },
+    {
+      "key": "ecosystem",
+      "heading": "Cross-Chain Fundamentals: ETH & SOL",
+      "paragraphs": [
+        "Ethereum trades at $1,424 (-0.0% 24h, -21.2% 30d, -71.2% from high), sitting -23.7% vs its realized price of $1,865 (MVRV 0.77x). Issuance averaged 3,009 ETH/day vs 81 ETH/day burned (0.83% annualized net supply growth), supporting $30.5B in DeFi TVL and $384M in 30-day app fees.",
+        "Solana trades at $54.95 (-3.8% 24h, -26.4% 30d, -81.3% from high). Over the last 30 days Solana processed $39.6B in DEX volume (-22.8% vs the prior 30 days) and $211M in app fees, backed by $13.0B in on-chain stablecoins and $3.9B in TVL."
+      ]
+    },
+    {
+      "key": "s2",
+      "heading": "Systematic S2 Rule & AI Agent Levels",
+      "paragraphs": [
+        "The systematic S2 rule reads WAIT (0% target BTC exposure). Returning to BUY requires either a daily UTC close above $70,499 (+2% above the 200D SMA) or the Recovery flag turning ON.",
+        "For medium-term recovery confirmation, Cheap & Fearful must hold >= 65 (now 96) while Money Coming Back climbs >= 50 (now 25). Weakest flow inputs: 30-day price change (4), Price vs 200-day average (5). Active alerts: Fear & Greed Index: Extreme panic. Downstream AI agents can consume the structured JSON payload below directly."
+      ]
+    }
+  ],
+  "news": [],
+  "telemetry": {
+    "prices_as_of": "2026-12-18 10:35 UTC",
+    "onchain_as_of": "2026-12-17",
+    "btc_price": 44233,
+    "btc_chg_24h": -2.84,
+    "btc_chg_30d": -31.32,
+    "btc_from_ath": -64.92,
+    "eth_price": 1423.75,
+    "eth_chg_24h": -0.04,
+    "sol_price": 54.95,
+    "sol_chg_24h": -3.76,
+    "btc_vs_200d_pct": -35.1,
+    "btc_mvrv": 0.9013,
+    "btc_realized_price": 49794.06,
+    "rsi14": 30.7,
+    "us10y": 4.971,
+    "nasdaq_chg_30d": 0.38,
+    "macro_pressure": "HEADWIND",
+    "fng_value": 10,
+    "fng_label": "Extreme Fear",
+    "regime": "Capitulation",
+    "days_in_regime": 37,
+    "value_axis": 96.4,
+    "flow_axis": 25.1,
+    "recovery_flag": false,
+    "action": "WAIT",
+    "buy_trigger_price": 70499.0,
+    "sell_trigger_price": null,
+    "ma200": 69116.0
+  },
+  "visuals": {
+    "macro": {
+      "us10y": 4.971,
+      "us10y_chg_30d": -0.132,
+      "dxy": 106.114,
+      "dxy_chg_30d": 2.17,
+      "nasdaq": 24420.18,
+      "nasdaq_chg_7d": 4.65,
+      "nasdaq_chg_30d": 0.38,
+      "sp500": 7196.6,
+      "sp500_chg_30d": -1.96,
+      "gold": 3664.5,
+      "gold_chg_30d": -2.07,
+      "ibit": 26.05,
+      "ibit_chg_7d": -2.64,
+      "ibit_dollar_vol": 1694044475.0,
+      "mstr": 58.8,
+      "mstr_chg_7d": -8.6,
+      "stables_total": 279845906186.0,
+      "stables_chg_30d": -2.01,
+      "coinbase_premium_7d": -0.1009,
+      "pressure": "HEADWIND",
+      "pressure_score": -2
+    },
+    "regime_trail": [
+      {
+        "d": "2026-09-19",
+        "v": 41.7,
+        "f": 58.4
+      },
+      {
+        "d": "2026-09-22",
+        "v": 37.1,
+        "f": 56.0
+      },
+      {
+        "d": "2026-09-25",
+        "v": 34.5,
+        "f": 54.3
+      },
+      {
+        "d": "2026-09-28",
+        "v": 32.9,
+        "f": 54.8
+      },
+      {
+        "d": "2026-10-01",
+        "v": 32.5,
+        "f": 54.4
+      },
+      {
+        "d": "2026-10-04",
+        "v": 31.9,
+        "f": 53.5
+      },
+      {
+        "d": "2026-10-07",
+        "v": 32.9,
+        "f": 52.5
+      },
+      {
+        "d": "2026-10-10",
+        "v": 36.1,
+        "f": 50.8
+      },
+      {
+        "d": "2026-10-14",
+        "v": 38.8,
+        "f": 49.7
+      },
+      {
+        "d": "2026-10-17",
+        "v": 40.9,
+        "f": 51.3
+      },
+      {
+        "d": "2026-10-20",
+        "v": 41.8,
+        "f": 50.5
+      },
+      {
+        "d": "2026-10-23",
+        "v": 43.4,
+        "f": 48.3
+      },
+      {
+        "d": "2026-10-26",
+        "v": 46.0,
+        "f": 45.6
+      },
+      {
+        "d": "2026-10-29",
+        "v": 48.5,
+        "f": 44.0
+      },
+      {
+        "d": "2026-11-01",
+        "v": 53.5,
+        "f": 43.6
+      },
+      {
+        "d": "2026-11-04",
+        "v": 56.8,
+        "f": 43.9
+      },
+      {
+        "d": "2026-11-07",
+        "v": 61.3,
+        "f": 42.4
+      },
+      {
+        "d": "2026-11-10",
+        "v": 64.5,
+        "f": 42.1
+      },
+      {
+        "d": "2026-11-13",
+        "v": 70.1,
+        "f": 39.0
+      },
+      {
+        "d": "2026-11-16",
+        "v": 78.9,
+        "f": 34.4
+      },
+      {
+        "d": "2026-11-19",
+        "v": 85.2,
+        "f": 31.7
+      },
+      {
+        "d": "2026-11-22",
+        "v": 89.2,
+        "f": 29.8
+      },
+      {
+        "d": "2026-11-26",
+        "v": 90.9,
+        "f": 29.5
+      },
+      {
+        "d": "2026-11-29",
+        "v": 91.6,
+        "f": 28.5
+      },
+      {
+        "d": "2026-12-02",
+        "v": 91.6,
+        "f": 25.1
+      },
+      {
+        "d": "2026-12-05",
+        "v": 94.3,
+        "f": 16.5
+      },
+      {
+        "d": "2026-12-08",
+        "v": 95.4,
+        "f": 13.8
+      },
+      {
+        "d": "2026-12-11",
+        "v": 95.8,
+        "f": 18.5
+      },
+      {
+        "d": "2026-12-14",
+        "v": 96.1,
+        "f": 23.7
+      },
+      {
+        "d": "2026-12-17",
+        "v": 96.4,
+        "f": 25.1
+      }
+    ],
+    "value_inputs": "MVRV 91; Fear & Greed (7d avg) 100; Short-term holder MVRV 98",
+    "flow_inputs": "Price vs 200-day average 5; 30-day price change 4; Exchange net flow (30d, inverted) 100; Stablecoin supply (30d change) 10; Dollar index (30d change, inverted) 13",
+    "value_axis": 96.4,
+    "flow_axis": 25.1,
+    "regime": "Capitulation",
+    "recovery_flag": false,
+    "btc_trail": [
+      {
+        "d": "2026-09-19",
+        "p": 81262.4,
+        "rp": 53263.6,
+        "ma": 70461.5
+      },
+      {
+        "d": "2026-09-21",
+        "p": 86505.3,
+        "rp": 53366.7,
+        "ma": 70581.7
+      },
+      {
+        "d": "2026-09-23",
+        "p": 84434.3,
+        "rp": 53487.0,
+        "ma": 70757.2
+      },
+      {
+        "d": "2026-09-25",
+        "p": 84062.2,
+        "rp": 53525.7,
+        "ma": 70925.8
+      },
+      {
+        "d": "2026-09-27",
+        "p": 84392.5,
+        "rp": 53541.7,
+        "ma": 71068.7
+      },
+      {
+        "d": "2026-09-29",
+        "p": 83674.7,
+        "rp": 53602.7,
+        "ma": 71197.3
+      },
+      {
+        "d": "2026-10-01",
+        "p": 84777.2,
+        "rp": 53636.7,
+        "ma": 71319.9
+      },
+      {
+        "d": "2026-10-03",
+        "p": 84756.1,
+        "rp": 53680.2,
+        "ma": 71422.2
+      },
+      {
+        "d": "2026-10-05",
+        "p": 85834.5,
+        "rp": 53756.4,
+        "ma": 71578.0
+      },
+      {
+        "d": "2026-10-07",
+        "p": 83273.7,
+        "rp": 53798.2,
+        "ma": 71720.9
+      },
+      {
+        "d": "2026-10-09",
+        "p": 82562.6,
+        "rp": 53810.6,
+        "ma": 71848.6
+      },
+      {
+        "d": "2026-10-11",
+        "p": 83636.6,
+        "rp": 53839.1,
+        "ma": 71972.1
+      },
+      {
+        "d": "2026-10-13",
+        "p": 83141.4,
+        "rp": 53854.7,
+        "ma": 72122.1
+      },
+      {
+        "d": "2026-10-15",
+        "p": 82116.2,
+        "rp": 53852.6,
+        "ma": 72278.6
+      },
+      {
+        "d": "2026-10-17",
+        "p": 81268.9,
+        "rp": 53868.1,
+        "ma": 72418.3
+      },
+      {
+        "d": "2026-10-19",
+        "p": 81918.2,
+        "rp": 53890.9,
+        "ma": 72562.5
+      },
+      {
+        "d": "2026-10-21",
+        "p": 84176.1,
+        "rp": 53944.1,
+        "ma": 72726.9
+      },
+      {
+        "d": "2026-10-23",
+        "p": 80924.2,
+        "rp": 54064.4,
+        "ma": 72849.5
+      },
+      {
+        "d": "2026-10-25",
+        "p": 80038.9,
+        "rp": 54068.9,
+        "ma": 72937.5
+      },
+      {
+        "d": "2026-10-27",
+        "p": 80800.5,
+        "rp": 54080.6,
+        "ma": 73017.6
+      },
+      {
+        "d": "2026-10-29",
+        "p": 78193.4,
+        "rp": 54052.4,
+        "ma": 73095.7
+      },
+      {
+        "d": "2026-10-31",
+        "p": 77401.0,
+        "rp": 54031.6,
+        "ma": 73124.2
+      },
+      {
+        "d": "2026-11-03",
+        "p": 77655.7,
+        "rp": 53984.5,
+        "ma": 73151.7
+      },
+      {
+        "d": "2026-11-05",
+        "p": 75803.1,
+        "rp": 53977.1,
+        "ma": 73184.7
+      },
+      {
+        "d": "2026-11-07",
+        "p": 75724.4,
+        "rp": 53951.1,
+        "ma": 73182.8
+      },
+      {
+        "d": "2026-11-09",
+        "p": 75161.1,
+        "rp": 53926.0,
+        "ma": 73150.7
+      },
+      {
+        "d": "2026-11-11",
+        "p": 73805.5,
+        "rp": 53883.9,
+        "ma": 73112.7
+      },
+      {
+        "d": "2026-11-13",
+        "p": 68096.3,
+        "rp": 53762.4,
+        "ma": 73030.6
+      },
+      {
+        "d": "2026-11-15",
+        "p": 65189.1,
+        "rp": 53679.5,
+        "ma": 72915.2
+      },
+      {
+        "d": "2026-11-17",
+        "p": 64908.2,
+        "rp": 53559.1,
+        "ma": 72792.3
+      },
+      {
+        "d": "2026-11-19",
+        "p": 61881.2,
+        "rp": 53403.6,
+        "ma": 72629.4
+      },
+      {
+        "d": "2026-11-21",
+        "p": 60122.6,
+        "rp": 53209.2,
+        "ma": 72420.4
+      },
+      {
+        "d": "2026-11-23",
+        "p": 61253.2,
+        "rp": 53152.1,
+        "ma": 72225.4
+      },
+      {
+        "d": "2026-11-25",
+        "p": 60267.6,
+        "rp": 53048.0,
+        "ma": 72021.5
+      },
+      {
+        "d": "2026-11-27",
+        "p": 59804.1,
+        "rp": 52975.9,
+        "ma": 71802.8
+      },
+      {
+        "d": "2026-11-29",
+        "p": 59675.1,
+        "rp": 52965.3,
+        "ma": 71598.7
+      },
+      {
+        "d": "2026-12-01",
+        "p": 59596.6,
+        "rp": 52846.2,
+        "ma": 71393.4
+      },
+      {
+        "d": "2026-12-03",
+        "p": 52984.7,
+        "rp": 52426.4,
+        "ma": 71174.6
+      },
+      {
+        "d": "2026-12-05",
+        "p": 42835.4,
+        "rp": 51799.0,
+        "ma": 70845.7
+      },
+      {
+        "d": "2026-12-07",
+        "p": 47682.1,
+        "rp": 51652.4,
+        "ma": 70540.8
+      },
+      {
+        "d": "2026-12-09",
+        "p": 50439.6,
+        "rp": 51370.1,
+        "ma": 70268.8
+      },
+      {
+        "d": "2026-12-11",
+        "p": 46899.6,
+        "rp": 51039.5,
+        "ma": 69967.4
+      },
+      {
+        "d": "2026-12-13",
+        "p": 47662.1,
+        "rp": 50850.6,
+        "ma": 69693.1
+      },
+      {
+        "d": "2026-12-15",
+        "p": 44323.2,
+        "rp": 50675.4,
+        "ma": 69408.8
+      },
+      {
+        "d": "2026-12-17",
+        "p": 44877.3,
+        "rp": 49794.1,
+        "ma": 69116.3
+      }
+    ],
+    "btc_spot": 44233,
+    "btc_realized": 49794.06,
+    "btc_sth_realized": 61826.51,
+    "btc_lth_realized": 47395.13,
+    "btc_ma20": 49892.0,
+    "btc_ma50": 61461.5,
+    "btc_ma200": 69116.0,
+    "btc_hi30": 62896.9,
+    "btc_lo30": 42835.4,
+    "rsi14": 30.7,
+    "vs_20d_pct": -10.1,
+    "vs_50d_pct": -27.0,
+    "golden_cross": false,
+    "return_90d_pct": -44.6,
+    "last_200d_cross": "2026-11-12",
+    "buy_trigger": 70499.0,
+    "sell_trigger": null,
+    "btc_vs_200d": -35.1,
+    "action": "WAIT",
+    "target_exposure_pct": 0.0,
+    "trend_up": false,
+    "assets": {
+      "BTC": {
+        "chg_30d": -31.32,
+        "from_ath": -64.92
+      },
+      "ETH": {
+        "chg_30d": -21.22,
+        "from_ath": -71.21
+      },
+      "SOL": {
+        "chg_30d": -26.36,
+        "from_ath": -81.26
+      }
+    },
+    "ecosystem": {
+      "eth_tvl": 30536788389.0,
+      "sol_tvl": 3851048447.0,
+      "eth_stables": 130186295981.0,
+      "sol_stables": 12988966371.0,
+      "eth_dex_30d": 48974832926.0,
+      "sol_dex_30d": 39565081508.0,
+      "eth_app_fees_30d": 383581026.0,
+      "sol_app_fees_30d": 211375487.0
+    },
+    "fng_value": 10,
+    "fng_label": "Extreme Fear",
+    "fng_avg_30d": 9.3333,
+    "fng_xfear_365": 171.0,
+    "funding": {
+      "BTC": 1.3486,
+      "ETH": 1.3857,
+      "SOL": 2.94
+    },
+    "dvol": {
+      "BTC": 66.63,
+      "ETH": 73.43
+    },
+    "btc_ls_ratio": 2.16
+  },
+  "agent_context": {
+    "schema": "wutcharin.onchain.memo.v2",
+    "date_bangkok": "2026-12-18",
+    "disclaimer": "AI automation showcase; commentary, not investment advice.",
+    "s2_rule": {
+      "action": "WAIT",
+      "target_exposure_pct": 0.0,
+      "trend_up": false,
+      "recovery_flag": false,
+      "buy_trigger_price": 70499.0,
+      "sell_trigger_price": null
+    },
+    "horizons": {
+      "short_term": {
+        "state": "downtrend_compression",
+        "rsi14": 30.7,
+        "vs_20d_sma_pct": -10.1,
+        "vs_50d_sma_pct": -27.0,
+        "golden_cross": false,
+        "btc_funding_7d_ann_pct": 1.3486,
+        "btc_dvol": 66.63,
+        "coinbase_premium_7d_pct": -0.1009
+      },
+      "medium_term": {
+        "regime": "Capitulation",
+        "days_in_regime": 37,
+        "value_axis_pctile": 96.4,
+        "flow_axis_pctile": 25.1,
+        "btc_mvrv": 0.9013,
+        "vs_200d_sma_pct": -35.1,
+        "macro_pressure": "HEADWIND",
+        "us10y_pct": 4.971,
+        "dxy": 106.114,
+        "nasdaq_30d_pct": 0.38,
+        "stables_30d_pct": -2.01
+      }
+    }
+  },
+  "generator": "rules",
+  "model": "rules-engine",
+  "used_search": false,
+  "written_by": "Rules-based analytical memo generated from today's refreshed metrics (no news search). AI automation showcase - commentary, not investment advice.",
+  "word_count": 720,
+  "reading_minutes": 3
+}
