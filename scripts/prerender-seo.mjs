@@ -26,12 +26,12 @@ const jobs = records('src/data/career.ts')
   .map((b) => ({ company: field(b, 'company'), role: field(b, 'role'), period: field(b, 'period'), headline: field(b, 'headline') }))
   .filter((j) => j.company);
 
-const homeDesc = 'Wutcharin Thatan leads FinTech Data & Automation at Agoda: a 12-person Analytics Engineering team, 15,000+ hours automated a year and AI agents in production. Based in Bangkok.';
-const homeTitle = 'Wutcharin Thatan | Associate Director, FinTech Data & Automation';
+const homeDesc = 'Wutcharin Thatan builds AI tools, analytics and automated workflows that help teams make decisions and save time. Explore projects in finance, education and travel.';
+const homeTitle = 'AI, Analytics & Automation | Wutcharin Thatan';
 
 const pages = [
   { path: '/', title: homeTitle, desc: homeDesc,
-    body: `<h1>Wutcharin Thatan</h1><p>Associate Director, FinTech Data &amp; Automation at Agoda, Bangkok. AI strategy that ships.</p><p>${esc(homeDesc)}</p>
+    body: `<h1>Wutcharin Thatan</h1><p>Associate Director, FinTech Data &amp; Automation at Agoda, Bangkok.</p><p>${esc(homeDesc)}</p>
 <h2>Career</h2><ul>${jobs.map((j) => `<li><strong>${esc(j.role)}, ${esc(j.company)}</strong> (${esc(j.period)}): ${esc(j.headline)}</li>`).join('')}</ul>
 <h2>Selected work</h2><ul>${projects.map((p) => `<li><a href="${p.link}">${esc(p.title)}</a>: ${esc(p.desc)}</li>`).join('')}</ul>
 <h2>Contact</h2><ul><li><a href="https://www.linkedin.com/in/Wutcharin">LinkedIn</a></li><li><a href="https://github.com/wutcharinth">GitHub</a></li><li><a href="/Wutcharin_CV_2026.pdf">Résumé (PDF)</a></li></ul>` },

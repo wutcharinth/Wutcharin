@@ -46,7 +46,7 @@ export default function Terminus() {
                         parts={['Let’s', { text: 'talk.', accent: true }]}
                     />
                     <p data-reveal-child className="mx-auto mt-8 max-w-xl text-base font-light leading-relaxed text-text-mute md:text-lg">
-                        If you’re building a data team or bringing AI into finance operations, I’d love to hear what you’re working on.
+                        If you’re building an AI product, growing an analytics team or automating a workflow, I’d love to hear about it.
                     </p>
                 </RevealOnScroll>
 

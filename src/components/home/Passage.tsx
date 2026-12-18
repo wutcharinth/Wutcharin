@@ -8,7 +8,7 @@ import { HOURS_PER_YEAR } from './automation';
 import './Passage.css';
 
 const impactMetrics = [
-    { value: HOURS_PER_YEAR.toLocaleString('en-US') + '+', label: 'hours saved a year' },
+    { value: HOURS_PER_YEAR.toLocaleString('en-US') + '+', label: 'hours saved a year in finance' },
     { value: '20+', label: 'AI agents in production' },
     { value: '12', label: 'analytics engineers' },
     { value: '20', label: 'years across three industries' },
@@ -273,17 +273,17 @@ export default function Passage() {
                 <section>
                     <div className="passage-meta">Associate Director · Agoda</div>
                     <h1>Wutcharin <em>Thatan</em></h1>
-                    {fixed ? <p>I lead FinTech Data &amp; Automation at Agoda. We build tools that give finance teams time back.</p>
+                    {fixed ? <p>AI, Analytics &amp; Automation. I build tools that help teams spot trends and save time.</p>
                         : <>
                             <div className="passage-hero-lines" aria-hidden="true">
-                                <p data-hero-beat="0">I lead FinTech Data &amp; Automation at Agoda.</p>
-                                <p data-hero-beat="1">We build tools that give finance teams time back.</p>
+                                <p data-hero-beat="0">AI, Analytics &amp; Automation</p>
+                                <p data-hero-beat="1">I build tools that help teams spot trends and save time.</p>
                             </div>
-                            <p className="sr-only">I lead FinTech Data &amp; Automation at Agoda. We build tools that give finance teams time back.</p>
+                            <p className="sr-only">AI, Analytics &amp; Automation. I build tools that help teams spot trends and save time.</p>
                         </>}
                 </section>
                 <section aria-label="Impact">
-                    <div className="passage-meta">Impact · Finance operations</div>
+                    <div className="passage-meta">Impact · By the numbers</div>
                     {!fixed && <div className="passage-beats" aria-hidden="true">
                         {impactMetrics.map(({ value, label }, i) => (
                             <h2 key={label} data-impact-beat={i}><b>{value}</b><br /><em>{label}</em></h2>
@@ -296,22 +296,22 @@ export default function Passage() {
                     </ul>
                 </section>
                 <section aria-label="Principles">
-                    <div className="passage-meta">Principles · Human judgment</div>
+                    <div className="passage-meta">Philosophy · Human judgment</div>
                     {!fixed && <div className="passage-beats" aria-hidden="true">
                         <div data-principle-beat="0">
                             <h2>Automate the routine.<br /><em>Keep human judgment.</em></h2>
-                            <p>Matched payments clear. Exceptions go to a person with the evidence.</p>
+                            <p>Let software handle repeat tasks. Give people the context to make the hard calls.</p>
                         </div>
                         <div data-principle-beat="1">
                             <h2>Build in safeguards.<br /><em>Test every release.</em></h2>
-                            <p>Set clear limits, flag exceptions, and test agents before and after release.</p>
+                            <p>Define what an AI agent can do. Test where it should stop and ask for help.</p>
                         </div>
                     </div>}
                     <div className={fixed ? 'passage-static-principles' : 'sr-only'}>
                         <h2>Automate the routine. Keep human judgment.</h2>
-                        <p>Matched payments clear. Exceptions go to a person with the evidence.</p>
+                        <p>Let software handle repeat tasks. Give people the context to make the hard calls.</p>
                         <h2>Build in safeguards. Test every release.</h2>
-                        <p>Set clear limits, flag exceptions, and test agents before and after release.</p>
+                        <p>Define what an AI agent can do. Test where it should stop and ask for help.</p>
                     </div>
                 </section>
             </div>

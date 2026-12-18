@@ -1,6 +1,6 @@
 # Wutcharin Thatan
 
-> Associate Director, FinTech Data & Automation at Agoda (Bangkok). Leads a 12-person Analytics Engineering team. Has automated 15,000+ hours a year and ships AI agents (RAG, Auto-SQL) in production. Earlier: Head of Commercial at Really Cool Airlines, Head of Strategic Foresight at Thairath Group, Planning Director at Nok Air.
+> AI, Analytics & Automation. Wutcharin builds tools for teams and products across finance, education and travel. Associate Director, FinTech Data & Automation at Agoda (Bangkok). Leads a 12-person Analytics Engineering team. His team saves 15,000+ hours of finance work a year and runs 20+ AI agents in production. Earlier: Head of Commercial at Really Cool Airlines, Head of Strategic Foresight at Thairath Group, Planning Director at Nok Air.
 
 ## Key pages
 - [Home: profile, work and career](https://wutcharin.com/): Overview, selected work and flight log of roles.

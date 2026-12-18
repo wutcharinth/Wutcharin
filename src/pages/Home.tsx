@@ -55,8 +55,8 @@ const Home = () => {
         // (z-0) lives between body and this content layer.
         <div className="relative min-h-screen font-sans text-text selection:bg-signal/25">
             <SEO
-                title="Associate Director, FinTech Data & Automation"
-                description="Wutcharin Thatan leads FinTech Data & Automation at Agoda: a 12-person Analytics Engineering team, 15,000+ hours automated a year and 20+ AI agents in production."
+                title="AI, Analytics & Automation"
+                description="Wutcharin Thatan builds AI tools, analytics and automated workflows that help teams make decisions and save time. Explore projects in finance, education and travel."
             />
             <Atmosphere />
             <Header film={!study} />
