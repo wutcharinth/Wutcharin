@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import SEO from '../components/SEO';
-import Passage from '../components/home/Passage';
+import Architecture from '../components/home/Architecture';
 import Arrival from '../components/home/Arrival';
 import Proof from '../components/home/Proof';
 import Principle from '../components/home/Principle';
@@ -55,7 +55,7 @@ const Home = () => {
             <Header film={!study} />
 
             <main id="main-content">
-                {study ? <Study /> : <Passage />}
+                {study ? <Study /> : <Architecture />}
                 <Work />
                 <Interlude />
                 <FlightLog />

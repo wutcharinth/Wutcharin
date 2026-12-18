@@ -13,7 +13,7 @@ import { openConsole, isMac } from './console/consoleBus';
  * shared-element active indicator. The left chapter rail gives live spatial
  * orientation from 1380px up with a continuous vertical scroll thread.
  */
-const NAV = CHAPTERS.filter((c) => c.id !== 'top' && c.id !== 'principle');
+const NAV = CHAPTERS.filter((c) => c.id !== 'top');
 const labels: Partial<Record<typeof CHAPTERS[number]['id'], string>> = { proof: 'Impact', work: 'Projects', path: 'Career', contact: 'Contact' };
 
 export default function Header({ film = false }: { film?: boolean }) {
@@ -32,8 +32,7 @@ export default function Header({ film = false }: { film?: boolean }) {
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    // The sticky film has its own navigation until it gives way to Projects.
-    if (film && ['top', 'proof', 'principle'].includes(active)) return null;
+    const inFilm = film && ['top', 'proof', 'principle'].includes(active);
 
     return (
         <>
@@ -48,7 +47,7 @@ export default function Header({ film = false }: { film?: boolean }) {
                 initial={{ y: -32, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className={`fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 [transition-timing-function:var(--ease-out-expo)] ${
+                className={`${film && !scrolled ? 'surface-dark' : ''} fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 [transition-timing-function:var(--ease-out-expo)] ${
                     scrolled ? 'px-4 pt-3 md:px-6' : 'px-0 pt-0'
                 }`}
                 style={{ paddingTop: scrolled ? 'calc(env(safe-area-inset-top) + 0.75rem)' : 'env(safe-area-inset-top)' }}
@@ -75,8 +74,7 @@ export default function Header({ film = false }: { film?: boolean }) {
                     <nav aria-label="Sections" className="hidden md:block">
                         <ul className="flex items-center gap-0.5">
                             {NAV.map((c) => {
-                                // Principle sits between Proof and Work and reads under Proof in top nav.
-                                const on = c.id === active || (c.id === 'proof' && active === 'principle');
+                                const on = c.id === active;
                                 return (
                                     <li key={c.id}>
                                         <a
@@ -141,7 +139,7 @@ export default function Header({ film = false }: { film?: boolean }) {
             </motion.header>
 
             {/* Chapter rail: spatial orientation from 1380px laptops up. */}
-            <nav aria-label="Chapters" className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 min-[1380px]:block min-[1440px]:left-6">
+            {!inFilm && <nav aria-label="Chapters" className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 min-[1380px]:block min-[1440px]:left-6">
                 <div className="relative pl-3">
                     {/* Continuous vertical progress hairline behind the chapter markers. */}
                     <span aria-hidden="true" className="absolute bottom-2 left-0 top-2 w-px bg-hairline">
@@ -184,7 +182,7 @@ export default function Header({ film = false }: { film?: boolean }) {
                         })}
                     </ol>
                 </div>
-            </nav>
+            </nav>}
         </>
     );
 }
