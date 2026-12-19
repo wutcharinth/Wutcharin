@@ -73,6 +73,8 @@ export default function Passage() {
     const scrollTo = useScrollTo();
     const [current, setCurrent] = useState(0);
     const autoplayAttempted = useRef(false);
+    const primeFromGesture = useRef<() => void>(() => {});
+    const [needsGesture, setNeedsGesture] = useState(false);
     const [failed, setFailed] = useState(false);
     const [stills, setStills] = useState(() => window.matchMedia(reducedMotion).matches);
     const fixed = stills || failed;
@@ -94,9 +96,12 @@ export default function Passage() {
         const metricPanels = screen.querySelectorAll<HTMLElement>('[data-impact-beat]');
         const principlePanels = screen.querySelectorAll<HTMLElement>('[data-principle-beat]');
         const portrait = window.matchMedia('(max-aspect-ratio: 4/5)');
+        const touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        // Set both DOM flags; the default mute reflects the HTML content attribute.
+        if (touch && !fixed) video.defaultMuted = video.muted = true;
         let frame = 0, decodedFrame = 0, desired = 0, active = -1, span = 1;
         let start = 0, workStart = 0;
-        let interrupted = false;
+        let interrupted = false, priming = false, blocked = false, disposed = false;
 
         function scrollPosition(time: number) {
             const handoff = fixed ? 0 : Math.max(0, workStart - start - span);
@@ -155,6 +160,10 @@ export default function Passage() {
         function observeDecodedFrame() {
             decodedFrame = video.requestVideoFrameCallback((_, meta) => {
                 paintCut(cueTime(meta.mediaTime));
+                if (blocked && video.paused && desired > 0 && Math.abs(meta.mediaTime - mediaTime(desired)) < .12) {
+                    blocked = false;
+                    setNeedsGesture(false);
+                }
                 observeDecodedFrame();
             });
         }
@@ -172,7 +181,7 @@ export default function Passage() {
             if (Math.abs(video.currentTime - target) > .019) video.currentTime = target;
         }
         function sync() {
-            if (!video.paused) return;
+            if (!priming && !video.paused) return;
             const time = positionTime(window.scrollY);
             if (time === desired && active !== -1) return;
             desired = time;
@@ -196,6 +205,11 @@ export default function Passage() {
             frame = requestAnimationFrame(playback);
         }
         function play() {
+            if (priming) return;
+            if (blocked) {
+                blocked = false;
+                setNeedsGesture(false);
+            }
             cancelAnimationFrame(frame);
             playback();
         }
@@ -215,12 +229,48 @@ export default function Passage() {
         function onVisibility() {
             if (document.hidden && !video.paused) stop();
         }
+        function onFirstFrame() {
+            if (priming) {
+                blocked = false;
+                setNeedsGesture(false);
+                // Prime the mobile decoder, then let native scrolling own the timeline.
+                video.pause();
+                priming = false;
+            }
+            seek();
+        }
+        function prime() {
+            if (!touch || fixed || priming || document.hidden || (!blocked && video.readyState >= 2)) return;
+            // Call play inside the trusted gesture, not after a promise or a media event.
+            stop();
+            priming = true;
+            video.play().then(() => {
+                if (!disposed && video.readyState >= 2) onFirstFrame();
+            }).catch(error => {
+                if (disposed) return;
+                priming = false;
+                if (error.name === 'NotAllowedError') {
+                    blocked = true;
+                    setNeedsGesture(true);
+                }
+                if (error.name === 'NotSupportedError') setFailed(true);
+            });
+        }
+        primeFromGesture.current = prime;
+        function onTouchEnd() {
+            if (interrupted) prime();
+        }
         function startAutoplay() {
             if (autoplayAttempted.current || fixed || document.hidden) return;
             autoplayAttempted.current = true;
             if (window.scrollY > start + 4 || (location.hash && location.hash !== '#top')) return;
             video.play().catch(error => {
                 // If autoplay is blocked, the poster and scroll scrubbing remain usable.
+                if (disposed) return;
+                if (error.name === 'NotAllowedError' && touch) {
+                    blocked = true;
+                    setNeedsGesture(true);
+                }
                 if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') setFailed(true);
             });
         }
@@ -228,8 +278,8 @@ export default function Passage() {
         resize.observe(container);
         measure();
         video.addEventListener('loadedmetadata', seek);
+        video.addEventListener('loadeddata', onFirstFrame);
         video.addEventListener('canplay', startAutoplay);
-        if (video.readyState >= 3) startAutoplay();
         video.addEventListener('seeked', onSeeked);
         video.addEventListener('play', play);
         video.addEventListener('pause', pause);
@@ -240,12 +290,18 @@ export default function Passage() {
         window.addEventListener('keydown', onKey);
         window.addEventListener('pointerdown', stop, { passive: true });
         document.addEventListener('visibilitychange', onVisibility);
+        if (touch && !fixed) window.addEventListener('touchend', onTouchEnd, { passive: true });
+        if (touch || video.readyState >= 3) startAutoplay();
         return () => {
+            disposed = true;
+            primeFromGesture.current = () => {};
+            if (priming) video.pause();
             cancelAnimationFrame(frame);
             if (decodedFrame) video.cancelVideoFrameCallback(decodedFrame);
             resize.disconnect();
             video.removeEventListener('loadedmetadata', seek);
             video.removeEventListener('canplay', startAutoplay);
+            video.removeEventListener('loadeddata', onFirstFrame);
             video.removeEventListener('seeked', onSeeked);
             video.removeEventListener('play', play);
             video.removeEventListener('pause', pause);
@@ -253,6 +309,7 @@ export default function Passage() {
             window.removeEventListener('resize', measure);
             window.removeEventListener('wheel', stop);
             window.removeEventListener('touchmove', stop);
+            window.removeEventListener('touchend', onTouchEnd);
             window.removeEventListener('keydown', onKey);
             window.removeEventListener('pointerdown', stop);
             document.removeEventListener('visibilitychange', onVisibility);
@@ -270,6 +327,8 @@ export default function Passage() {
                 <div className="passage-cut" aria-hidden="true" />
                 <div className="passage-shade" />
                 <div className="passage-exit" aria-hidden="true" />
+                {!fixed && needsGesture && <button className="passage-enable-motion" type="button"
+                    onClick={() => primeFromGesture.current()}>Enable background motion</button>}
                 <section>
                     <div className="passage-meta">Associate Director · Agoda</div>
                     <h1>Wutcharin <em>Thatan</em></h1>
