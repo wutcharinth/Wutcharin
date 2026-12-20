@@ -1,3 +1,4 @@
+import EloFocusVideos from './EloFocusVideos';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ArrowDown, ChevronDown } from 'lucide-react';
@@ -147,7 +148,9 @@ function PlateCopy({ project, index }: { project: Project; index: number }) {
                     {isExternal(project) ? `Visit ${project.title}` : isStatic(project) ? 'Open the live map' : 'Open case study'}
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 </ProjectLink>
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-text-mute">{project.role}</span>
+                {project.id === 'elofocus' ? <EloFocusVideos /> : (
+                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-text-mute">{project.role}</span>
+                )}
             </div>
         </div>
     );
