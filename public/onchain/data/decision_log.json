@@ -395,6 +395,24 @@
    "reason": "Downtrend: BTC is 27% below its 200-day average and the Recovery flag is off",
    "recorded_at": "2026-12-26T11:01:53Z",
    "recorded_by": "pipeline/publish.py"
+  },
+  {
+   "id": "2026-12-27",
+   "decided_on_close": "2026-12-26",
+   "action": "WAIT",
+   "current_exposure_pct": 0.0,
+   "target_exposure_pct": 0.0,
+   "btc_close": 49267.26,
+   "ma200": 68377.0,
+   "buy_trigger_price": 69745.0,
+   "sell_trigger_price": null,
+   "recovery_flag": false,
+   "regime": "Capitulation",
+   "value_axis": 93.7,
+   "flow_axis": 30.2,
+   "reason": "Downtrend: BTC is 28% below its 200-day average and the Recovery flag is off",
+   "recorded_at": "2026-12-27T11:13:01Z",
+   "recorded_by": "pipeline/publish.py"
   }
  ],
  "meta": [
