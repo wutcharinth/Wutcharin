@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useEffect, useState, lazy, Suspense } from 'react';
 import Home from './pages/Home';
+import { detectTier, type Tier } from './scene/tier';
 import { CustomCursor, PageTransition } from './lib/motion';
 import ScrollProvider, { useLenis } from './lib/scroll/ScrollProvider';
 import CommandPalette from './components/console/CommandPalette';
@@ -11,21 +12,23 @@ import IntroDialog from './components/intro/IntroDialog';
 const SceneRoot = lazy(() => import('./scene/SceneRoot'));
 
 const DeferredScene = () => {
-  const [ready, setReady] = useState(false);
+  const [tier, setTier] = useState<Tier | null>(null);
   useEffect(() => {
+    // Check the static fallback before requesting the Three.js bundle.
+    const prepare = () => setTier(detectTier());
     // requestIdleCallback is missing on older Safari — fall back to a timer.
     const ric: typeof window.requestIdleCallback | undefined = window.requestIdleCallback;
     if (ric) {
-      const id = ric(() => setReady(true), { timeout: 2500 });
+      const id = ric(prepare, { timeout: 2500 });
       return () => window.cancelIdleCallback(id);
     }
-    const t = window.setTimeout(() => setReady(true), 1200);
+    const t = window.setTimeout(prepare, 1200);
     return () => window.clearTimeout(t);
   }, []);
-  if (!ready) return null;
+  if (!tier) return null;
   return (
     <Suspense fallback={null}>
-      <SceneRoot />
+      <SceneRoot tier={tier} />
     </Suspense>
   );
 };

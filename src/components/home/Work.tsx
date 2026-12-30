@@ -204,6 +204,7 @@ function Theatre() {
     const sectionRef = useRef<HTMLElement>(null);
     const [active, setActive] = useState(0);
     const [inView, setInView] = useState(false);
+    const [approached, setApproached] = useState(false);
     const sceneOff = useMemo(() => detectTier() === null, []);
     const scrollTo = useScrollTo();
     const n = featured.length;
@@ -211,11 +212,12 @@ function Theatre() {
     // Preload simulation chunks well before the user reaches #work.
     useEffect(() => {
         const el = sectionRef.current;
-        if (!el || !simsAllowed()) return;
+        if (!el) return;
         const io = new IntersectionObserver(
             ([e]) => {
                 if (e.isIntersecting) {
-                    preloadSims();
+                    setApproached(true);
+                    if (simsAllowed()) preloadSims();
                     io.disconnect();
                 }
             },
@@ -318,7 +320,9 @@ function Theatre() {
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <Stage project={project} index={active} running={inView} compact={false} />
+                            {approached || inView
+                                ? <Stage project={project} index={active} running={inView} compact={false} />
+                                : <StageLoading />}
                         </motion.div>
                     </div>
                 </div>

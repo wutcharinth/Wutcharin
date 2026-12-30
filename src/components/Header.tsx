@@ -63,7 +63,7 @@ export default function Header({ film = false }: { film?: boolean }) {
                     className={`mx-auto flex items-center justify-between gap-1.5 md:gap-4 transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] ${
                         compact
                             ? 'h-12 max-w-5xl rounded-full border border-hairline-strong bg-veil px-2.5 sm:px-4 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-md md:px-5'
-                            : 'h-16 md:h-20 max-w-[1232px] rounded-none border border-transparent bg-transparent px-6 md:px-10'
+                            : 'h-16 md:h-20 max-w-[1232px] rounded-none border border-transparent bg-transparent px-3 min-[375px]:px-6 md:px-7 lg:px-10'
                     }`}
                 >
                     <a
@@ -83,7 +83,7 @@ export default function Header({ film = false }: { film?: boolean }) {
                             {CHAPTERS.map((c, index) => {
                                 const on = c.id === active;
                                 return (
-                                    <li key={c.id} className={index >= 3 ? 'hidden md:block' : undefined}>
+                                    <li key={c.id} className={index >= 3 ? 'hidden md:block' : index === 2 ? 'max-[359px]:hidden' : undefined}>
                                         <a
                                             href={`#${c.id}`}
                                             onClick={(e) => {
@@ -91,7 +91,7 @@ export default function Header({ film = false }: { film?: boolean }) {
                                                 navigate(`#${c.id}`);
                                             }}
                                             aria-current={on ? 'location' : undefined}
-                                            className={`relative inline-flex items-center rounded-full px-1.5 py-2 text-[11px] sm:px-2.5 md:px-3.5 md:py-1.5 md:text-sm font-medium transition-colors ${
+                                            className={`relative inline-flex items-center rounded-full px-1.5 py-2 text-[11px] sm:px-2.5 lg:px-3.5 md:py-1.5 md:text-sm font-medium transition-colors ${
                                                 on ? 'text-text-strong' : 'text-text hover:text-text-strong'
                                             }`}
                                         >
@@ -121,7 +121,7 @@ export default function Header({ film = false }: { film?: boolean }) {
                         >
                             <Search className="h-3.5 w-3.5 lg:hidden" aria-hidden="true" />
                             <span className="hidden lg:inline">Search</span>
-                            <kbd className="rounded-full border border-hairline px-2 py-0.5 font-mono text-[10px] tracking-normal text-text">
+                            <kbd className="whitespace-nowrap rounded-full border border-hairline px-2 py-0.5 font-mono text-[10px] tracking-normal text-text">
                                 {mac ? '⌘K' : 'Ctrl K'}
                             </kbd>
                         </button>

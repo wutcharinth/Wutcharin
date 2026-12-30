@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import SEO from '../components/SEO';
+import NetworkHome from '../components/home/network/NetworkHome';
 import Passage from '../components/home/Passage';
 import Arrival from '../components/home/Arrival';
 import Proof from '../components/home/Proof';
@@ -16,7 +17,9 @@ import { useScrollTo } from '../components/home/useScrollTo';
 import { ScrollTrigger } from '../lib/motion';
 
 // Preserve existing art-direction links for the alternate particle and reel studies.
-const study = new URLSearchParams(window.location.search).has('hero');
+const hero = new URLSearchParams(window.location.search).get('hero');
+const film = hero === 'film';
+const study = hero !== null && !film;
 
 function Study() {
     const topRef = useRef<HTMLDivElement>(null);
@@ -59,10 +62,10 @@ const Home = () => {
                 description="Wutcharin Thatan builds AI tools, analytics and automated workflows that help teams make decisions and save time. Explore projects in finance, education and travel."
             />
             <Atmosphere />
-            <Header film={!study} />
+            <Header film={film} />
 
             <main id="main-content">
-                {study ? <Study /> : <Passage />}
+                {film ? <Passage /> : study ? <Study /> : <NetworkHome />}
                 <Work />
                 <Interlude />
                 <FlightLog />

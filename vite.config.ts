@@ -22,7 +22,8 @@ export default defineConfig({
         // they don't bloat the initial bundle and can be cached across
         // deploys that don't touch them.
         manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          // Keep the entry point and Vite's shared import helper out of the lazy Three chunk.
+          'vendor-react': ['react', 'react-dom', 'react-dom/client', 'react-router-dom', '\0vite/preload-helper.js'],
           'vendor-motion': ['framer-motion', 'gsap', '@gsap/react', 'lenis'],
           'vendor-three': ['three', '@react-three/fiber', '@react-three/drei', 'maath'],
           'vendor-charts': ['recharts', 'd3-scale'],

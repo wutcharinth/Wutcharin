@@ -4,15 +4,8 @@ import hero from '../../assets/passage/hero.jpg';
 import impact from '../../assets/passage/impact.jpg';
 import principles from '../../assets/passage/principles.jpg';
 import { useScrollTo } from './useScrollTo';
-import { HOURS_PER_YEAR } from './automation';
+import { impactMetrics } from './automation';
 import './Passage.css';
-
-const impactMetrics = [
-    { value: HOURS_PER_YEAR.toLocaleString('en-US') + '+', label: 'hours saved a year in finance' },
-    { value: '20+', label: 'AI agents in production' },
-    { value: '12', label: 'analytics engineers' },
-    { value: '20', label: 'years across three industries' },
-];
 
 const scenes = [
     { id: 'top', title: 'Overview', still: hero, progress: 0 },

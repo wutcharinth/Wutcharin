@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Canvas } from '@react-three/fiber';
 import { PerformanceMonitor } from '@react-three/drei';
 import { sceneBus } from './sceneBus';
-import { detectTier } from './tier';
+import type { Tier } from './tier';
 import { ROUTE_SCENES, FALLBACK_SCENE } from './routeScenes';
 import ParticleField from './ParticleField';
 import CameraRig from './CameraRig';
@@ -19,20 +19,18 @@ const SCRIM = {
  * morphs the field, it never unmounts. mode 'hidden' parks the frameloop so
  * tool-heavy pages pay zero GPU cost while the context stays alive.
  */
-export default function SceneRoot() {
-    const tier = useMemo(() => detectTier(), []);
+export default function SceneRoot({ tier }: { tier: Tier }) {
     const { pathname } = useLocation();
     const [degraded, setDegraded] = useState(false);
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
-        const film = pathname === '/' && !new URLSearchParams(window.location.search).has('hero');
-        sceneBus.apply(film ? { mode: 'hidden' } : ROUTE_SCENES[pathname] ?? FALLBACK_SCENE);
+        const hero = new URLSearchParams(window.location.search).get('hero');
+        const hideField = pathname === '/' && (hero === null || hero === 'film');
+        sceneBus.apply(hideField ? { mode: 'hidden' } : ROUTE_SCENES[pathname] ?? FALLBACK_SCENE);
     }, [pathname]);
 
     useEffect(() => {
-        if (!tier) return;
-
         let lastScrollY = window.scrollY;
 
         const onPointer = (e: PointerEvent) => {
@@ -69,12 +67,10 @@ export default function SceneRoot() {
             window.removeEventListener('scroll', onScroll);
             window.clearTimeout(reveal);
         };
-    }, [tier]);
+    }, []);
 
     const mode = useSyncExternalStore(sceneBus.subscribe, () => sceneBus.targets.mode);
     const light = useTheme() === 'light';
-
-    if (!tier) return null;
 
     const hidden = mode === 'hidden';
     const dprMax = degraded ? 1 : tier.dprMax;

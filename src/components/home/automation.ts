@@ -15,3 +15,10 @@ export const AUTOMATION_MIX: Array<[string, number, string?]> = [
     ['AI agents', 22],
     ['Dashboards', 10],
 ];
+
+export const impactMetrics = [
+    { value: HOURS_PER_YEAR.toLocaleString('en-US') + '+', label: 'hours saved a year in finance' },
+    { value: '20+', label: 'AI agents in production' },
+    { value: '12', label: 'analytics engineers' },
+    { value: '20', label: 'years across three industries' },
+];

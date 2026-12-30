@@ -1,0 +1,24 @@
+namespace flow
+
+@export("advance")
+pub fn advance(paths: [f32], mut positions: [f32], seconds: f64) {
+    let i = 0
+    let j = 0
+    while i < paths.len() {
+        let cycles = (paths[i + 12].to_f64()) + seconds * (paths[i + 13].to_f64())
+        let t = cycles - ((cycles.to_i32()).to_f64())
+        let u = 1.0 - t
+        let a = u * u * u
+        let b = 3.0 * t * u * u
+        let c = 3.0 * t * t * u
+        let d = t * t * t
+        for k in 0..3 {
+            positions[j + k] = (a * (paths[i + k].to_f64())
+              + b * (paths[i + k + 3].to_f64())
+              + c * (paths[i + k + 6].to_f64())
+              + d * (paths[i + k + 9].to_f64())).to_f32()
+        }
+        i += 14
+        j += 3
+    }
+}
