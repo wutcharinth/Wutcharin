@@ -26,7 +26,7 @@ export default function SceneRoot({ tier }: { tier: Tier }) {
 
     useEffect(() => {
         const hero = new URLSearchParams(window.location.search).get('hero');
-        const hideField = pathname === '/' && (hero === null || hero === 'film');
+        const hideField = pathname === '/' && (hero === null || hero === 'film' || hero === 'network');
         sceneBus.apply(hideField ? { mode: 'hidden' } : ROUTE_SCENES[pathname] ?? FALLBACK_SCENE);
     }, [pathname]);
 

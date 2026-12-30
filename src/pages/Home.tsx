@@ -18,8 +18,7 @@ import { ScrollTrigger } from '../lib/motion';
 
 // Preserve existing art-direction links for the alternate particle and reel studies.
 const hero = new URLSearchParams(window.location.search).get('hero');
-const film = hero === 'film';
-const study = hero !== null && !film;
+const film = hero === null || hero === 'film';
 
 function Study() {
     const topRef = useRef<HTMLDivElement>(null);
@@ -65,7 +64,7 @@ const Home = () => {
             <Header film={film} />
 
             <main id="main-content">
-                {film ? <Passage /> : study ? <Study /> : <NetworkHome />}
+                {film ? <Passage /> : hero === 'network' ? <NetworkHome /> : <Study />}
                 <Work />
                 <Interlude />
                 <FlightLog />
